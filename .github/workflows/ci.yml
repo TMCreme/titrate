@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The suite runs entirely in LLM replay mode. No provider secret is configured
+# for CI on purpose: a live call would make the build non-deterministic and paid.
+#
+# DATABASE__URL names the database the *application* would use. The test fixtures
+# derive their own throwaway database from it by appending `_test`, so no run can
+# be pointed at a database holding real data. localhost:5432 is correct here —
+# a service container has the runner's loopback to itself, unlike a developer
+# machine, where docker-compose publishes 5433 to dodge a native PostgreSQL.
+env:
+  LLM__MODE: replay
+  DATABASE__URL: postgresql+psycopg://titrate:titrate@localhost:5432/titrate
+  TITRATE_CONFIG_FILE: config/default.yaml
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: titrate
+          POSTGRES_PASSWORD: titrate
+          POSTGRES_DB: titrate
+        ports:
+          - "5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U titrate"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      # Gate order is cheapest-and-most-localising first: a formatting error
+      # should not wait behind a type check, and neither should wait behind the
+      # suite. Every step runs against the same installed environment.
+      - name: Lint (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Typecheck (mypy)
+        run: mypy
+
+      - name: Time-usage rule (no clock reads outside infra/clock.py)
+        run: python scripts/check_time_usage.py src
+
+      - name: Layering rule (dependencies point downward only)
+        run: python scripts/check_layering.py src/titrate
+
+      # The DB-backed tests skip rather than fail when PostgreSQL is unreachable,
+      # which is right on a laptop and wrong here: a broken service container
+      # would otherwise show up as a green build with ten silent skips.
+      # TITRATE_REQUIRE_DATABASE turns that skip into a hard session failure.
+      # `-rs` prints the reason for any skip that remains.
+      - name: Tests
+        run: pytest -rs
+        env:
+          TITRATE_REQUIRE_DATABASE: "1"

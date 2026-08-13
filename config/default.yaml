@@ -1,0 +1,72 @@
+# Non-secret defaults. Environment variables override every value here, using
+# `__` as the nesting delimiter (e.g. CONFIDENCE__AUTO_ACCEPT_MIN=0.90).
+#
+# database.url is deliberately absent: it is required and must come from the
+# environment, so a misconfigured deployment fails at startup rather than
+# quietly connecting to a placeholder.
+
+app_name: titrate
+environment: local
+
+database:
+  echo: false
+  pool_size: 5
+
+redis:
+  url: redis://redis:6379/0
+
+llm:
+  provider: anthropic
+  model_id: claude-opus-5
+  mode: replay              # live | record | replay
+  fixtures_dir: fixtures/llm
+  max_tokens: 16000
+
+  # Swapping any purpose to claude-sonnet-5 or claude-haiku-4-5 is a one-line
+  # edit here and no code change anywhere. AGENT_CONTRACT §3.
+  models:
+    extraction: claude-opus-5
+    extraction_repair: claude-opus-5
+    adjudication: claude-opus-5
+    consensus: claude-opus-5
+    drafting: claude-opus-5
+    simulation: claude-opus-5
+    generation: claude-opus-5
+
+  # There is no temperature setting: temperature/top_p/top_k are HTTP 400 on
+  # claude-opus-5. Effort plus record/replay is what gives determinism.
+  effort:
+    extraction: low             # short document, correctness over depth
+    extraction_repair: medium   # it already failed once at low
+    adjudication: low           # pick one of five from a shortlist
+    consensus: medium           # independent second look
+    drafting: low               # short professional email
+    simulation: low             # supplier persona reply
+    generation: medium          # synthetic corpus, run once
+
+embedding:
+  provider: hashing           # hashing | voyage | local
+  model_id: hashing-char-tfidf-v1
+  dimensions: 512
+
+agent:
+  rounds_budget: 3
+  time_budget_hours: 120      # 5 days
+  chase_interval_hours: 48
+  no_progress_limit: 2
+
+confidence:
+  auto_accept_min: 0.85
+  fuzzy_threshold: 0.88
+  embedding_threshold: 0.82
+  ambiguity_delta: 0.03
+  consensus_fields:
+    - unit_price
+    - quantity
+    - strength_value
+
+risk:
+  min_shelf_life_months: 24
+  price_band_sigma: 2.5
+  quantity_multiple_limit: 100
+  max_lead_time_days: 180

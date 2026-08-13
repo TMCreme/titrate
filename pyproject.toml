@@ -1,0 +1,98 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "titrate"
+version = "0.1.0"
+description = "An autonomous agent for pharmaceutical supplier quote intake and follow-up"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Tonny-Bright Sogli" }]
+
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy>=2.0",
+    "alembic",
+    "psycopg[binary]",
+    "pydantic>=2",
+    "pydantic-settings",
+    "celery",
+    "redis",
+    "jinja2",
+    "pdfplumber",
+    "rapidfuzz",
+    "httpx",
+    "structlog",
+    "python-dateutil",
+    "pyyaml",
+    "anthropic",
+    "reportlab",
+    "scikit-learn",
+    "numpy",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "freezegun",
+    "types-pyyaml",
+]
+semantic = [
+    "sentence-transformers",
+]
+
+[project.scripts]
+titrate = "titrate.main:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/titrate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q"
+filterwarnings = ["error::DeprecationWarning:titrate.*"]
+
+[tool.mypy]
+# The package supports 3.11+, but typechecking targets 3.12 — the version the
+# container and CI pin — because numpy's shipped stubs use `type` statements that
+# a 3.11 target refuses to parse.
+python_version = "3.12"
+files = ["src", "tests", "scripts"]
+mypy_path = "src"
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+warn_return_any = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_unused_configs = true
+no_implicit_optional = true
+strict_equality = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = [
+    "pdfplumber.*",
+    "rapidfuzz.*",
+    "reportlab.*",
+    "sklearn.*",
+    "celery.*",
+    # Only installed by the optional `semantic` extra, so it is absent from the
+    # default environment and from CI. LocalEmbeddingClient imports it lazily.
+    "sentence_transformers.*",
+]
+# Declared ahead of the layers that import them; mypy reports these as unused
+# until the modules that need them exist.
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["src/titrate"]
+branch = true

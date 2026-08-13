@@ -1,0 +1,32 @@
+# Secrets — never commit
+.env
+.env.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+.idea/
+*.swp
+
+# Runtime artefacts
+*.log
+.claude/settings.local.json
+
+# Generated at runtime, not committed
+fixtures/llm/**/*.tmp
+fixtures/embeddings/**/*.tmp

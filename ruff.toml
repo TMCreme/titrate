@@ -1,0 +1,21 @@
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+# docs/ holds specification prose; its fenced code blocks are illustrative, not source.
+extend-exclude = ["docs", ".venv"]
+
+[lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+
+[lint.per-file-ignores]
+"tests/*" = ["E501"]
+# `alembic revision --autogenerate` always emits `import sqlalchemy as sa` from
+# the template, whether or not the revision ends up referencing it. A migration
+# must not be the thing that fails the lint gate.
+"alembic/versions/*" = ["F401"]
+
+[lint.isort]
+known-first-party = ["titrate"]
+
+[format]
+quote-style = "double"

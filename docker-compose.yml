@@ -1,0 +1,64 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: >
+      uvicorn titrate.main:app --host 0.0.0.0 --port 8000 --reload
+      --reload-dir /app/src
+    environment:
+      DATABASE__URL: postgresql+psycopg://titrate:titrate@db:5432/titrate
+      REDIS__URL: redis://redis:6379/0
+      TITRATE_CONFIG_FILE: /app/config/default.yaml
+      LLM__MODE: ${LLM__MODE:-replay}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      VOYAGE_API_KEY: ${VOYAGE_API_KEY:-}
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./src:/app/src
+      - ./config:/app/config
+      - ./fixtures:/app/fixtures
+      - ./scripts:/app/scripts
+      - ./tests:/app/tests
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: titrate
+      POSTGRES_PASSWORD: titrate
+      POSTGRES_DB: titrate
+    volumes:
+      - titrate_pgdata:/var/lib/postgresql/data
+    ports:
+      # Published on 5433, not 5432. A natively installed PostgreSQL frequently
+      # already holds 127.0.0.1:5432 on a developer machine, and the container
+      # loses that race silently: connections reach the other server and fail on
+      # a missing role, which reads like a broken image rather than a port clash.
+      # In-cluster traffic (the app service, `make migrate`) still uses db:5432.
+      - "${POSTGRES_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U titrate -d titrate"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  titrate_pgdata:
