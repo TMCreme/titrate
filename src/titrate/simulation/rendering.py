@@ -17,27 +17,37 @@ Two consequences follow, and both are load-bearing:
     quotes, its committed checksum still matches, and every accuracy number
     measured before and after is measured against the same labels.
 *   **The corpus can be built for free.** :class:`TemplateRenderer` is the default
-    and makes no model call, which is what lets Wave 2 commit 120 documents with
-    the recording ledger still at $0.00 of its $10.00 lifetime ceiling
-    (AGENT_CONTRACT §3.1). :class:`LLMRenderer` is wired and tested against a fake
-    client here but is deliberately **not run** in this wave; Wave 3 owns the
-    first recording pass and decides whether naturalistic prose is worth the spend.
+    and makes no model call, which is what lets the repository commit 120
+    documents with the recording ledger still at $0.00 of its $10.00 lifetime
+    ceiling (AGENT_CONTRACT §3.1).
 
 Layout families (spec §5.4) are a property of the ground-truth record rather than
 of the renderer, so the same record renders as the same *kind* of document
 whichever backend produced the words.
+
+**The prose backend does not get to be trusted.** A model asked to write a
+supplier quotation is helpful by disposition, and its three most natural
+helpful acts — filling in a field the record withheld, rounding an outlier price
+back to something sensible, correcting a misspelled product name — each silently
+delete a planted test case and leave a document that still reads correctly. So
+:class:`LLMRenderer` is never used directly for the corpus. :class:`AuditedProseRenderer`
+puts :func:`audit_document` between the model and the page: a document that does
+not state exactly its record is re-asked once, and then falls back to the
+template. A partly-template corpus that is honest beats a fully-model-written one
+that has been quietly repaired.
 """
 
 from __future__ import annotations
 
+import re
 import textwrap
 from dataclasses import dataclass
 from datetime import datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from email.utils import format_datetime
 from enum import StrEnum
 from io import BytesIO
-from typing import TYPE_CHECKING, Protocol
+from typing import TYPE_CHECKING, Final, Protocol
 
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
@@ -54,12 +64,18 @@ __all__ = [
     "BUYER_EMAIL",
     "BUYER_NAME",
     "GENERATION_SYSTEM_PROMPT",
+    "MAX_PROSE_ATTEMPTS",
+    "PROSE_LINE_WIDTH",
+    "AuditFinding",
+    "AuditedProseRenderer",
     "Layout",
     "LLMRenderer",
     "QuoteRenderer",
     "RenderedDocument",
     "TemplateRenderer",
+    "audit_document",
     "build_generation_prompt",
+    "clean_prose",
     "to_email_bytes",
     "to_pdf_bytes",
 ]
@@ -360,26 +376,75 @@ class TemplateRenderer:
 
 
 GENERATION_SYSTEM_PROMPT = """\
-You write pharmaceutical supplier quotations for a procurement test corpus.
+You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.
 
-You are given the exact facts the document must state. Reproduce every value \
-verbatim — digits, units and currency codes exactly as given — and never add a \
-value that is not listed. A field that is absent from the facts must be absent \
-from the document: it was deliberately withheld, and inventing a plausible \
-number destroys the label it is measured against.
+Every fact in the document has already been decided and is given to you below. Your only job \
+is to set those facts in naturalistic supplier prose. You never decide what the document says; \
+you decide only how it is worded.
 
-Write as a real export sales desk would: a letterhead, a reference, a date, the \
-line items in the requested layout, and a short closing. Vary the wording. Do \
-not add commentary, markdown fences, or explanations of what you produced.\
+THE THREE RULES. They matter more than anything else about the document.
+
+1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately \
+withheld and is a test case. If no shelf life is given, the document states no shelf life \
+anywhere, in any wording. If no unit price is given, the document quotes no price for that \
+item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) \
+appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \
+"not specified", "to be confirmed", "TBC" or "N/A" either: say nothing at all about that \
+field. Inventing a plausible value destroys the label the document is measured against.
+
+2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros \
+and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity \
+given as 250,000 is written 250,000. Some values look wrong — a price far above the market, \
+a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce \
+them unchanged. Do not round, do not convert units, do not "correct" an implausible figure.
+
+3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. \
+Some are misspelled, some are trade names, some are trade-desk abbreviations such as \
+AMOX/CLA. Write each product name character for character as given. Do not expand an \
+abbreviation, do not substitute the generic name, do not fix a typo.
+
+INVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. \
+No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, \
+no page numbers, no telephone numbers, no VAT or registration numbers, no street address, \
+no date other than the one given.
+
+FORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside \
+the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line \
+under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), \
+never a currency symbol. Write shelf life as "N months" and lead time as "N days", using \
+those exact words. State the strength as given, e.g. "500 mg".
+
+Otherwise write as a real export sales desk would: a letterhead, a reference, a date, an \
+opening line, the line items in the requested layout, a short closing and a signature. Vary \
+the wording between documents. Output the document only — no commentary, no explanation of \
+what you produced.\
+"""
+
+_RETRY_NOTICE: Final = """\
+
+SECOND ATTEMPT. The previous rendering of these facts was rejected by an automatic check. \
+It either invented a value that is not listed above, altered one of the numbers, or dropped \
+one that is listed. Re-read the facts and set exactly those values: every number present \
+above appears in the document character for character, and nothing that is absent above \
+appears in the document in any form.\
 """
 
 
-def build_generation_prompt(truth: GroundTruthQuote) -> str:
+def build_generation_prompt(truth: GroundTruthQuote, *, attempt: int = 1) -> str:
     """The user turn for :class:`LLMRenderer` — the ground-truth record, spelled out.
 
     Deliberately a flat, readable rendering rather than the manifest JSON: the
     model is being asked to word these facts, and a schema dump invites it to
     echo field names into the prose.
+
+    **Withheld fields are named nowhere in this prompt, not even as prohibitions.**
+    Telling the model "this item has no shelf life" puts the words "shelf life"
+    in front of it at exactly the moment it is writing that item, and the
+    likeliest repair — "shelf life: to be confirmed" — is the one an extractor
+    cannot tell from a stated value. Absence is expressed by omission, and the
+    system prompt carries the rule. ``attempt`` > 1 appends a fixed re-statement
+    of that rule, fixed rather than derived from the failure so that the retry
+    prompt is a pure function of the record and replay can reproduce it.
     """
     header = [
         f"Supplier: {truth.supplier_name}, {truth.supplier_country} <{truth.supplier_email}>",
@@ -413,16 +478,287 @@ def build_generation_prompt(truth: GroundTruthQuote) -> str:
         ):
             if value is not None:
                 header.append(f"    {label}: {value}")
+
+    header.append("")
+    header.append(
+        "Set exactly these facts. Every number above appears in the document character for "
+        "character; no number that is not above appears in it at all; every product name is "
+        "written exactly as given, misspellings included."
+    )
+    if attempt > 1:
+        header.append(_RETRY_NOTICE)
     return "\n".join(header)
+
+
+# ------------------------------------------------------------------- the audit
+
+#: Wrapped at render time so a long model-written line cannot run off the right
+#: edge of the A4 page. reportlab's ``drawString`` does not clip, but pdfplumber
+#: reads the page, not the drawing call: characters outside the media box are
+#: dropped from the extraction, which would silently delete a ground-truth value
+#: from the only text an extractor ever sees.
+PROSE_LINE_WIDTH: Final = 95
+
+#: Two model attempts, then the template rendering. AGENT_CONTRACT has no rule
+#: here; the task does: a partly-template corpus that is honest beats a
+#: fully-LLM corpus that has been silently repaired.
+MAX_PROSE_ATTEMPTS: Final = 2
+
+# Typographic characters a model reaches for unprompted, folded to their ASCII
+# equivalents rather than failing the document: the base-14 PDF fonts would
+# render most of them, but the corpus is deliberately narrow-range (see the
+# TABLE_WIDTH comment) and an en dash is not a fact about the quote.
+_ASCII_FOLD: Final[dict[int, str]] = {
+    0x2018: "'", 0x2019: "'", 0x201A: "'", 0x201C: '"', 0x201D: '"', 0x201E: '"',
+    0x2013: "-", 0x2014: "-", 0x2212: "-", 0x2022: "*", 0x00A0: " ", 0x2026: "...",
+    0x00AD: "", 0x2009: " ", 0x202F: " ",
+}  # fmt: skip
+
+# Every incoterm the generator can plant. Checked as whole words: a document
+# whose incoterm was withheld must not name one, and "CIF" inside a longer token
+# is not a supplier naming a delivery term.
+_INCOTERM_CODES: Final[tuple[str, ...]] = (
+    "EXW", "FCA", "FAS", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP",
+)  # fmt: skip
+
+_CURRENCY_CODES: Final[tuple[str, ...]] = ("USD", "EUR", "GBP")
+
+# A numeral, with optional thousands separators and decimal part.
+_NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_MONTHS = re.compile(r"(\d[\d,]*)\s*months?\b", re.IGNORECASE)
+_DAYS = re.compile(r"(\d[\d,]*)\s*days?\b", re.IGNORECASE)
+
+
+@dataclass(frozen=True)
+class AuditFinding:
+    """One way a rendered document disagrees with the record it was rendered from."""
+
+    code: str
+    detail: str
+
+
+def clean_prose(text: str) -> str:
+    """Fold to ASCII, strip model furniture, and wrap to a width the page can hold.
+
+    Applied identically on the recording pass and on replay, so it is part of what
+    "the corpus regenerates byte-identically" means.
+    """
+    body = text.strip()
+    if body.startswith("```"):
+        # A fenced block is the model narrating its output rather than producing
+        # it; the fence is furniture, not content, so it is removed rather than
+        # failed — nothing inside it is a fact about the quote.
+        lines = body.split("\n")
+        lines = lines[1:]
+        while lines and lines[-1].strip().startswith("```"):
+            lines.pop()
+        body = "\n".join(lines).strip()
+
+    folded = body.translate(_ASCII_FOLD)
+    out: list[str] = []
+    for raw in folded.split("\n"):
+        line = raw.rstrip()
+        if len(line) <= PROSE_LINE_WIDTH:
+            out.append(line)
+            continue
+        indent = " " * (len(line) - len(line.lstrip()))
+        wrapped = textwrap.wrap(
+            line,
+            width=PROSE_LINE_WIDTH,
+            subsequent_indent=indent,
+            # Both off: a wrap inside "250,000" or "AMOX/CLA" would break the
+            # verbatim value the whole corpus exists to be scored against.
+            break_long_words=False,
+            break_on_hyphens=False,
+        )
+        out.extend(wrapped or [line])
+    return "\n".join(out).strip() + "\n"
+
+
+def _squeeze(text: str) -> str:
+    return " ".join(text.split())
+
+
+def _decimal_or_skip(token: str) -> Decimal | None:
+    try:
+        return Decimal(token.replace(",", ""))
+    except InvalidOperation:  # pragma: no cover - the regex cannot produce one
+        return None
+
+
+def _identity_stripped(truth: GroundTruthQuote, text: str) -> str:
+    """Remove the strings whose digits are names, not values, before counting numerals."""
+    stripped = text
+    for token in (
+        truth.quote_ref,
+        truth.supplier_name,
+        truth.supplier_email,
+        truth.supplier_country,
+        BUYER_NAME,
+        BUYER_EMAIL,
+    ):
+        stripped = stripped.replace(token, " ")
+    return stripped
+
+
+def _permitted_numbers(truth: GroundTruthQuote) -> set[Decimal]:
+    """Every numeral the document is allowed to contain.
+
+    The set is deliberately closed. "No number that is not a fact" is the single
+    check that catches the three repairs that matter — an invented shelf life, a
+    rounded outlier price, a computed line total — without having to anticipate
+    which one the model reached for.
+    """
+    allowed = {Decimal(truth.issued_at.day), Decimal(truth.issued_at.year)}
+    for token in _NUMBER.findall(truth.quote_ref):
+        if (value := _decimal_or_skip(token)) is not None:
+            allowed.add(value)
+    for line in truth.lines:
+        allowed.add(Decimal(line.line_no))
+        # Digits that are part of a *name*, not a quantity: strength units carry
+        # them ("mg/5ml"), and so do some product names. They are text the
+        # document must reproduce, so they cannot count as invented numerals.
+        for naming in (line.product_text, line.strength_unit or "", line.dosage_form or ""):
+            for token in _NUMBER.findall(naming):
+                if (value := _decimal_or_skip(token)) is not None:
+                    allowed.add(value)
+        for value in (
+            line.strength_value,
+            None if line.pack_size is None else Decimal(line.pack_size),
+            None if line.quantity is None else Decimal(line.quantity),
+            line.unit_price,
+            None if line.shelf_life_months is None else Decimal(line.shelf_life_months),
+            None if line.lead_time_days is None else Decimal(line.lead_time_days),
+        ):
+            if value is not None:
+                allowed.add(value)
+    return allowed
+
+
+def _line_findings(
+    truth: GroundTruthQuote, line: GroundTruthLine, squeezed: str, lowered: str
+) -> list[AuditFinding]:
+    where = f"line {line.line_no}"
+    findings: list[AuditFinding] = []
+
+    if line.product_text.lower() not in lowered:
+        findings.append(
+            AuditFinding(
+                "product_text_missing", f"{where}: {line.product_text!r} is not on the page"
+            )
+        )
+
+    strength = _strength(line)
+    if strength and not any(
+        variant.lower() in lowered for variant in (strength, strength.replace(" ", ""))
+    ):
+        findings.append(AuditFinding("strength_missing", f"{where}: {strength!r}"))
+
+    if line.dosage_form is not None:
+        form = line.dosage_form.replace("_", " ").lower()
+        if form not in lowered.replace("_", " "):
+            findings.append(AuditFinding("dosage_form_missing", f"{where}: {line.dosage_form!r}"))
+
+    money = _money(line, currency=None)
+    if money is not None and money not in squeezed:
+        findings.append(AuditFinding("unit_price_missing", f"{where}: {money} is not on the page"))
+
+    if line.quantity is not None and f"{line.quantity:,}" not in squeezed:
+        findings.append(AuditFinding("quantity_missing", f"{where}: {line.quantity:,}"))
+
+    if line.shelf_life_months is not None and f"{line.shelf_life_months} months" not in squeezed:
+        findings.append(
+            AuditFinding("shelf_life_missing", f"{where}: {line.shelf_life_months} months")
+        )
+
+    if line.lead_time_days is not None and f"{line.lead_time_days} days" not in squeezed:
+        findings.append(AuditFinding("lead_time_missing", f"{where}: {line.lead_time_days} days"))
+
+    return findings
+
+
+def audit_document(truth: GroundTruthQuote, text: str) -> tuple[AuditFinding, ...]:
+    """Every disagreement between a rendered document and the record behind it.
+
+    Empty means the document states exactly the facts, no more and no less. This
+    is the check that makes an LLM-written corpus usable at all: a model asked to
+    write a supplier quotation is helpful by disposition, and a helpfully invented
+    shelf life, a helpfully rounded outlier or a helpfully corrected misspelling
+    each silently delete a test case the whole evaluation is built on.
+
+    Deliberately *not* a per-line parse. Absence is checked globally — the
+    document must contain no numeral, no currency code and no incoterm that is
+    not a fact — because a repair can appear anywhere in free prose, including in
+    a summary line that belongs to no item.
+    """
+    squeezed = _squeeze(text)
+    lowered = squeezed.lower()
+    findings: list[AuditFinding] = []
+
+    if not squeezed:
+        return (AuditFinding("empty", "the model returned nothing"),)
+
+    stray = sorted({character for character in text if ord(character) > 127})
+    if stray:
+        findings.append(AuditFinding("non_ascii", "".join(stray)))
+    if "```" in text:
+        findings.append(AuditFinding("markdown_fence", "the document is wrapped in a code fence"))
+
+    if truth.quote_ref not in squeezed:
+        findings.append(AuditFinding("quote_ref_missing", truth.quote_ref))
+    if truth.supplier_name.lower() not in lowered:
+        findings.append(AuditFinding("supplier_missing", truth.supplier_name))
+
+    for line in truth.lines:
+        findings.extend(_line_findings(truth, line, squeezed, lowered))
+
+    if truth.currency is None:
+        for code in _CURRENCY_CODES:
+            if re.search(rf"\b{code}\b", squeezed):
+                findings.append(AuditFinding("currency_invented", code))
+    elif truth.currency not in squeezed:
+        findings.append(AuditFinding("currency_missing", truth.currency))
+
+    if truth.incoterm is None:
+        for code in _INCOTERM_CODES:
+            if re.search(rf"\b{code}\b", squeezed):
+                findings.append(AuditFinding("incoterm_invented", code))
+
+    permitted = _permitted_numbers(truth)
+    for token in _NUMBER.findall(_identity_stripped(truth, squeezed)):
+        value = _decimal_or_skip(token)
+        if value is not None and value not in permitted:
+            findings.append(AuditFinding("number_invented", token))
+
+    # Unit-scoped counts on top of the closed set: an invented "30 days validity"
+    # would slip past the set whenever 30 happens to be some other item's pack
+    # size, and a spurious duration next to a real one is exactly what makes a
+    # lead-time label unattributable.
+    for pattern, code, attribute in (
+        (_MONTHS, "shelf_life_invented", "shelf_life_months"),
+        (_DAYS, "lead_time_invented", "lead_time_days"),
+    ):
+        stated = {
+            Decimal(value)
+            for line in truth.lines
+            if (value := getattr(line, attribute)) is not None
+        }
+        for token in pattern.findall(squeezed):
+            value = _decimal_or_skip(token)
+            if value is not None and value not in stated:
+                findings.append(AuditFinding(code, token))
+
+    return tuple(findings)
+
+
+# ------------------------------------------------------------- the LLM backend
 
 
 class LLMRenderer:
     """Naturalistic supplier prose from the same ground-truth record.
 
-    Built and tested in Wave 2, **not run**: the recording ledger stands at $0.00
-    of a $10.00 lifetime ceiling and Wave 3 owns the first recording pass
-    (AGENT_CONTRACT §3.1). Exactly one ``text`` call per quote, so a pass over the
-    corpus costs a number that can be projected before it is spent.
+    Exactly one ``text`` call per attempt, so a pass over the corpus costs a
+    number that can be projected before it is spent.
 
     ``purpose="generation"`` routes the call through the configured generation
     model and effort, which is a YAML edit rather than a code change.
@@ -433,13 +769,57 @@ class LLMRenderer:
         self._effort = effort
 
     async def render(self, truth: GroundTruthQuote) -> RenderedDocument:
+        return await self.render_attempt(truth, attempt=1)
+
+    async def render_attempt(self, truth: GroundTruthQuote, *, attempt: int) -> RenderedDocument:
         result = await self._client.text(
             system=GENERATION_SYSTEM_PROMPT,
-            user=build_generation_prompt(truth),
+            user=build_generation_prompt(truth, attempt=attempt),
             effort=self._effort,
             purpose="generation",
         )
-        return RenderedDocument(text=result.value.strip() + "\n", calls=(result.call,))
+        return RenderedDocument(text=clean_prose(result.value), calls=(result.call,))
+
+
+class AuditedProseRenderer:
+    """:class:`LLMRenderer` with the audit in the loop and the template as the floor.
+
+    A document that fails :func:`audit_document` is re-asked once with a fixed
+    corrective notice — a different prompt, therefore a different request hash and
+    a genuinely separate fixture rather than a second charge for the same one. A
+    document that fails twice keeps its :class:`TemplateRenderer` rendering.
+
+    Every branch is a pure function of the ground-truth record and the recorded
+    responses, so replaying the fixtures re-walks the same escalation and lands on
+    the same bytes. :attr:`outcomes` records which branch each quote took, keyed
+    by corpus index, so a test can assert the mix rather than trust it.
+    """
+
+    def __init__(
+        self,
+        client: LLMClient,
+        *,
+        effort: Effort = "medium",
+        attempts: int = MAX_PROSE_ATTEMPTS,
+    ) -> None:
+        self._llm = LLMRenderer(client, effort=effort)
+        self._template = TemplateRenderer()
+        self._attempts = attempts
+        self.outcomes: dict[int, str] = {}
+        self.findings: dict[int, tuple[AuditFinding, ...]] = {}
+
+    async def render(self, truth: GroundTruthQuote) -> RenderedDocument:
+        calls: list[ModelCall] = []
+        for attempt in range(1, self._attempts + 1):
+            document = await self._llm.render_attempt(truth, attempt=attempt)
+            calls.extend(document.calls)
+            findings = audit_document(truth, document.text)
+            self.findings[truth.index] = findings
+            if not findings:
+                self.outcomes[truth.index] = f"llm:{attempt}"
+                return RenderedDocument(text=document.text, calls=tuple(calls))
+        self.outcomes[truth.index] = "template"
+        return RenderedDocument(text=self._template.render_text(truth), calls=tuple(calls))
 
 
 # ------------------------------------------------------------------ containers

@@ -314,6 +314,35 @@ async def test_adapter_sends_the_documented_request_shape() -> None:
     assert not {"temperature", "top_p", "top_k", "budget_tokens"} & set(kwargs)
 
 
+async def test_adapter_omits_effort_for_a_model_that_rejects_it() -> None:
+    """``output_config.effort`` is an HTTP 400 on Haiku 4.5, not a no-op.
+
+    ``generation`` and ``simulation`` are routed to ``claude-haiku-4-5`` as a
+    budget decision (AGENT_CONTRACT §3), so an unconditional ``output_config``
+    would fail every call of a recording pass rather than one of them. The
+    effort still resolves — it is part of the fixture key — and is only withheld
+    from the wire.
+    """
+    from titrate.infra.llm.anthropic_adapter import EFFORT_UNSUPPORTED_MODELS
+
+    response = _StubResponse(content=[_StubTextBlock("prose")])
+    client, messages = _adapter(response)
+    await client.text(system="sys", user="usr", purpose="generation")
+
+    (kwargs,) = messages.create_kwargs
+    assert kwargs["model"] == "claude-haiku-4-5"
+    assert kwargs["model"] in EFFORT_UNSUPPORTED_MODELS
+    assert "output_config" not in kwargs
+
+    # ...and the same call to an effort-capable model still carries it, so the
+    # test above is about the model rather than about the parameter being dropped.
+    opus, opus_messages = _adapter(_StubResponse(content=[_StubTextBlock("draft")]))
+    await opus.text(system="sys", user="usr", purpose="drafting")
+    (opus_kwargs,) = opus_messages.create_kwargs
+    assert opus_kwargs["model"] == "claude-opus-5"
+    assert opus_kwargs["output_config"] == {"effort": "low"}
+
+
 async def test_adapter_checks_stop_reason_before_reading_content() -> None:
     from titrate.infra.llm.errors import LLMRefusal
 

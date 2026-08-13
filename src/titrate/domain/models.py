@@ -193,6 +193,14 @@ class Quote(Base):
         default=QuoteStatus.RECEIVED.value,
         server_default=QuoteStatus.RECEIVED.value,
     )
+    # spec §4.3 rule 2 reads this and nothing else to decide whether a quote is
+    # escalated with reason EXTRACTION_FAILED. It means exactly "both the first
+    # extraction and its one repair produced output that would not validate" —
+    # never "something went wrong", which is why it is written only by
+    # ``enrichment.pipeline`` and defaults to false rather than being nullable.
+    extraction_failed_after_repair: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=text("false"), default=False
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )

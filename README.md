@@ -7,16 +7,27 @@ See `docs/spec.md` for the specification, `docs/plan.md` for the build plan, and
 engineering write-up is deliberately deferred to the end of the build (plan
 Chunk L) so it can report measured results rather than intentions.
 
-**Status: Wave 2 — seed data, repositories, corpus, policy.** On top of Wave 0's
+**Status: Wave 3 — ingestion, extraction, and the scorer.** On top of Wave 0's
 foundations (configuration, the injected clock, the LLM and embedding seams with
-record/replay, the database and migration layer) and Wave 1's domain (the four
-core tables, the pure `QuoteDocument` schemas and normalisers, the `AgentState`
-and `Action` seams, the recording budget guard), this wave adds the seeded WHO
-EML catalogue with its price history, the repository layer and the guarded status
+record/replay, the database and migration layer), Wave 1's domain (the four core
+tables, the pure `QuoteDocument` schemas and normalisers, the `AgentState` and
+`Action` seams, the recording budget guard) and Wave 2's data (the seeded WHO EML
+catalogue with its price history, the repository layer and the guarded status
 transition, the 120-quote synthetic corpus with its frozen holdout, and
-`select_action` — the decision rule the whole project is built around.
-`docs/WAVE_0_REPORT.md` through `docs/WAVE_2_REPORT.md` record exactly what
-landed in each.
+`select_action`), this wave adds PDF and email ingestion with an explicit
+no-text-layer boundary, structured extraction with exactly one repair, and the
+extraction accuracy scorer. `docs/WAVE_0_REPORT.md` through
+`docs/WAVE_3_REPORT.md` record exactly what landed in each.
+
+**There is no accuracy baseline yet, and the reason is money, not code.** The
+extraction fixtures were never recorded: the API key authenticates but its
+organisation has a zero credit balance, so every inference call returns HTTP 400
+`Your credit balance is too low`. `fixtures/llm/` therefore holds only the ledger
+and a `.gitkeep`, the five replay tests in `tests/enrichment/test_extraction.py`
+skip rather than lie, and `eval/baselines/extraction.json` does not exist. The
+pipeline, the scorer and the recording driver are all built and green offline;
+`make record-extraction && make score-commit` is the whole of what a funded
+account still owes. See `docs/WAVE_3_REPORT.md` §Money.
 
 ## Running it
 
@@ -25,6 +36,8 @@ docker compose up -d      # app on :8000, postgres on :5433, redis on :6379
 make migrate              # alembic upgrade head
 make seed                 # WHO EML catalogue, price history, 12 suppliers (idempotent)
 make corpus               # regenerate fixtures/quotes/ from the master seed
+make extract              # extract the train split from fixtures only (free, offline)
+make score                # score eval/predictions/train.json against ground truth
 make test                 # pytest
 make lint                 # ruff + the two architectural lint rules
 make typecheck            # mypy
@@ -41,7 +54,7 @@ Postgres is published on **5433**, not 5432, because a natively installed
 PostgreSQL commonly already holds 5432 and a published container port loses that
 race silently. Override with `POSTGRES_PORT`.
 
-## Three decisions worth stating up front
+## Four decisions worth stating up front
 
 Each is a place where this build knowingly diverges from what the specification
 assumed, and each is the kind of thing that is dishonest to leave implicit.
@@ -87,6 +100,18 @@ around a per-product mean, standing in for the procurement records this project
 does not have. It matters because every `PRICE_OUTSIDE_BAND` finding — and every
 number the eval reports for that rule — is computed from that series. The rule
 and the band are real; the observations they run against are invented.
+
+### A scanned PDF fails loudly; OCR is out of scope
+
+Ingestion reads native PDF text with pdfplumber. A PDF that yields fewer than 50
+recoverable non-whitespace characters raises `NoTextLayerError` naming the file,
+its character count and the threshold — it does **not** return an empty document.
+The distinction matters downstream: an empty document looks exactly like a
+supplier who quoted nothing, and would be chased, scored and escalated as one.
+OCR is a deliberate scope boundary (spec §1.4, §12), so the boundary is enforced
+in code rather than described in prose. Page markers this module inserts are
+excluded from the count, or a twelve-page scan would clear a fifty-character
+threshold on markers ingestion generated itself.
 
 ### Selective consensus diverges by prompt and effort, not by sampling
 

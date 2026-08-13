@@ -13,7 +13,8 @@ else
 PY ?= $(VENV_PY)
 endif
 
-.PHONY: help up down test lint typecheck migrate revision seed corpus shell cost
+.PHONY: help up down test lint typecheck migrate revision seed corpus shell cost \
+        extract score score-commit record-extraction record-prose
 
 help:  ## List targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -64,3 +65,35 @@ shell:  ## Interactive shell in the app container
 # ledger, so it is safe to run in the middle of a recording pass.
 cost:  ## Recording budget burn-down against the USD 10.00 ceiling
 	$(PY) scripts/show_cost.py
+
+# --- extraction: measure, then (when funded) record ------------------------
+#
+# `extract` is free and offline: it serves every model call from the committed
+# fixtures and reports the ones that have none, so it answers "how much of the
+# baseline can be produced without spending anything" before any key is used.
+# `record-extraction` is the same driver with the recording client attached —
+# it SPENDS MONEY, so check `make cost` first and read AGENT_CONTRACT §3.1.
+#
+# Both load the whole Settings object, which requires database.url even though
+# neither script opens a connection — so these targets supply the local
+# development URL rather than failing on a database they do not use. Override
+# with `make extract DB_URL=...`; an exported DATABASE__URL still wins.
+DB_URL ?= postgresql+psycopg://titrate:titrate@localhost:5433/titrate
+
+extract:  ## Extract the train split from fixtures only (free, offline)
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) scripts/record_extraction.py --replay-only
+
+record-extraction:  ## SPENDS MONEY: record extraction fixtures for the train split
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) scripts/record_extraction.py
+
+record-prose:  ## SPENDS MONEY: record model-written prose and rewrite fixtures/quotes/
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) scripts/record_prose_corpus.py --write
+
+score:  ## Score eval/predictions/train.json against the corpus ground truth
+	$(PY) -m eval.score_extraction --split train
+
+# Writes eval/baselines/extraction.json. Refused on the holdout by the scorer
+# itself, and refused on a partial run — the baseline is the number every later
+# change is judged against, so it may only ever describe a complete pass.
+score-commit:  ## Score the train split and commit the baseline
+	$(PY) -m eval.score_extraction --split train --commit

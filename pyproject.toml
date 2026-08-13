@@ -43,6 +43,11 @@ dev = [
     "mypy",
     "freezegun",
     "types-pyyaml",
+    # tests/enrichment/test_ingestion.py builds an image-only PDF with PIL to
+    # prove the no-text-layer path fires. Pillow arrives anyway as a pdfplumber
+    # dependency; it is named here because a test import should not rest on
+    # another package's dependency tree staying the shape it is today.
+    "pillow",
 ]
 semantic = [
     "sentence-transformers",
@@ -65,7 +70,10 @@ filterwarnings = ["error::DeprecationWarning:titrate.*"]
 # container and CI pin — because numpy's shipped stubs use `type` statements that
 # a 3.11 target refuses to parse.
 python_version = "3.12"
-files = ["src", "tests", "scripts"]
+# "eval" is the scoring tree (Prompt 15). It is listed explicitly rather than
+# reached by following imports from tests/, so `mypy` covers it even when the
+# tests that import it are not collected.
+files = ["src", "tests", "scripts", "eval"]
 mypy_path = "src"
 disallow_untyped_defs = true
 disallow_incomplete_defs = true

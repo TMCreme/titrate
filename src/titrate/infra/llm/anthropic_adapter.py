@@ -28,7 +28,33 @@ from titrate.infra.llm.base import (
 from titrate.infra.llm.errors import LLMError, LLMRefusal, SchemaValidationError
 from titrate.infra.llm.pricing import compute_cost
 
-__all__ = ["AnthropicLLMClient"]
+__all__ = ["EFFORT_UNSUPPORTED_MODELS", "AnthropicLLMClient", "output_config_for"]
+
+#: Models that reject ``output_config={"effort": ...}`` outright. Effort arrived
+#: with the Opus 4.5 generation and is supported from there onward; sending it to
+#: Haiku 4.5 or Sonnet 4.5 is an HTTP 400, not a no-op.
+#:
+#: This matters because ``config/default.yaml`` routes ``generation`` and
+#: ``simulation`` to ``claude-haiku-4-5`` as a deliberate budget decision
+#: (AGENT_CONTRACT §3), and both of those purposes carry a configured effort. An
+#: unconditional ``output_config`` would 400 on *every* call of a recording pass
+#: — 120 quotes' worth — for a parameter that model has no way to honour. The
+#: effort still resolves and is still hashed into the fixture key; it is only
+#: withheld from the wire, which is the honest reading of "this model does not
+#: have this control".
+EFFORT_UNSUPPORTED_MODELS: frozenset[str] = frozenset(
+    {
+        "claude-haiku-4-5",
+        "claude-sonnet-4-5",
+    }
+)
+
+
+def output_config_for(model_id: str, effort: Effort) -> dict[str, Any] | None:
+    """``output_config`` for this model, or ``None`` when it accepts no effort."""
+    if model_id in EFFORT_UNSUPPORTED_MODELS:
+        return None
+    return {"effort": effort}
 
 
 class AnthropicLLMClient:
@@ -84,16 +110,17 @@ class AnthropicLLMClient:
         purpose: Purpose,
     ) -> tuple[StructuredResult[Any], dict[str, Any]]:
         model_id, resolved_effort = resolve_model_and_effort(self._settings, purpose, effort)
-        output_config: Any = {"effort": resolved_effort}
+        output_config = output_config_for(model_id, resolved_effort)
+        extra: dict[str, Any] = {} if output_config is None else {"output_config": output_config}
 
         started = time.perf_counter()
         response = await self._client.messages.parse(
             model=model_id,
             max_tokens=self._settings.max_tokens,
             output_format=schema,
-            output_config=output_config,
             system=system,
             messages=[{"role": "user", "content": user}],
+            **extra,
         )
         latency_ms = _elapsed_ms(started)
 
@@ -118,15 +145,16 @@ class AnthropicLLMClient:
         purpose: Purpose,
     ) -> tuple[TextResult, dict[str, Any]]:
         model_id, resolved_effort = resolve_model_and_effort(self._settings, purpose, effort)
-        output_config: Any = {"effort": resolved_effort}
+        output_config = output_config_for(model_id, resolved_effort)
+        extra: dict[str, Any] = {} if output_config is None else {"output_config": output_config}
 
         started = time.perf_counter()
         response = await self._client.messages.create(
             model=model_id,
             max_tokens=self._settings.max_tokens,
-            output_config=output_config,
             system=system,
             messages=[{"role": "user", "content": user}],
+            **extra,
         )
         latency_ms = _elapsed_ms(started)
 
