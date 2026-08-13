@@ -1,0 +1,23 @@
+From: Meridian Generics Private Limited <quotes@meridian-generics.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation MGP-26-2963
+Date: Sun, 25 Jan 2026 05:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+MERIDIAN GENERICS PRIVATE LIMITED
+India | quotes@meridian-generics.example
+
+QUOTATION  Ref: MGP-26-2963
+Date: 25 January 2026
+Attn: Axmed Procurement
+Currency: GBP
+Incoterms: CPT
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   betamethasone valerate 0.1 % cream                  1        50      GBP 1.04  36 months   90 days
+
+Prices are subject to confirmation at the time of order placement.
+
+Best regards,
+Export Sales Desk
+Meridian Generics Private Limited

@@ -1,0 +1,29 @@
+From: Padma Laboratories Limited <export@padma-labs.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation PLL-26-2056
+Date: Sat, 14 Feb 2026 07:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+PADMA LABORATORIES LIMITED
+Bangladesh | export@padma-labs.example
+
+QUOTATION  Ref: PLL-26-2056
+Date: 14 February 2026
+Attn: Axmed Procurement
+Currency: GBP
+Incoterms: CIP
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   haloperidol decanoate 50 mg/ml injection           50     5,000      GBP 2.47  24 months  362 days
+
+Further to your request for pricing, please find our offer below.
+
+Additionally, for cetirizine hydroochloride 10 mg tablet we can offer packs of 14, a total
+requirement of 280 units, a unit price of GBP 0.0365, 36 months remaining shelf life on
+despatch and delivery within 28 days of a firm order.
+
+Prices are subject to confirmation at the time of order placement.
+
+Best regards,
+Export Sales Desk
+Padma Laboratories Limited

@@ -1,0 +1,34 @@
+From: Blue Nile Pharmaceutical Industries <sales@bluenile-pharma.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation BNP-26-2138
+Date: Thu, 05 Feb 2026 05:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+BLUE NILE PHARMACEUTICAL INDUSTRIES
+Egypt | sales@bluenile-pharma.example
+
+QUOTATION  Ref: BNP-26-2138
+Date: 5 February 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: DAP
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   AMPI/SOD 500 mg injection                          10     1,000      USD 5.30  60 months   60 days
+2   esrtadiol 1 mg tablet                              60     6,000    USD 0.2445  30 months   90 days
+
+With reference to your recent enquiry, we submit the following quotation.
+
+Additionally, for EPHE/SUL 30 mg/ml injection we can offer packs of 50, a total requirement
+of 50,000 units, a unit price of USD 8.22, 24 months remaining shelf life on despatch and
+delivery within 45 days of a firm order.
+
+Additionally, for NIFU 120 mg tablet we can offer packs of 100, a total requirement of
+100,000 units, a unit price of USD 0.2373, 42 months remaining shelf life on despatch and
+delivery within 30 days of a firm order.
+
+Please confirm by return so that we may reserve production capacity.
+
+With best regards,
+Export Sales Desk
+Blue Nile Pharmaceutical Industries

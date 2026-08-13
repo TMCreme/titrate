@@ -32,3 +32,6 @@ fixtures/llm/**/*.tmp
 fixtures/embeddings/**/*.tmp
 # The ledger itself IS committed (it is the budget); its flock sidecar is not.
 fixtures/llm/.ledger.json.lock
+# fixtures/quotes/ IS committed in full. The 120 rendered documents are the
+# artefact every accuracy number in the project is measured against, and the
+# frozen holdout is only frozen if its bytes are in the repository.

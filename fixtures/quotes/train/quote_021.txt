@@ -1,0 +1,28 @@
+From: Meridian Generics Private Limited <quotes@meridian-generics.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation MGP-26-7567
+Date: Sat, 14 Feb 2026 05:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+MERIDIAN GENERICS PRIVATE LIMITED
+India | quotes@meridian-generics.example
+
+QUOTATION  Ref: MGP-26-7567
+Date: 14 February 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: FOB
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   medrxyprogesterone acetate 150 mg/ml injection      1        20      USD 8.94  24 months  120 days
+2   CEFO/SOD 1 g injection                              1       100      USD 4.95  24 months   60 days
+3   prednisolone acetate 1 % drops                     24     2,400    USD 0.5840  30 months   45 days
+4   Atrovent 20 mcg/dose inhaler                       10       200    USD 0.5536  24 months   30 days
+5   olanzapine 5 mg tablet                           1000 5,000,000    USD 0.0379  24 months   21 days
+6   voiconazole 200 mg tablet                          14    35,000    USD 0.1461  60 months   21 days
+
+Prices are subject to confirmation at the time of order placement.
+
+Best regards,
+Export Sales Desk
+Meridian Generics Private Limited

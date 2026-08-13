@@ -20,6 +20,9 @@ services:
       - ./fixtures:/app/fixtures
       - ./scripts:/app/scripts
       - ./tests:/app/tests
+      # `make seed` reads data/who_eml.csv relative to the source root. Mounted
+      # like the rest of the tree so editing the catalogue does not need a rebuild.
+      - ./data:/app/data
     ports:
       - "8000:8000"
     depends_on:

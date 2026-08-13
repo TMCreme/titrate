@@ -1,0 +1,26 @@
+From: Cape Point Pharmaceuticals Pty Limited <quotes@capepoint-pharma.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation CPP-26-9517
+Date: Thu, 12 Feb 2026 06:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+CAPE POINT PHARMACEUTICALS PTY LIMITED
+South Africa | quotes@capepoint-pharma.example
+
+QUOTATION  Ref: CPP-26-9517
+Date: 12 February 2026
+Attn: Axmed Procurement
+Currency: GBP
+Incoterms: FOB
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   bevacizuumab 25 mg/ml injection                   100    10,000      GBP 3.46  24 months   28 days
+2   cloxacillin sodium 500 mg capsule                  28     1,400    GBP 0.6499  36 months   21 days
+3   enalapril maleate 10 mg tablet                    100   250,000    GBP 0.0009  24 months   30 days
+4   ALUM/HYD 500 mg tablet                             28    14,000    GBP 0.0587  60 months   75 days
+
+Prices are subject to confirmation at the time of order placement.
+
+Best regards,
+Export Sales Desk
+Cape Point Pharmaceuticals Pty Limited

@@ -1,0 +1,23 @@
+From: Zhenhai Sunrise Pharmaceutical Company <intl@zhenhai-sunrise.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation ZSP-26-7027
+Date: Wed, 21 Jan 2026 08:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+ZHENHAI SUNRISE PHARMACEUTICAL COMPANY
+China | intl@zhenhai-sunrise.example
+
+QUOTATION  Ref: ZSP-26-7027
+Date: 21 January 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: CIF
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   hydrochloorothiazide 25 mg tablet                 100   500,000    USD 0.0711  24 months   45 days
+
+This quotation is valid for 30 days from the date of issue.
+
+Kind regards,
+Export Sales Desk
+Zhenhai Sunrise Pharmaceutical Company

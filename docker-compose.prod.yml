@@ -43,11 +43,10 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    # Seeding is idempotent, so this runs unconditionally on every deploy: a
+    # second run inserts nothing, and a deploy that failed halfway resumes.
     command: >
-      sh -c "alembic upgrade head &&
-      if python -c 'import importlib.util, sys; sys.exit(0 if importlib.util.find_spec(\"titrate.domain.seed.__main__\") else 1)';
-      then python -m titrate.domain.seed;
-      else echo 'seed: titrate.domain.seed has no entrypoint yet — skipping'; fi"
+      sh -c "alembic upgrade head && python -m titrate.domain.seed"
     environment: *app-env
     restart: "no"
     depends_on:

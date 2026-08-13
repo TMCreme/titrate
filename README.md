@@ -7,18 +7,24 @@ See `docs/spec.md` for the specification, `docs/plan.md` for the build plan, and
 engineering write-up is deliberately deferred to the end of the build (plan
 Chunk L) so it can report measured results rather than intentions.
 
-**Status: Wave 1 — domain and budget.** On top of Wave 0's foundations
-(configuration, the injected clock, the LLM and embedding seams with
-record/replay, the database and migration layer) this wave adds the four core
-tables, the pure `QuoteDocument` schemas and normalisers, the `AgentState` and
-`Action` seams, and the recording budget guard. `docs/WAVE_0_REPORT.md` and
-`docs/WAVE_1_REPORT.md` record exactly what landed in each.
+**Status: Wave 2 — seed data, repositories, corpus, policy.** On top of Wave 0's
+foundations (configuration, the injected clock, the LLM and embedding seams with
+record/replay, the database and migration layer) and Wave 1's domain (the four
+core tables, the pure `QuoteDocument` schemas and normalisers, the `AgentState`
+and `Action` seams, the recording budget guard), this wave adds the seeded WHO
+EML catalogue with its price history, the repository layer and the guarded status
+transition, the 120-quote synthetic corpus with its frozen holdout, and
+`select_action` — the decision rule the whole project is built around.
+`docs/WAVE_0_REPORT.md` through `docs/WAVE_2_REPORT.md` record exactly what
+landed in each.
 
 ## Running it
 
 ```sh
 docker compose up -d      # app on :8000, postgres on :5433, redis on :6379
 make migrate              # alembic upgrade head
+make seed                 # WHO EML catalogue, price history, 12 suppliers (idempotent)
+make corpus               # regenerate fixtures/quotes/ from the master seed
 make test                 # pytest
 make lint                 # ruff + the two architectural lint rules
 make typecheck            # mypy
@@ -35,10 +41,10 @@ Postgres is published on **5433**, not 5432, because a natively installed
 PostgreSQL commonly already holds 5432 and a published container port loses that
 race silently. Override with `POSTGRES_PORT`.
 
-## Two decisions worth stating up front
+## Three decisions worth stating up front
 
-Both are places where this build knowingly diverges from what the specification
-assumed, and both are the kind of thing that is dishonest to leave implicit.
+Each is a place where this build knowingly diverges from what the specification
+assumed, and each is the kind of thing that is dishonest to leave implicit.
 
 ### The default embedder is lexical, not semantic
 
@@ -62,6 +68,25 @@ automatically when `VOYAGE_API_KEY` is present) and `LocalEmbeddingClient`
 distribution says the trade stopped paying. `catalogue_embedding` stores
 `model_id` alongside every vector, so switching adapters invalidates the cache
 rather than silently mixing two vector spaces.
+
+### The corpus and the price history are synthetic, and no model wrote either
+
+The 120 supplier quotations in `fixtures/quotes/` were **rendered by a
+deterministic template renderer, not by a language model.** `LLMRenderer` exists
+beside it, is prompted and tested, and is what `llm.models.generation` in the
+config refers to — but it has never been run for real, and the ledger is still at
+$0.00. The ground truth is written first and the document is rendered from it, so
+prose is the only thing a model would contribute; the manifest, the planted
+anomalies and the 90/30 split are keyed to the ground truth and would survive a
+later re-prose unchanged. A pass over all 120 quotes at the configured
+`claude-haiku-4-5` is projected at **$0.24** (about $1.18 if `generation` moved
+to Opus), measured from the prompts the renderer actually builds.
+
+The **price history is synthetic too**: 36 lognormal observations per product
+around a per-product mean, standing in for the procurement records this project
+does not have. It matters because every `PRICE_OUTSIDE_BAND` finding — and every
+number the eval reports for that rule — is computed from that series. The rule
+and the band are real; the observations they run against are invented.
 
 ### Selective consensus diverges by prompt and effort, not by sampling
 

@@ -1,0 +1,28 @@
+From: Amazonia Farmaceutica Ltda <comercial@amazonia-farma.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation AFL-26-7423
+Date: Wed, 25 Feb 2026 07:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+AMAZONIA FARMACEUTICA LTDA
+Brazil | comercial@amazonia-farma.example
+
+QUOTATION  Ref: AFL-26-7423
+Date: 25 February 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: CIP
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   PYRI/HYD 25 mg tablet                              60   300,000    USD 0.0294  42 months   75 days
+2   ferrous suflate 200 mg tablet                      30    75,000    USD 0.0087  36 months   14 days
+3   epeotin alfa 4000 IU/ml injection                  50   125,000     USD 13.82  36 months   30 days
+4   Herceptin 440 mg injection                        100    10,000    USD 0.5295  24 months  120 days
+5   METO/HYD 10 mg tablet                              28   140,000    USD 0.0964  42 months   21 days
+6   BISA 5 mg tablet                                   30    15,000    USD 0.0185  60 months  120 days
+
+This quotation is valid for 30 days from the date of issue.
+
+Kind regards,
+Export Sales Desk
+Amazonia Farmaceutica Ltda

@@ -1,0 +1,30 @@
+From: Nordwind Arzneimittel GmbH <export@nordwind-arzneimittel.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation NAG-26-9341
+Date: Mon, 22 Dec 2025 01:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+NORDWIND ARZNEIMITTEL GMBH
+Germany | export@nordwind-arzneimittel.example
+
+QUOTATION  Ref: NAG-26-9341
+Date: 22 December 2025
+Attn: Axmed Procurement
+Currency: EUR
+Incoterms: DAP
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   tamoxiefn citrate 20 mg tablet                    100     5,000    EUR 0.1579  30 months   90 days
+2   TRAN/ACI 100 mg/ml injection                      100   500,000      EUR 2.84  36 months   30 days
+
+With reference to your recent enquiry, we submit the following quotation.
+
+Additionally, for Controloc 40 mg tablet we can offer packs of 20, a total requirement of
+1,000 units, a unit price of EUR 0.0071, 30 months remaining shelf life on despatch and
+delivery within 28 days of a firm order.
+
+Please confirm by return so that we may reserve production capacity.
+
+With best regards,
+Export Sales Desk
+Nordwind Arzneimittel GmbH

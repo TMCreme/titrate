@@ -1,0 +1,39 @@
+From: Blue Nile Pharmaceutical Industries <sales@bluenile-pharma.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation BNP-26-4125
+Date: Sun, 08 Feb 2026 05:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+BLUE NILE PHARMACEUTICAL INDUSTRIES
+Egypt | sales@bluenile-pharma.example
+
+QUOTATION  Ref: BNP-26-4125
+Date: 8 February 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: CIF
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   calcium carbonate 500 mg tablet                    28       560    USD 0.6367  30 months   75 days
+2   METH/HYD 5 mg tablet                               30    30,000    USD 0.0139  60 months   60 days
+3   meeropenem 500 mg injection                         5     2,500      USD 1.87  30 months   30 days
+
+With reference to your recent enquiry, we submit the following quotation.
+
+Additionally, for RISP 2 mg tablet we can offer packs of 20, a total requirement of 20,000
+units, a unit price of USD 0.3230, 36 months remaining shelf life on despatch and delivery
+within 14 days of a firm order.
+
+Additionally, for melrasoprol 36 mg/ml injection we can offer packs of 100, a total
+requirement of 25,000 units, a unit price of USD 0.5671, 30 months remaining shelf life on
+despatch and delivery within 90 days of a firm order.
+
+Additionally, for clindamyci hydrochloride 150 mg capsule we can offer packs of 28, a total
+requirement of 28,000 units, a unit price of USD 0.0147, 36 months remaining shelf life on
+despatch and delivery within 45 days of a firm order.
+
+Please confirm by return so that we may reserve production capacity.
+
+With best regards,
+Export Sales Desk
+Blue Nile Pharmaceutical Industries

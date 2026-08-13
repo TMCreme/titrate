@@ -1,0 +1,26 @@
+From: Blue Nile Pharmaceutical Industries <sales@bluenile-pharma.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation BNP-26-9390
+Date: Fri, 26 Dec 2025 09:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+BLUE NILE PHARMACEUTICAL INDUSTRIES
+Egypt | sales@bluenile-pharma.example
+
+QUOTATION  Ref: BNP-26-9390
+Date: 26 December 2025
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: CIP
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   heparin sodium 5000 IU/ml injection                50    25,000    USD 0.6874  36 months   60 days
+2   nifurtimox 120 mg tablet                           20       400    USD 0.2428  24 months   30 days
+3   diethylcarbamazine citrate 50 mg tablet            30    75,000    USD 0.0109  24 months   45 days
+4   TIOT/BRO 18 mcg inhaler                             3    15,000    USD 0.1671  60 months   28 days
+
+Prices are subject to confirmation at the time of order placement.
+
+Best regards,
+Export Sales Desk
+Blue Nile Pharmaceutical Industries

@@ -13,7 +13,7 @@ else
 PY ?= $(VENV_PY)
 endif
 
-.PHONY: help up down test lint typecheck migrate revision seed shell cost
+.PHONY: help up down test lint typecheck migrate revision seed corpus shell cost
 
 help:  ## List targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -44,8 +44,18 @@ migrate:  ## alembic upgrade head inside the app container
 revision:  ## Autogenerate a migration: make revision m="add quote_line"
 	$(COMPOSE) run --rm $(APP) alembic revision --autogenerate -m "$(m)"
 
-seed:  ## Seed catalogue, price history and suppliers
-	$(COMPOSE) run --rm $(APP) $(PY) -m titrate.domain.seed
+# `python`, not $(PY): this runs inside the app container, which installs into
+# the interpreter on PATH and has no .venv. $(PY) would resolve to the host's
+# .venv/bin/python and not exist there.
+seed:  ## Seed catalogue, price history and suppliers (idempotent)
+	$(COMPOSE) run --rm $(APP) python -m titrate.domain.seed
+
+# Regenerating overwrites fixtures/quotes/ in place and is byte-identical from
+# the master seed, so running this by accident is harmless — and the frozen
+# holdout checksum test is what makes that claim checkable rather than hoped for.
+# Runs on the host: the generator needs no database and no network.
+corpus:  ## Regenerate the 120-quote synthetic corpus into fixtures/quotes/
+	$(PY) -m titrate.simulation.generator
 
 shell:  ## Interactive shell in the app container
 	$(COMPOSE) run --rm $(APP) bash

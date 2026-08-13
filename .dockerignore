@@ -1,0 +1,33 @@
+# The Dockerfile ends in `COPY . .`, so without this file the image ships the
+# host's `.venv` — a macOS virtualenv, on top of the Linux one pip just built —
+# along with .git and every cache directory. That is not only weight: an image
+# carrying a second interpreter's site-packages is an image that can behave
+# differently from the one that was tested.
+#
+# data/ and fixtures/ are deliberately NOT excluded. `python -m titrate.domain.seed`
+# reads data/who_eml.csv from the image, and replay mode reads fixtures/llm.
+
+.venv/
+venv/
+.git/
+.github/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.coverage
+htmlcov/
+dist/
+build/
+
+.env
+.env.local
+*.pem
+*.key
+
+.DS_Store
+.idea/
+*.swp
+docs/

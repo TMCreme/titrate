@@ -1,0 +1,23 @@
+From: Zhenhai Sunrise Pharmaceutical Company <intl@zhenhai-sunrise.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation ZSP-26-9016
+Date: Mon, 09 Feb 2026 09:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+ZHENHAI SUNRISE PHARMACEUTICAL COMPANY
+China | intl@zhenhai-sunrise.example
+
+QUOTATION  Ref: ZSP-26-9016
+Date: 9 February 2026
+Attn: Axmed Procurement
+Currency: GBP
+Incoterms: CFR
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   mesalamine 400 mg tablet                           28    28,000    GBP 0.0088  36 months   21 days
+
+Please confirm by return so that we may reserve production capacity.
+
+With best regards,
+Export Sales Desk
+Zhenhai Sunrise Pharmaceutical Company

@@ -1,0 +1,347 @@
+inn,strength_value,strength_unit,dosage_form,route,atc_code
+bupivacaine hydrochloride,5,mg/ml,injection,parenteral,N01BB01
+lidocaine hydrochloride,20,mg/ml,injection,parenteral,N01BB02
+ketamine hydrochloride,50,mg/ml,injection,parenteral,N01AX03
+propofol,10,mg/ml,injection,parenteral,N01AX10
+thiopental sodium,500,mg,powder for injection,parenteral,N01AF03
+isoflurane,,,inhalation,inhalation,N01AB06
+halothane,,,inhalation,inhalation,N01AB01
+ephedrine sulfate,30,mg/ml,injection,parenteral,C01CA26
+atropine sulfate,1,mg/ml,injection,parenteral,A03BA01
+midazolam,5,mg/ml,injection,parenteral,N05CD08
+paracetamol,500,mg,tablet,oral,N02BE01
+paracetamol,120,mg/5ml,oral suspension,oral,N02BE01
+paracetamol,100,mg,suppository,rectal,N02BE01
+ibuprofen,200,mg,tablet,oral,M01AE01
+ibuprofen,400,mg,tablet,oral,M01AE01
+ibuprofen,100,mg/5ml,oral suspension,oral,M01AE01
+acetylsalicylic acid,300,mg,tablet,oral,N02BA01
+acetylsalicylic acid,75,mg,tablet,oral,B01AC06
+diclofenac sodium,50,mg,tablet,oral,M01AB05
+codeine phosphate,30,mg,tablet,oral,R05DA04
+morphine sulfate,10,mg,tablet,oral,N02AA01
+morphine sulfate,10,mg/ml,injection,parenteral,N02AA01
+morphine sulfate,10,mg/5ml,oral solution,oral,N02AA01
+fentanyl citrate,50,mcg/ml,injection,parenteral,N01AH01
+methadone hydrochloride,5,mg,tablet,oral,N07BC02
+tramadol hydrochloride,50,mg,capsule,oral,N02AX02
+naloxone hydrochloride,400,mcg/ml,injection,parenteral,V03AB15
+allopurinol,100,mg,tablet,oral,M04AA01
+colchicine,500,mcg,tablet,oral,M04AC01
+hydroxychloroquine sulfate,200,mg,tablet,oral,P01BA02
+methotrexate,2.5,mg,tablet,oral,L01BA01
+azathioprine,50,mg,tablet,oral,L04AX01
+prednisolone,5,mg,tablet,oral,H02AB06
+sulfasalazine,500,mg,tablet,oral,A07EC01
+dexamethasone,4,mg/ml,injection,parenteral,H02AB02
+dexamethasone,500,mcg,tablet,oral,H02AB02
+epinephrine,1,mg/ml,injection,parenteral,C01CA24
+loratadine,10,mg,tablet,oral,R06AX13
+cetirizine hydrochloride,10,mg,tablet,oral,R06AE07
+chlorphenamine maleate,4,mg,tablet,oral,R06AB04
+hydrocortisone sodium succinate,100,mg,powder for injection,parenteral,H02AB09
+acetylcysteine,200,mg/ml,injection,parenteral,V03AB23
+charcoal activated,50,g,powder,oral,A07BA01
+calcium gluconate,100,mg/ml,injection,parenteral,A12AA03
+deferoxamine mesylate,500,mg,powder for injection,parenteral,V03AC01
+methylthioninium chloride,10,mg/ml,injection,parenteral,V03AB17
+penicillamine,250,mg,capsule,oral,M01CC01
+sodium thiosulfate,250,mg/ml,injection,parenteral,V03AB06
+protamine sulfate,10,mg/ml,injection,parenteral,V03AB14
+carbamazepine,200,mg,tablet,oral,N03AF01
+diazepam,5,mg,tablet,oral,N05BA01
+diazepam,5,mg/ml,injection,parenteral,N05BA01
+lamotrigine,100,mg,tablet,oral,N03AX09
+levetiracetam,500,mg,tablet,oral,N03AX14
+magnesium sulfate,500,mg/ml,injection,parenteral,B05XA05
+phenobarbital,30,mg,tablet,oral,N03AA02
+phenytoin sodium,100,mg,capsule,oral,N03AB02
+valproic acid,200,mg,tablet,oral,N03AG01
+ethosuximide,250,mg,capsule,oral,N03AD01
+albendazole,400,mg,tablet,oral,P02CA03
+mebendazole,100,mg,tablet,oral,P02CA01
+levamisole hydrochloride,50,mg,tablet,oral,P02CE01
+niclosamide,500,mg,tablet,oral,P02DA01
+praziquantel,600,mg,tablet,oral,P02BA01
+pyrantel embonate,250,mg,tablet,oral,P02CC01
+ivermectin,3,mg,tablet,oral,P02CF01
+diethylcarbamazine citrate,50,mg,tablet,oral,P02CB02
+amoxicillin,500,mg,capsule,oral,J01CA04
+amoxicillin,250,mg/5ml,oral suspension,oral,J01CA04
+amoxicillin + clavulanic acid,,,tablet,oral,J01CR02
+ampicillin sodium,500,mg,powder for injection,parenteral,J01CA01
+benzathine benzylpenicillin,1.44,g,powder for injection,parenteral,J01CE08
+benzylpenicillin sodium,600,mg,powder for injection,parenteral,J01CE01
+phenoxymethylpenicillin,250,mg,tablet,oral,J01CE02
+cloxacillin sodium,500,mg,capsule,oral,J01CF02
+piperacillin + tazobactam,,,powder for injection,parenteral,J01CR05
+cefalexin,250,mg,capsule,oral,J01DB01
+cefazolin sodium,1,g,powder for injection,parenteral,J01DB04
+cefixime,200,mg,capsule,oral,J01DD08
+cefotaxime sodium,1,g,powder for injection,parenteral,J01DD01
+ceftriaxone sodium,1,g,powder for injection,parenteral,J01DD04
+ceftazidime,1,g,powder for injection,parenteral,J01DD02
+cefuroxime axetil,250,mg,tablet,oral,J01DC02
+meropenem,500,mg,powder for injection,parenteral,J01DH02
+imipenem + cilastatin,,,powder for injection,parenteral,J01DH51
+azithromycin,500,mg,tablet,oral,J01FA10
+azithromycin,200,mg/5ml,oral suspension,oral,J01FA10
+clarithromycin,500,mg,tablet,oral,J01FA09
+erythromycin ethylsuccinate,250,mg,tablet,oral,J01FA01
+clindamycin hydrochloride,150,mg,capsule,oral,J01FF01
+doxycycline hyclate,100,mg,capsule,oral,J01AA02
+ciprofloxacin hydrochloride,500,mg,tablet,oral,J01MA02
+levofloxacin,500,mg,tablet,oral,J01MA12
+moxifloxacin hydrochloride,400,mg,tablet,oral,J01MA14
+gentamicin sulfate,40,mg/ml,injection,parenteral,J01GB03
+amikacin sulfate,250,mg/ml,injection,parenteral,J01GB06
+vancomycin hydrochloride,500,mg,powder for injection,parenteral,J01XA01
+metronidazole,400,mg,tablet,oral,J01XD01
+metronidazole,5,mg/ml,infusion,parenteral,J01XD01
+nitrofurantoin,100,mg,tablet,oral,J01XE01
+sulfamethoxazole + trimethoprim,,,tablet,oral,J01EE01
+chloramphenicol sodium succinate,1,g,powder for injection,parenteral,J01BA01
+spectinomycin hydrochloride,2,g,powder for injection,parenteral,J01XX04
+fosfomycin trometamol,3,g,powder,oral,J01XX01
+linezolid,600,mg,tablet,oral,J01XX08
+isoniazid,300,mg,tablet,oral,J04AC01
+rifampicin,150,mg,capsule,oral,J04AB02
+rifampicin,300,mg,capsule,oral,J04AB02
+pyrazinamide,400,mg,tablet,oral,J04AK01
+ethambutol hydrochloride,400,mg,tablet,oral,J04AK02
+streptomycin sulfate,1,g,powder for injection,parenteral,J01GA01
+bedaquiline,100,mg,tablet,oral,J04AK05
+delamanid,50,mg,tablet,oral,J04AK06
+pretomanid,200,mg,tablet,oral,J04AK08
+clofazimine,100,mg,capsule,oral,J04BA01
+dapsone,100,mg,tablet,oral,J04BA02
+cycloserine,250,mg,capsule,oral,J04AB01
+ethionamide,250,mg,tablet,oral,J04AD03
+aminosalicylic acid,4,g,powder,oral,J04AA01
+fluconazole,200,mg,capsule,oral,J02AC01
+fluconazole,2,mg/ml,infusion,parenteral,J02AC01
+itraconazole,100,mg,capsule,oral,J02AC02
+voriconazole,200,mg,tablet,oral,J02AC03
+amphotericin b,50,mg,powder for injection,parenteral,J02AA01
+griseofulvin,500,mg,tablet,oral,D01BA01
+nystatin,100000,IU,tablet,oral,A07AA02
+clotrimazole,500,mg,pessary,vaginal,G01AF02
+miconazole nitrate,2,%,cream,topical,D01AC02
+flucytosine,250,mg,capsule,oral,J02AX01
+terbinafine hydrochloride,250,mg,tablet,oral,D01BA02
+aciclovir,200,mg,tablet,oral,J05AB01
+aciclovir,250,mg,powder for injection,parenteral,J05AB01
+oseltamivir phosphate,75,mg,capsule,oral,J05AH02
+ribavirin,200,mg,capsule,oral,J05AP01
+sofosbuvir,400,mg,tablet,oral,J05AP08
+daclatasvir,60,mg,tablet,oral,J05AP07
+ledipasvir + sofosbuvir,,,tablet,oral,J05AP51
+entecavir,500,mcg,tablet,oral,J05AF10
+tenofovir disoproxil fumarate,300,mg,tablet,oral,J05AF07
+lamivudine,150,mg,tablet,oral,J05AF05
+zidovudine,300,mg,tablet,oral,J05AF01
+abacavir sulfate,300,mg,tablet,oral,J05AF06
+emtricitabine,200,mg,capsule,oral,J05AF09
+efavirenz,600,mg,tablet,oral,J05AG03
+nevirapine,200,mg,tablet,oral,J05AG01
+dolutegravir,50,mg,tablet,oral,J05AJ03
+raltegravir,400,mg,tablet,oral,J05AJ01
+atazanavir sulfate,300,mg,capsule,oral,J05AE08
+ritonavir,100,mg,tablet,oral,J05AE03
+lopinavir + ritonavir,,,tablet,oral,J05AR10
+darunavir,600,mg,tablet,oral,J05AE10
+artemether + lumefantrine,,,tablet,oral,P01BF01
+artesunate,60,mg,powder for injection,parenteral,P01BE03
+artemether,80,mg/ml,injection,parenteral,P01BE02
+amodiaquine hydrochloride,200,mg,tablet,oral,P01BA06
+chloroquine phosphate,150,mg,tablet,oral,P01BA01
+primaquine phosphate,15,mg,tablet,oral,P01BA03
+quinine sulfate,300,mg,tablet,oral,P01BC01
+quinine dihydrochloride,300,mg/ml,injection,parenteral,P01BC01
+sulfadoxine + pyrimethamine,,,tablet,oral,P01BD51
+mefloquine hydrochloride,250,mg,tablet,oral,P01BC02
+dihydroartemisinin + piperaquine,,,tablet,oral,P01BF05
+proguanil hydrochloride,100,mg,tablet,oral,P01BB01
+pentamidine isethionate,300,mg,powder for injection,parenteral,P01CX01
+suramin sodium,1,g,powder for injection,parenteral,P01CX02
+melarsoprol,36,mg/ml,injection,parenteral,P01CD01
+nifurtimox,120,mg,tablet,oral,P01CC01
+benznidazole,100,mg,tablet,oral,P01CA02
+miltefosine,50,mg,capsule,oral,L01XX09
+sodium stibogluconate,100,mg/ml,injection,parenteral,P01CB01
+paromomycin sulfate,375,mg,capsule,oral,A07AA06
+sumatriptan succinate,50,mg,tablet,oral,N02CC01
+ergotamine tartrate,1,mg,tablet,oral,N02CA02
+propranolol hydrochloride,40,mg,tablet,oral,C07AA05
+cyclophosphamide,500,mg,powder for injection,parenteral,L01AA01
+cisplatin,1,mg/ml,injection,parenteral,L01XA01
+carboplatin,10,mg/ml,injection,parenteral,L01XA02
+doxorubicin hydrochloride,50,mg,powder for injection,parenteral,L01DB01
+etoposide,20,mg/ml,injection,parenteral,L01CB01
+fluorouracil,50,mg/ml,injection,parenteral,L01BC02
+vincristine sulfate,1,mg/ml,injection,parenteral,L01CA02
+vinblastine sulfate,10,mg,powder for injection,parenteral,L01CA01
+paclitaxel,6,mg/ml,injection,parenteral,L01CD01
+cytarabine,100,mg,powder for injection,parenteral,L01BC01
+mercaptopurine,50,mg,tablet,oral,L01BB02
+imatinib mesylate,400,mg,tablet,oral,L01EA01
+rituximab,10,mg/ml,infusion,parenteral,L01FA01
+trastuzumab,440,mg,powder for injection,parenteral,L01FD01
+bevacizumab,25,mg/ml,injection,parenteral,L01FG01
+tamoxifen citrate,20,mg,tablet,oral,L02BA01
+anastrozole,1,mg,tablet,oral,L02BG03
+bleomycin sulfate,15,mg,powder for injection,parenteral,L01DC01
+dacarbazine,200,mg,powder for injection,parenteral,L01AX04
+ciclosporin,25,mg,capsule,oral,L04AD01
+calcium folinate,15,mg,tablet,oral,V03AF03
+ondansetron hydrochloride,4,mg,tablet,oral,A04AA01
+ondansetron hydrochloride,2,mg/ml,injection,parenteral,A04AA01
+filgrastim,300,mcg/ml,injection,parenteral,L03AA02
+hydroxycarbamide,500,mg,capsule,oral,L01XX05
+levodopa + carbidopa,,,tablet,oral,N04BA02
+biperiden hydrochloride,2,mg,tablet,oral,N04AA02
+ferrous sulfate,200,mg,tablet,oral,B03AA07
+ferrous fumarate,200,mg,tablet,oral,B03AA02
+folic acid,5,mg,tablet,oral,B03BB01
+hydroxocobalamin,1,mg/ml,injection,parenteral,B03BA03
+heparin sodium,5000,IU/ml,injection,parenteral,B01AB01
+enoxaparin sodium,100,mg/ml,injection,parenteral,B01AB05
+warfarin sodium,5,mg,tablet,oral,B01AA03
+clopidogrel bisulfate,75,mg,tablet,oral,B01AC04
+tranexamic acid,100,mg/ml,injection,parenteral,B02AA02
+phytomenadione,10,mg/ml,injection,parenteral,B02BA01
+desmopressin acetate,4,mcg/ml,injection,parenteral,H01BA02
+epoetin alfa,4000,IU/ml,injection,parenteral,B03XA01
+streptokinase,1500000,IU,powder for injection,parenteral,B01AD01
+alteplase,50,mg,powder for injection,parenteral,B01AD02
+amlodipine besylate,5,mg,tablet,oral,C08CA01
+atenolol,50,mg,tablet,oral,C07AB03
+bisoprolol fumarate,5,mg,tablet,oral,C07AB07
+enalapril maleate,10,mg,tablet,oral,C09AA02
+lisinopril,10,mg,tablet,oral,C09AA03
+losartan potassium,50,mg,tablet,oral,C09CA01
+hydrochlorothiazide,25,mg,tablet,oral,C03AA03
+furosemide,40,mg,tablet,oral,C03CA01
+furosemide,10,mg/ml,injection,parenteral,C03CA01
+spironolactone,25,mg,tablet,oral,C03DA01
+digoxin,250,mcg,tablet,oral,C01AA05
+verapamil hydrochloride,80,mg,tablet,oral,C08DA01
+nifedipine,20,mg,tablet,oral,C08CA05
+glyceryl trinitrate,500,mcg,tablet,sublingual,C01DA02
+isosorbide dinitrate,5,mg,tablet,sublingual,C01DA08
+methyldopa,250,mg,tablet,oral,C02AB01
+hydralazine hydrochloride,20,mg,powder for injection,parenteral,C02DB02
+simvastatin,20,mg,tablet,oral,C10AA01
+atorvastatin calcium,20,mg,tablet,oral,C10AA05
+dopamine hydrochloride,40,mg/ml,injection,parenteral,C01CA04
+dobutamine hydrochloride,12.5,mg/ml,injection,parenteral,C01CA07
+amiodarone hydrochloride,200,mg,tablet,oral,C01BD01
+mannitol,100,mg/ml,infusion,parenteral,B05BC01
+betamethasone valerate,0.1,%,cream,topical,D07AC01
+hydrocortisone acetate,1,%,cream,topical,D07AA02
+benzyl benzoate,25,%,lotion,topical,P03AX01
+permethrin,5,%,cream,topical,P03AC04
+podophyllotoxin,0.5,%,solution,topical,D06BB04
+salicylic acid,5,%,ointment,topical,D01AE12
+silver sulfadiazine,1,%,cream,topical,D06BA01
+calamine,15,%,lotion,topical,D02AB
+coal tar,5,%,ointment,topical,D05AA
+selenium sulfide,2.5,%,shampoo,topical,D01AE13
+zinc oxide,15,%,ointment,topical,D02AB
+ketoconazole,2,%,shampoo,topical,D01AC08
+barium sulfate,,,powder,oral,V08BA01
+iohexol,300,mg/ml,injection,parenteral,V08AB02
+fluorescein sodium,1,%,drops,ophthalmic,S01JA01
+chlorhexidine gluconate,5,%,solution,topical,D08AC02
+ethanol,70,%,solution,topical,D08AX08
+povidone iodine,10,%,solution,topical,D08AG02
+sodium hypochlorite,5,%,solution,topical,D08AX07
+glutaral,2,%,solution,topical,
+omeprazole,20,mg,capsule,oral,A02BC01
+pantoprazole sodium,40,mg,tablet,oral,A02BC02
+ranitidine hydrochloride,150,mg,tablet,oral,A02BA02
+aluminium hydroxide,500,mg,tablet,oral,A02AB01
+metoclopramide hydrochloride,10,mg,tablet,oral,A03FA01
+hyoscine butylbromide,20,mg/ml,injection,parenteral,A03BB01
+senna,7.5,mg,tablet,oral,A06AB06
+oral rehydration salts,,,powder,oral,A07CA
+zinc sulfate,20,mg,tablet,oral,A12CB01
+loperamide hydrochloride,2,mg,capsule,oral,A07DA03
+mesalazine,400,mg,tablet,oral,A07EC02
+lactulose,3.35,g/5ml,oral solution,oral,A06AD11
+bisacodyl,5,mg,tablet,oral,A06AB02
+levothyroxine sodium,100,mcg,tablet,oral,H03AA01
+carbimazole,5,mg,tablet,oral,H03BB01
+propylthiouracil,50,mg,tablet,oral,H03BA02
+metformin hydrochloride,500,mg,tablet,oral,A10BA02
+gliclazide,80,mg,tablet,oral,A10BB09
+glibenclamide,5,mg,tablet,oral,A10BB01
+empagliflozin,10,mg,tablet,oral,A10BK03
+insulin human soluble,100,IU/ml,injection,parenteral,A10AB01
+insulin isophane,100,IU/ml,injection,parenteral,A10AC01
+insulin glargine,100,IU/ml,injection,parenteral,A10AE04
+hydrocortisone,20,mg,tablet,oral,H02AB09
+fludrocortisone acetate,100,mcg,tablet,oral,H02AA02
+testosterone enanthate,200,mg/ml,injection,parenteral,G03BA03
+estradiol,1,mg,tablet,oral,G03CA03
+medroxyprogesterone acetate,150,mg/ml,injection,parenteral,G03AC06
+levonorgestrel,1.5,mg,tablet,oral,G03AD01
+ethinylestradiol + levonorgestrel,,,tablet,oral,G03AA07
+oxytocin,10,IU/ml,injection,parenteral,H01BB02
+misoprostol,200,mcg,tablet,oral,G02AD06
+mifepristone,200,mg,tablet,oral,G03XB01
+alendronic acid,70,mg,tablet,oral,M05BA04
+calcium carbonate,500,mg,tablet,oral,A12AA04
+colecalciferol,1000,IU,tablet,oral,A11CC05
+rabies immunoglobulin,150,IU/ml,injection,parenteral,J06BB05
+suxamethonium chloride,50,mg/ml,injection,parenteral,M03AB01
+vecuronium bromide,10,mg,powder for injection,parenteral,M03AC03
+atracurium besylate,10,mg/ml,injection,parenteral,M03AC04
+neostigmine methylsulfate,500,mcg/ml,injection,parenteral,N07AA01
+pyridostigmine bromide,60,mg,tablet,oral,N07AA02
+atropine sulfate,1,%,drops,ophthalmic,S01FA01
+gentamicin sulfate,0.3,%,drops,ophthalmic,S01AA11
+tetracycline hydrochloride,1,%,ointment,ophthalmic,S01AA09
+timolol maleate,0.5,%,drops,ophthalmic,S01ED01
+pilocarpine hydrochloride,2,%,drops,ophthalmic,S01EB01
+latanoprost,50,mcg/ml,drops,ophthalmic,S01EE01
+prednisolone acetate,1,%,drops,ophthalmic,S01BA04
+natamycin,5,%,drops,ophthalmic,S01AA10
+amitriptyline hydrochloride,25,mg,tablet,oral,N06AA09
+fluoxetine hydrochloride,20,mg,capsule,oral,N06AB03
+chlorpromazine hydrochloride,100,mg,tablet,oral,N05AA01
+haloperidol,5,mg,tablet,oral,N05AD01
+haloperidol decanoate,50,mg/ml,injection,parenteral,N05AD01
+risperidone,2,mg,tablet,oral,N05AX08
+olanzapine,5,mg,tablet,oral,N05AH03
+clozapine,100,mg,tablet,oral,N05AH02
+lithium carbonate,300,mg,tablet,oral,N05AN01
+lorazepam,1,mg,tablet,oral,N05BA06
+fluphenazine decanoate,25,mg/ml,injection,parenteral,N05AB02
+naltrexone hydrochloride,50,mg,tablet,oral,N07BB04
+buprenorphine hydrochloride,2,mg,tablet,sublingual,N07BC01
+nicotine,2,mg,chewing gum,oral,N07BA01
+salbutamol sulfate,100,mcg/dose,inhaler,inhalation,R03AC02
+salbutamol sulfate,5,mg/ml,solution for nebulisation,inhalation,R03AC02
+beclometasone dipropionate,100,mcg/dose,inhaler,inhalation,R03BA01
+budesonide,200,mcg/dose,inhaler,inhalation,R03BA02
+ipratropium bromide,20,mcg/dose,inhaler,inhalation,R03BB01
+tiotropium bromide,18,mcg,inhalation powder,inhalation,R03BB04
+aminophylline,25,mg/ml,injection,parenteral,R03DA05
+sodium chloride,0.9,%,infusion,parenteral,B05CB01
+glucose,5,%,infusion,parenteral,B05BA03
+glucose,50,%,infusion,parenteral,B05BA03
+potassium chloride,150,mg/ml,injection,parenteral,B05XA01
+sodium bicarbonate,84,mg/ml,injection,parenteral,B05XA02
+water for injection,,,injection,parenteral,V07AB
+ascorbic acid,500,mg,tablet,oral,A11GA01
+retinol palmitate,200000,IU,capsule,oral,A11CA01
+thiamine hydrochloride,50,mg,tablet,oral,A11DA01
+pyridoxine hydrochloride,25,mg,tablet,oral,A11HA02
+riboflavin,5,mg,tablet,oral,A11HA04
+nicotinamide,50,mg,tablet,oral,A11HA01
+ergocalciferol,1.25,mg,capsule,oral,A11CC01
+potassium iodide,60,mg,tablet,oral,V03AB21
+ciprofloxacin hydrochloride,0.3,%,drops,otic,S02AA15
+acetic acid,2,%,solution,otic,S02AA10
+xylometazoline hydrochloride,0.05,%,drops,nasal,R01AA07

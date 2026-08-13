@@ -1,0 +1,35 @@
+From: Cape Point Pharmaceuticals Pty Limited <quotes@capepoint-pharma.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation CPP-26-4177
+Date: Fri, 30 Jan 2026 02:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+CAPE POINT PHARMACEUTICALS PTY LIMITED
+South Africa | quotes@capepoint-pharma.example
+
+QUOTATION  Ref: CPP-26-4177
+Date: 30 January 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: CIP
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   lisinopirl 10 mg tablet                            30     1,500    USD 0.1947  36 months   28 days
+2   Euthyrox 100 mcg tablet                            10     1,000    USD 0.0082  24 months   21 days
+3   metthylthioninium chloride 10 mg/ml injection      10    50,000      USD 6.83  24 months   14 days
+
+Further to your request for pricing, please find our offer below.
+
+Additionally, for RALT 400 mg tablet we can offer packs of 10, a total requirement of 2,500
+units, a unit price of USD 0.0154, 24 months remaining shelf life on despatch and delivery
+within 120 days of a firm order.
+
+Additionally, for METR 5 mg/ml infusion we can offer packs of 10, a total requirement of
+50,000 units, a unit price of USD 5.99, 24 months remaining shelf life on despatch and
+delivery within 28 days of a firm order.
+
+Prices are subject to confirmation at the time of order placement.
+
+Best regards,
+Export Sales Desk
+Cape Point Pharmaceuticals Pty Limited

@@ -33,9 +33,15 @@ if config.config_file_name is not None and config.attributes.get("configure_logg
     fileConfig(config.config_file_name)
 
 # Modules holding ORM models, imported so that Base.metadata is populated before
-# autogenerate compares it against the database. Absent modules are skipped:
-# domain.models lands in the next wave, and this file must work before it exists.
-MODEL_MODULES: tuple[str, ...] = ("titrate.domain.models",)
+# autogenerate compares it against the database. Absent modules are skipped, so
+# this file works against a checkout predating any of them. EVERY module that
+# declares a table must be listed: a missing entry does not error, it silently
+# produces an empty migration and a schema that drifts.
+MODEL_MODULES: tuple[str, ...] = (
+    "titrate.domain.models",
+    "titrate.domain.price_models",
+    "titrate.domain.events_model",
+)
 
 for module_name in MODEL_MODULES:
     if importlib.util.find_spec(module_name) is not None:

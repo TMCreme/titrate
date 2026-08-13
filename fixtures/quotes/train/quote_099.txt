@@ -1,0 +1,27 @@
+From: Padma Laboratories Limited <export@padma-labs.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation PLL-26-5757
+Date: Sun, 01 Mar 2026 05:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+PADMA LABORATORIES LIMITED
+Bangladesh | export@padma-labs.example
+
+QUOTATION  Ref: PLL-26-5757
+Date: 1 March 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: FOB
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   LEVO 1.5 mg tablet                                 30    15,000    USD 0.0653  42 months  120 days
+2   lisinopirl 10 mg tablet                            28     2,800    USD 0.1895  36 months   14 days
+3   lamivuidne 150 mg tablet                          500    25,000    USD 0.4145  36 months   60 days
+4   ergocalcierol 1.25 mg capsule                      28    28,000    USD 0.0190  36 months   30 days
+5   Serotivir 400 mg capsule                           28    70,000      USD 1.03  24 months  120 days
+
+Please confirm by return so that we may reserve production capacity.
+
+With best regards,
+Export Sales Desk
+Padma Laboratories Limited

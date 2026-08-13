@@ -1,0 +1,24 @@
+From: Cape Point Pharmaceuticals Pty Limited <quotes@capepoint-pharma.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation CPP-26-7267
+Date: Wed, 28 Jan 2026 03:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+CAPE POINT PHARMACEUTICALS PTY LIMITED
+South Africa | quotes@capepoint-pharma.example
+
+QUOTATION  Ref: CPP-26-7267
+Date: 28 January 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: CPT
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   straptokinase 1500000 IU injection                100    50,000      USD 1.13  24 months  212 days
+2   asccorbic acid 500 mg tablet                       14     3,500    USD 0.0554  24 months  120 days
+
+This quotation is valid for 30 days from the date of issue.
+
+Kind regards,
+Export Sales Desk
+Cape Point Pharmaceuticals Pty Limited

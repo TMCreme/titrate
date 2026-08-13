@@ -1,0 +1,35 @@
+From: Amazonia Farmaceutica Ltda <comercial@amazonia-farma.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation AFL-26-1541
+Date: Wed, 14 Jan 2026 08:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+AMAZONIA FARMACEUTICA LTDA
+Brazil | comercial@amazonia-farma.example
+
+QUOTATION  Ref: AFL-26-1541
+Date: 14 January 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: DAP
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   benznidazule 100 mg tablet                        100   100,000    USD 0.3496  36 months   90 days
+2   DIAZ 5 mg tablet                                   28   140,000    USD 0.0255  36 months   14 days
+3   COLC 500 mcg tablet                                60    30,000    USD 0.2921  48 months   45 days
+
+With reference to your recent enquiry, we submit the following quotation.
+
+Additionally, for lfuorouracil 50 mg/ml injection we can offer packs of 5, a total
+requirement of 500 units, a unit price of USD 0.6332, 60 months remaining shelf life on
+despatch and delivery within 60 days of a firm order.
+
+Additionally, for COAL/TAR 5 % ointment we can offer packs of 6, a total requirement of 120
+units, a unit price of USD 2.78, 36 months remaining shelf life on despatch and delivery
+within 60 days of a firm order.
+
+Please confirm by return so that we may reserve production capacity.
+
+With best regards,
+Export Sales Desk
+Amazonia Farmaceutica Ltda

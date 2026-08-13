@@ -1,0 +1,39 @@
+From: Padma Laboratories Limited <export@padma-labs.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation PLL-26-5600
+Date: Tue, 20 Jan 2026 03:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+PADMA LABORATORIES LIMITED
+Bangladesh | export@padma-labs.example
+
+QUOTATION  Ref: PLL-26-5600
+Date: 20 January 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: EXW
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   ceftriaxone sodium 1 g injection                  100   500,000      USD 8.21  36 months   30 days
+2   DICL/SOD 50 mg tablet                              14    70,000    USD 0.0774  42 months  120 days
+3   MELA 36 mg/ml injection                             5       100    USD 0.4711  42 months   14 days
+
+Thank you for your enquiry. We are pleased to quote as follows.
+
+Additionally, for SUXA/CHL 50 mg/ml injection we can offer packs of 100, a total requirement
+of 500,000 units, a unit price of USD 1.93, 60 months remaining shelf life on despatch and
+delivery within 30 days of a firm order.
+
+Additionally, for ccolchicine 500 mcg tablet we can offer packs of 500, a total requirement
+of 125,000 units, a unit price of USD 0.2420, 60 months remaining shelf life on despatch and
+delivery within 60 days of a firm order.
+
+Additionally, for PHEN 30 mg tablet we can offer packs of 1000, a total requirement of
+250,000 units, a unit price of USD 0.1017, 36 months remaining shelf life on despatch and
+delivery within 30 days of a firm order.
+
+This quotation is valid for 30 days from the date of issue.
+
+Kind regards,
+Export Sales Desk
+Padma Laboratories Limited

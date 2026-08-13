@@ -1,0 +1,28 @@
+From: Anatolia Ilac Sanayi AS <ihracat@anatolia-ilac.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation AIS-26-4702
+Date: Sat, 24 Jan 2026 02:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+ANATOLIA ILAC SANAYI AS
+Turkiye | ihracat@anatolia-ilac.example
+
+QUOTATION  Ref: AIS-26-4702
+Date: 24 January 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: DAP
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   SURA/SOD 1 g injection                             25    25,000    USD 0.4162  24 months   28 days
+
+Thank you for your enquiry. We are pleased to quote as follows.
+
+Additionally, for Elavil 25 mg tablet we can offer a unit price of USD 0.1765, 24 months
+remaining shelf life on despatch and delivery within 90 days of a firm order.
+
+This quotation is valid for 30 days from the date of issue.
+
+Kind regards,
+Export Sales Desk
+Anatolia Ilac Sanayi AS

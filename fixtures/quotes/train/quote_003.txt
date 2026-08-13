@@ -1,0 +1,25 @@
+From: Blue Nile Pharmaceutical Industries <sales@bluenile-pharma.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation BNP-26-6675
+Date: Wed, 04 Feb 2026 01:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+BLUE NILE PHARMACEUTICAL INDUSTRIES
+Egypt | sales@bluenile-pharma.example
+
+QUOTATION  Ref: BNP-26-6675
+Date: 4 February 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: DDP
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   silver sulfadiazine 1 % cream                       1     2,500    USD 0.4589  48 months  120 days
+2   MEFL/HYD 250 mg tablet                            100   500,000    USD 0.6129  24 months   60 days
+3   tranexamic acid 100 mg/ml injection                 5       100      USD 2.21  36 months   14 days
+
+Please confirm by return so that we may reserve production capacity.
+
+With best regards,
+Export Sales Desk
+Blue Nile Pharmaceutical Industries

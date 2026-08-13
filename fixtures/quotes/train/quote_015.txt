@@ -1,0 +1,27 @@
+From: Zhenhai Sunrise Pharmaceutical Company <intl@zhenhai-sunrise.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation ZSP-26-3353
+Date: Tue, 27 Jan 2026 09:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+ZHENHAI SUNRISE PHARMACEUTICAL COMPANY
+China | intl@zhenhai-sunrise.example
+
+QUOTATION  Ref: ZSP-26-3353
+Date: 27 January 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: DAP
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   ephedriine sulfate 30 mg/ml injection               5       250      USD 8.42  30 months   14 days
+2   ppyridostigmine bromide 60 mg tablet               10    10,000    USD 0.4634  30 months   30 days
+3   fludrocortisone acetate 100 mcg tablet           1000   500,000    USD 0.2337  36 months   21 days
+4   Dormicum 5 mg/ml injection                         10     1,000    USD 0.7750  36 months   28 days
+5   Nurofen 200 mg tablet                             500 1,250,000    USD 0.0109  30 months  120 days
+
+Prices are subject to confirmation at the time of order placement.
+
+Best regards,
+Export Sales Desk
+Zhenhai Sunrise Pharmaceutical Company

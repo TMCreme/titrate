@@ -1,0 +1,35 @@
+From: Zhenhai Sunrise Pharmaceutical Company <intl@zhenhai-sunrise.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation ZSP-26-5034
+Date: Wed, 24 Dec 2025 07:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+ZHENHAI SUNRISE PHARMACEUTICAL COMPANY
+China | intl@zhenhai-sunrise.example
+
+QUOTATION  Ref: ZSP-26-5034
+Date: 24 December 2025
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: CIF
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   thyroxine 100 mcg tablet                         1000 1,000,000    USD 0.0097  36 months   21 days
+2   MERO 500 mg injection                              10    25,000      USD 2.08  36 months   14 days
+3   PYRA/EMB 250 mg tablet                           1000 1,000,000    USD 0.0477  30 months   28 days
+
+With reference to your recent enquiry, we submit the following quotation.
+
+Additionally, for eminophylline 25 mg/ml injection we can offer packs of 10, a total
+requirement of 1,000 units, a unit price of USD 2.74, 60 months remaining shelf life on
+despatch and delivery within 120 days of a firm order.
+
+Additionally, for CARB 200 mg tablet we can offer packs of 1000, a total requirement of
+250,000 units, a unit price of USD 0.3811, 24 months remaining shelf life on despatch and
+delivery within 14 days of a firm order.
+
+Please confirm by return so that we may reserve production capacity.
+
+With best regards,
+Export Sales Desk
+Zhenhai Sunrise Pharmaceutical Company

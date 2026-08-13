@@ -1,0 +1,26 @@
+From: Deltahaven Pharma BV <orders@deltahaven-pharma.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation DPB-26-8683
+Date: Mon, 02 Feb 2026 08:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+DELTAHAVEN PHARMA BV
+Netherlands | orders@deltahaven-pharma.example
+
+QUOTATION  Ref: DPB-26-8683
+Date: 2 February 2026
+Attn: Axmed Procurement
+Currency: EUR
+Incoterms: CPT
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   sofosubvir 400 mg tablet                          500   500,000    EUR 0.0156  42 months   75 days
+2   ritonavir 100 mg tablet                           500 2,500,000    EUR 0.1306  24 months   60 days
+3   FERR/FUM 200 mg tablet                             60     6,000    EUR 0.0073  24 months   45 days
+4   ketamine hydrochloride 50 mg/ml injection          25   125,000    EUR 0.3805  36 months  120 days
+
+Please confirm by return so that we may reserve production capacity.
+
+With best regards,
+Export Sales Desk
+Deltahaven Pharma BV

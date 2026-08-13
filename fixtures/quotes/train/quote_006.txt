@@ -1,0 +1,26 @@
+From: Meridian Generics Private Limited <quotes@meridian-generics.example>
+To: Axmed Procurement <procurement@axmed.example>
+Subject: Quotation MGP-26-6612
+Date: Sun, 22 Feb 2026 04:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+MERIDIAN GENERICS PRIVATE LIMITED
+India | quotes@meridian-generics.example
+
+QUOTATION  Ref: MGP-26-6612
+Date: 22 February 2026
+Attn: Axmed Procurement
+Currency: USD
+Incoterms: DAP
+
+#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
+--- ---------------------------------------------- ------ --------- ------------- ---------- ---------
+1   HALO/DEC 50 mg/ml injection                       100     5,000      USD 3.27  60 months   75 days
+2   vitamin C 500 mg tablet                            60    60,000    USD 0.0756  24 months   45 days
+3   isonizid 300 mg tablet                            100     2,000    USD 0.5488  36 months   45 days
+4   cetazidime 1 g injection                            1       500      USD 6.35  60 months   75 days
+
+Please confirm by return so that we may reserve production capacity.
+
+With best regards,
+Export Sales Desk
+Meridian Generics Private Limited
