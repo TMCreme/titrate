@@ -10,6 +10,10 @@
 
 The provider SDK is imported lazily so that ``replay`` — the mode CI and the
 evaluation harness run in — needs neither the package nor a key.
+
+Both modes that can spend money are wrapped in the AGENT_CONTRACT §3.1 budget
+guard; ``replay`` is not, because replay is free and touching the ledger from it
+would make it look otherwise.
 """
 
 from __future__ import annotations
@@ -18,6 +22,7 @@ from pathlib import Path
 
 from titrate.infra.config import Settings
 from titrate.infra.llm.base import LLMClient
+from titrate.infra.llm.budget import budgeted
 from titrate.infra.llm.errors import LLMError
 from titrate.infra.llm.recording import RecordingLLMClient
 from titrate.infra.llm.replay import ReplayLLMClient
@@ -34,10 +39,19 @@ def build_llm_client(settings: Settings, *, fixtures_dir: Path | None = None) ->
         return ReplayLLMClient(settings=llm, fixtures_dir=fixtures_dir)
 
     if mode == "live":
-        return _build_live(settings)
+        # Guarded too: a live call bills exactly the same real money a recorded
+        # one does, and a ceiling with a hole in it is not a ceiling.
+        return budgeted(_build_live(settings), settings=settings)
 
     if mode == "record":
-        return RecordingLLMClient(_build_live(settings), settings=llm, fixtures_dir=fixtures_dir)
+        # The guard goes INSIDE the recorder, so the order for one call is
+        # check -> dispatch -> book -> write fixture. A refused call therefore
+        # leaves no fixture behind to be mistaken for a recorded one.
+        return RecordingLLMClient(
+            budgeted(_build_live(settings), settings=settings),
+            settings=llm,
+            fixtures_dir=fixtures_dir,
+        )
 
     raise LLMError(f"unknown llm.mode: {mode!r} (expected live, record or replay)")
 

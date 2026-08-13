@@ -168,7 +168,17 @@ def test_repo_default_yaml_matches_the_contract_defaults() -> None:
     assert settings.llm.effort_for("drafting") == "low"
     assert settings.llm.effort_for("simulation") == "low"
     assert settings.llm.effort_for("generation") == "medium"
-    assert all(model == "claude-opus-5" for model in settings.llm.models.values())
+    # AGENT_CONTRACT §3: five purposes on Opus, and simulation/generation on
+    # Haiku as a budget decision — in both the model supplies wording, never
+    # judgement. Pinned per purpose rather than "all Opus" so a downgrade of
+    # extraction, the project's quality claim, cannot pass unnoticed.
+    assert settings.llm.model_for("extraction") == "claude-opus-5"
+    assert settings.llm.model_for("extraction_repair") == "claude-opus-5"
+    assert settings.llm.model_for("adjudication") == "claude-opus-5"
+    assert settings.llm.model_for("consensus") == "claude-opus-5"
+    assert settings.llm.model_for("drafting") == "claude-opus-5"
+    assert settings.llm.model_for("simulation") == "claude-haiku-4-5"
+    assert settings.llm.model_for("generation") == "claude-haiku-4-5"
     assert settings.embedding.provider == "hashing"
     assert settings.confidence.consensus_fields == ["unit_price", "quantity", "strength_value"]
 

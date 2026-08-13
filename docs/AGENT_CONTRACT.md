@@ -142,15 +142,47 @@ Provider is Anthropic; SDK is `anthropic` (Python). No provider SDK import outsi
 
 | Purpose | Default model | Effort | Rationale |
 |---|---|---|---|
-| `extraction` | `claude-opus-5` | `low` | Structured parse of a short document; correctness matters, depth does not |
+| `extraction` | `claude-opus-5` | `low` | The measured quality claim of the whole project. Never downgrade this one to save money. |
 | `extraction_repair` | `claude-opus-5` | `medium` | It already failed once at low |
-| `adjudication` | `claude-opus-5` | `low` | Pick-one-of-five from a shortlist |
-| `consensus` | `claude-opus-5` | `medium` | Independent second look — see §5 |
-| `drafting` | `claude-opus-5` | `low` | Short professional email |
-| `simulation` | `claude-opus-5` | `low` | Supplier persona reply |
-| `generation` | `claude-opus-5` | `medium` | Synthetic corpus, run once |
+| `adjudication` | `claude-opus-5` | `low` | Pick-one-of-five from a shortlist; fires on a minority of lines |
+| `consensus` | `claude-opus-5` | `medium` | Independent second look on the three expensive fields — see §5 |
+| `drafting` | `claude-opus-5` | `low` | Outbound text in the buyer's name; the autonomy boundary sits here (spec §4.5) |
+| `simulation` | `claude-haiku-4-5` | `low` | Persona *structure* is seeded RNG (§I7); only wording comes from the model |
+| `generation` | `claude-haiku-4-5` | `medium` | Synthetic corpus. The bar is "messy and varied", not "correct" — ground truth is written first, so the model cannot get the data wrong |
 
-All seven are **config keys**, not constants — `config/default.yaml` under `llm.models.<purpose>` and `llm.effort.<purpose>`. Swapping any purpose to `claude-sonnet-5` or `claude-haiku-4-5` must be a one-line YAML edit with no code change.
+All seven are **config keys**, not constants — `config/default.yaml` under `llm.models.<purpose>` and `llm.effort.<purpose>`. Swapping any purpose is a one-line YAML edit with no code change.
+
+The two Haiku defaults are a **budget decision, not a quality judgement**, and the README must say so. See §3.1.
+
+### 3.1 Recording budget — a hard ceiling of USD 10.00
+
+Development recording runs against a real key. The ceiling for total lifetime spend is **USD 10.00**, enforced in code, not by hope.
+
+Estimated cost of one clean full-corpus recording pass, at the defaults above:
+
+| Purpose | Calls | Est. cost | If Opus |
+|---|---:|---:|---:|
+| `generation` (120 quotes) | 120 | $0.78 | $3.90 |
+| `extraction` (90 train) | 90 | $2.39 | $2.39 |
+| `consensus` | ~90 | $0.61 | $0.61 |
+| `adjudication` (tier-4 only) | ~45 | $0.41 | $0.41 |
+| `drafting` | ~80 | $1.00 | $1.00 |
+| `simulation` | ~80 | $0.26 | $1.28 |
+| **Total** | | **≈ $5.45** | **≈ $9.59** |
+
+An all-Opus corpus costs ≈$9.59 against a $10 ceiling — one clean pass with ~$0.40 to spare, so a single prompt change that forces a re-record would exceed it. Moving `generation` and `simulation` (where the model supplies wording, not judgement) to Haiku leaves **≈$4.55 of headroom** — roughly one full re-record. That is the trade being made, and it is reversible in one YAML line if a Haiku-generated corpus turns out too bland to exercise the extractor.
+
+Treat fixtures as expensive artefacts: commit them in the same commit as the code that produced them (`plan.md` §Recording discipline) so they are never silently invalidated.
+
+**Enforcement — `infra/llm/budget.py`, landing in Wave 1:**
+
+- A persistent ledger at `fixtures/llm/.ledger.json`, accumulating `cost_usd` across **all** runs and processes, keyed by purpose and model. It is committed, so the budget survives a clean checkout.
+- `BudgetExceeded` is raised **before** a call is dispatched when `spent + estimated_cost > ceiling`. Estimate from a conservative per-purpose constant. A ceiling breach must never be discovered after the money is gone.
+- Ledger writes are atomic and file-locked; concurrent recording agents must not lose entries to a read-modify-write race.
+- `replay` mode never touches the ledger — replay is free and must stay free.
+- `make cost` prints the burn-down by purpose. `budget.ceiling_usd` is config, defaulting to `10.00`.
+
+Any agent whose task involves `LLM_MODE=record` must check the remaining balance first and report projected spend in its `DEVIATIONS:` block **before** recording.
 
 **Pricing table** (`infra/llm/pricing.py`), USD per million tokens, input/output:
 

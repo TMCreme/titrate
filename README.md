@@ -7,9 +7,12 @@ See `docs/spec.md` for the specification, `docs/plan.md` for the build plan, and
 engineering write-up is deliberately deferred to the end of the build (plan
 Chunk L) so it can report measured results rather than intentions.
 
-**Status: Wave 0 — foundations.** Configuration, the injected clock, the LLM and
-embedding seams with record/replay, and the database and migration layer.
-No domain model exists yet. `docs/WAVE_0_REPORT.md` records exactly what landed.
+**Status: Wave 1 — domain and budget.** On top of Wave 0's foundations
+(configuration, the injected clock, the LLM and embedding seams with
+record/replay, the database and migration layer) this wave adds the four core
+tables, the pure `QuoteDocument` schemas and normalisers, the `AgentState` and
+`Action` seams, and the recording budget guard. `docs/WAVE_0_REPORT.md` and
+`docs/WAVE_1_REPORT.md` record exactly what landed in each.
 
 ## Running it
 
@@ -19,7 +22,14 @@ make migrate              # alembic upgrade head
 make test                 # pytest
 make lint                 # ruff + the two architectural lint rules
 make typecheck            # mypy
+make cost                 # recording budget burn-down
 ```
+
+`docker-compose.prod.yml` is the production profile: no source mount, no
+`--reload`, multiple workers, and a one-shot job that migrates and seeds before
+the app is allowed to start. Its header lists the environment it requires. There
+is deliberately no Fly/Render/Railway configuration in the repository — the
+deploy platform is not chosen yet.
 
 Postgres is published on **5433**, not 5432, because a natively installed
 PostgreSQL commonly already holds 5432 and a published container port loses that
@@ -85,3 +95,28 @@ record and replay decorators, and **`llm.mode` defaults to `replay` everywhere**
 in `config/default.yaml`, in CI, and forced unconditionally in the test suite.
 The suite cannot make a paid call: `build_llm_client` returns the replay client
 before it looks at a provider or a key.
+
+### The two Haiku defaults are a budget decision, not a quality judgement
+
+Five of the seven purposes run on `claude-opus-5`. Two — `simulation` and
+`generation` — run on `claude-haiku-4-5`, and that is a **cost trade, not a
+statement that those tasks are easy**. In both, the model supplies wording and
+never judgement: persona *structure* is seeded RNG (the simulator cannot see
+outstanding fields, confidence or budgets at all), and for the synthetic corpus
+the ground truth is written first, so the model has no opportunity to get the
+data wrong.
+
+The arithmetic is why. Lifetime recording spend is capped at **USD 10.00**. One
+clean full-corpus pass costs about **$9.59 all-Opus** — a single pass with $0.40
+left, so one prompt change that forced a re-record would breach the ceiling.
+Moving those two purposes to Haiku brings the pass to about **$5.45** and leaves
+roughly a full re-record of headroom. If a Haiku-generated corpus turns out too
+bland to exercise the extractor, it is one line in `config/default.yaml` to put
+it back. `extraction` is never downgraded: it is the measured quality claim of
+the whole project.
+
+The ceiling is enforced, not documented. `infra/llm/budget.py` keeps a committed,
+file-locked ledger at `fixtures/llm/.ledger.json` and raises `BudgetExceeded`
+**before** a call is dispatched whenever `spent + estimated > ceiling`, so a
+breach can never be discovered after the money is gone. Replay never touches the
+ledger. `make cost` prints the burn-down by purpose and model.

@@ -24,14 +24,20 @@ llm:
 
   # Swapping any purpose to claude-sonnet-5 or claude-haiku-4-5 is a one-line
   # edit here and no code change anywhere. AGENT_CONTRACT §3.
+  #
+  # simulation and generation run on Haiku as a BUDGET decision, not a quality
+  # judgement: in both the model supplies wording and never judgement (persona
+  # structure is seeded RNG; generation's ground truth is written first). An
+  # all-Opus corpus costs ≈$9.59 of the $10 ceiling, leaving no room to
+  # re-record; these two defaults leave ≈$4.55. Reversible in one line here.
   models:
     extraction: claude-opus-5
     extraction_repair: claude-opus-5
     adjudication: claude-opus-5
     consensus: claude-opus-5
     drafting: claude-opus-5
-    simulation: claude-opus-5
-    generation: claude-opus-5
+    simulation: claude-haiku-4-5
+    generation: claude-haiku-4-5
 
   # There is no temperature setting: temperature/top_p/top_k are HTTP 400 on
   # claude-opus-5. Effort plus record/replay is what gives determinism.
@@ -43,6 +49,16 @@ llm:
     drafting: low               # short professional email
     simulation: low             # supplier persona reply
     generation: medium          # synthetic corpus, run once
+
+# Lifetime recording ceiling (AGENT_CONTRACT §3.1), enforced in
+# infra/llm/budget.py before a call is dispatched. `make cost` prints the
+# burn-down. Replay never touches the ledger.
+budget:
+  ceiling_usd: "10.00"        # quoted: bare 10.00 is a YAML float, and money is Decimal
+  # ledger_path is deliberately unset. Unset means "beside llm.fixtures_dir",
+  # i.e. fixtures/llm/.ledger.json, so a run pointed at another fixtures_dir
+  # does not keep billing the ledger of a corpus it is not writing. Set it only
+  # to put the ledger somewhere else on purpose.
 
 embedding:
   provider: hashing           # hashing | voyage | local

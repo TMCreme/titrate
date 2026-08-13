@@ -30,6 +30,7 @@ from pydantic_settings import (
 
 __all__ = [
     "AgentSettings",
+    "BudgetSettings",
     "ConfidenceSettings",
     "ConfigurationError",
     "DatabaseSettings",
@@ -71,14 +72,17 @@ PURPOSES: tuple[str, ...] = (
 Effort = Literal["low", "medium", "high", "xhigh", "max"]
 LLMMode = Literal["live", "record", "replay"]
 
+# AGENT_CONTRACT §3. The two Haiku entries are a budget decision, not a quality
+# judgement: for simulation and generation the model supplies wording, never
+# judgement, and the saving is what keeps a re-record inside the §3.1 ceiling.
 DEFAULT_MODELS: dict[str, str] = {
     "extraction": "claude-opus-5",
     "extraction_repair": "claude-opus-5",
     "adjudication": "claude-opus-5",
     "consensus": "claude-opus-5",
     "drafting": "claude-opus-5",
-    "simulation": "claude-opus-5",
-    "generation": "claude-opus-5",
+    "simulation": "claude-haiku-4-5",
+    "generation": "claude-haiku-4-5",
 }
 
 DEFAULT_EFFORT: dict[str, str] = {
@@ -194,6 +198,25 @@ class RiskSettings(BaseModel):
     max_lead_time_days: int = 180
 
 
+class BudgetSettings(BaseModel):
+    """The recording budget's hard ceiling (AGENT_CONTRACT §3.1).
+
+    ``ceiling_usd`` is ``Decimal`` because its only use is a boundary comparison
+    — ``spent + estimated > ceiling`` — which is exactly where a binary float
+    compares wrong. The ledger sits beside the fixtures whose cost it accounts
+    for and is committed, so the balance survives a clean checkout.
+    """
+
+    ceiling_usd: Decimal = Decimal("10.00")
+    # ``None`` means "beside the fixtures whose cost it accounts for", i.e.
+    # ``llm.fixtures_dir / .ledger.json`` — which resolves to the contract's
+    # fixtures/llm/.ledger.json with the default fixtures_dir. Deriving rather
+    # than pinning is deliberate: a run pointed at a different fixtures_dir must
+    # not keep booking its spend against the ledger of a corpus it is not
+    # writing. Set this only to put the ledger somewhere else on purpose.
+    ledger_path: Path | None = None
+
+
 class _YamlSettingsSource(PydanticBaseSettingsSource):
     """Overlay source reading the YAML file resolved by ``_resolve_config_file``."""
 
@@ -247,6 +270,7 @@ class Settings(BaseSettings):
     agent: AgentSettings = Field(default_factory=AgentSettings)
     confidence: ConfidenceSettings = Field(default_factory=ConfidenceSettings)
     risk: RiskSettings = Field(default_factory=RiskSettings)
+    budget: BudgetSettings = Field(default_factory=BudgetSettings)
 
     @classmethod
     def settings_customise_sources(

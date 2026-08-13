@@ -30,3 +30,5 @@ build/
 # Generated at runtime, not committed
 fixtures/llm/**/*.tmp
 fixtures/embeddings/**/*.tmp
+# The ledger itself IS committed (it is the budget); its flock sidecar is not.
+fixtures/llm/.ledger.json.lock

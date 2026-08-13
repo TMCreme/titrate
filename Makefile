@@ -13,7 +13,7 @@ else
 PY ?= $(VENV_PY)
 endif
 
-.PHONY: help up down test lint typecheck migrate revision seed shell
+.PHONY: help up down test lint typecheck migrate revision seed shell cost
 
 help:  ## List targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -49,3 +49,8 @@ seed:  ## Seed catalogue, price history and suppliers
 
 shell:  ## Interactive shell in the app container
 	$(COMPOSE) run --rm $(APP) bash
+
+# Read-only: it never records, never calls a provider and never rewrites the
+# ledger, so it is safe to run in the middle of a recording pass.
+cost:  ## Recording budget burn-down against the USD 10.00 ceiling
+	$(PY) scripts/show_cost.py
