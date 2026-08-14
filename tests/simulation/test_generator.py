@@ -3,9 +3,13 @@ corpus that is *committed*, not one built on the fly.
 
 Three properties are load-bearing and each has a test that fails loudly:
 
-1.  **Byte-identical regeneration.** A corpus that cannot be rebuilt is a corpus
+1.  **Reproducible regeneration.** A corpus that cannot be rebuilt is a corpus
     nobody can audit, and the frozen holdout depends on the rebuild landing in
-    the same place.
+    the same place. The rebuild has two halves, because the corpus does: the
+    *plan* comes from ``MASTER_SEED`` and is checked here against the whole
+    committed manifest; the *bytes* come from 133 recorded generation fixtures —
+    117 of the 120 documents are model-written prose — and are checked in
+    ``test_prose_corpus.py``, which replays them and re-derives every sha256.
 2.  **The holdout is frozen.** Its digest is pinned as a literal below *and*
     committed to ``fixtures/quotes/holdout.sha256``. An accidental regeneration
     that reshuffles the split fails the build instead of quietly moving the
@@ -115,13 +119,6 @@ def plan() -> tuple[GroundTruthQuote, ...]:
 
 
 @pytest.fixture(scope="module")
-def rebuilt() -> tuple[CorpusEntry, ...]:
-    import asyncio
-
-    return asyncio.run(build_corpus())
-
-
-@pytest.fixture(scope="module")
 def catalogue_keys() -> frozenset[str]:
     return frozenset(row.inn_normalised for row in load_rows())
 
@@ -168,29 +165,82 @@ def extract_text(path: Path, source_type: str) -> str:
 # ------------------------------------------------------------- reproducibility
 
 
-def test_regeneration_from_the_master_seed_reproduces_the_corpus_byte_for_byte(
-    rebuilt: tuple[CorpusEntry, ...], tmp_path: Path
+def test_regeneration_from_the_master_seed_reproduces_the_whole_manifest(
+    tmp_path: Path,
 ) -> None:
-    write_corpus(rebuilt, tmp_path)
+    """The plan regenerates exactly; the *bytes* are pinned elsewhere. Both hold.
 
-    committed = sorted(
+    This test used to rebuild through a default ``build_corpus()`` — a pure
+    ``TemplateRenderer`` pass — and demand the result equal the committed files
+    byte for byte. That claim was true of a template corpus and is false of this
+    one: 117 of the 120 committed documents are model-written prose, so a
+    template regeneration necessarily differs and the test was failing for the
+    corpus being *correct*.
+
+    The guarantee is not dropped, it is split along the seam that actually
+    exists. Everything the seed decides — which quotes, in which order, at which
+    paths, in which split, carrying which anomalies and which ground truth, and
+    therefore the frozen holdout digest — is regenerated here from
+    ``MASTER_SEED`` alone and compared against the committed manifest in full.
+    The one thing the seed does *not* decide is the prose, and the bytes it
+    produces are pinned by
+    ``tests/simulation/test_prose_corpus.py::test_the_corpus_rebuilds_byte_identically_from_the_fixtures``,
+    which replays the 133 committed generation fixtures and re-derives every
+    document's sha256. That delegation is asserted below rather than left as a
+    comment, so deleting the delegate fails here.
+
+    Note what the comparison is against: the *committed* payloads are paired with
+    a *regenerated* plan. A seed change that reshuffled the corpus would pair
+    quote 7's plan with quote 7's old bytes and the hashes, paths and holdout
+    digest would all disagree.
+    """
+    replanned = plan_corpus()
+    entries = tuple(
+        CorpusEntry(truth=truth, payload=(CORPUS_ROOT / truth.relative_path).read_bytes())
+        for truth in replanned
+    )
+    regenerated = manifest_document(entries)
+    committed = json.loads((CORPUS_ROOT / MANIFEST_FILENAME).read_text(encoding="utf-8"))
+
+    assert regenerated == committed, (
+        f"a fresh plan at seed {MASTER_SEED} no longer describes the committed corpus"
+    )
+
+    # The manifest is only as good as the file set it describes: a stray document
+    # nothing references, or a missing one, is invisible to the comparison above.
+    write_corpus(entries, tmp_path)
+    on_disk = sorted(
         path.relative_to(CORPUS_ROOT).as_posix()
         for path in CORPUS_ROOT.rglob("*")
         if path.is_file()
     )
-    regenerated = sorted(
+    planned = sorted(
         path.relative_to(tmp_path).as_posix() for path in tmp_path.rglob("*") if path.is_file()
     )
-    assert committed == regenerated
-
-    differing = [
+    assert on_disk == planned
+    assert [
         name
-        for name in committed
+        for name in on_disk
         if (CORPUS_ROOT / name).read_bytes() != (tmp_path / name).read_bytes()
-    ]
-    assert differing == [], (
-        f"{len(differing)} committed file(s) differ from a fresh generation at seed "
-        f"{MASTER_SEED}; the corpus is no longer reproducible: {differing[:5]}"
+    ] == [], "write_corpus did not round-trip the committed payloads it was handed"
+
+
+def test_the_committed_bytes_are_pinned_by_the_fixture_replay() -> None:
+    """The other half of the guarantee above, and proof it still exists.
+
+    ``test_the_corpus_rebuilds_byte_identically_from_the_fixtures`` rebuilds all
+    120 documents from the committed generation fixtures and checks each one's
+    sha256 against the manifest. If it is ever deleted or renamed, the corpus
+    silently stops being reproducible from anything, and the split above becomes
+    a way of losing the guarantee rather than of stating it precisely.
+    """
+    from tests.simulation import test_prose_corpus
+
+    delegate = "test_the_corpus_rebuilds_byte_identically_from_the_fixtures"
+    assert callable(getattr(test_prose_corpus, delegate, None)), (
+        f"tests/simulation/test_prose_corpus.py::{delegate} is gone. It is the only "
+        "test that checks the committed documents against their recorded generation "
+        "fixtures; without it nothing pins the corpus bytes to anything."
     )
 
 

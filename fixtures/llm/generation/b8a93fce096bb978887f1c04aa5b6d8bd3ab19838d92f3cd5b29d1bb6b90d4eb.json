@@ -1,0 +1,56 @@
+{
+  "hash": "b8a93fce096bb978887f1c04aa5b6d8bd3ab19838d92f3cd5b29d1bb6b90d4eb",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Padma Laboratories Limited, Bangladesh <export@padma-labs.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: PLL-26-3953\nDate: 21 December 2025\nLayout: tabular\nDelivered as: pdf\nCurrency: USD\nIncoterm: DDP\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: beamethasone valerate\n    strength: 0.1 %\n    dosage form: cream\n    pack size: 1\n    quantity: 1,000\n    unit price: USD 1.18\n    shelf life: 48 months\n    lead time: 45 days\n  Item 2:\n    product name as written: hydrocortisone sodium succinate\n    strength: 100 mg\n    dosage form: injection\n    pack size: 25\n    quantity: 500\n    unit price: USD 6.98\n    shelf life: 48 months\n    lead time: 60 days\n  Item 3:\n    product name as written: Ziagen\n    strength: 300 mg\n    dosage form: tablet\n    pack size: 14\n    quantity: 1,400\n    unit price: USD 0.0572\n    shelf life: 30 months\n    lead time: 60 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 336,
+      "cost_usd": "0.002751",
+      "latency_ms": 3761,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1071,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "PADMA LABORATORIES LIMITED\nExport Sales Division\nDhaka, Bangladesh\nexport@padma-labs.example\n\nQUOTATION\n\nTo: Axmed Procurement\n    procurement@axmed.example\n\nReference: PLL-26-3953\nDate: 21 December 2025\n\nDear Valued Customer,\n\nThank you for your inquiry. We are pleased to submit our quotation for the\nfollowing pharmaceutical products, available for immediate processing.\n\nAll prices quoted are USD per unit and delivery is DDP to your destination.\n\n================================================================\nProduct                              Strength  Form    Pack  Qty\n================================================================\nbeamethasone valerate                0.1 %     cream   1     1,000\n  Unit price: USD 1.18\n  Shelf life: 48 months\n  Lead time: 45 days\n\nhydrocortisone sodium succinate      100 mg    inject. 25    500\n  Unit price: USD 6.98\n  Shelf life: 48 months\n  Lead time: 60 days\n\nZiagen                               300 mg    tablet  14    1,400\n  Unit price: USD 0.0572\n  Shelf life: 30 months\n  Lead time: 60 days\n\n================================================================\n\nThese quotations are firm subject to your written purchase order. Payment\nterms and final specifications can be negotiated upon your confirmation.\n\nWe look forward to serving your pharmaceutical procurement needs.\n\nBest regards,\n\nPADMA LABORATORIES LIMITED\nExport Sales Department",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RRDJJ6uVR6cWX6VV7A",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1071,
+        "output_tokens": 336,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "PADMA LABORATORIES LIMITED\nExport Sales Division\nDhaka, Bangladesh\nexport@padma-labs.example\n\nQUOTATION\n\nTo: Axmed Procurement\n    procurement@axmed.example\n\nReference: PLL-26-3953\nDate: 21 December 2025\n\nDear Valued Customer,\n\nThank you for your inquiry. We are pleased to submit our quotation for the\nfollowing pharmaceutical products, available for immediate processing.\n\nAll prices quoted are USD per unit and delivery is DDP to your destination.\n\n================================================================\nProduct                              Strength  Form    Pack  Qty\n================================================================\nbeamethasone valerate                0.1 %     cream   1     1,000\n  Unit price: USD 1.18\n  Shelf life: 48 months\n  Lead time: 45 days\n\nhydrocortisone sodium succinate      100 mg    inject. 25    500\n  Unit price: USD 6.98\n  Shelf life: 48 months\n  Lead time: 60 days\n\nZiagen                               300 mg    tablet  14    1,400\n  Unit price: USD 0.0572\n  Shelf life: 30 months\n  Lead time: 60 days\n\n================================================================\n\nThese quotations are firm subject to your written purchase order. Payment\nterms and final specifications can be negotiated upon your confirmation.\n\nWe look forward to serving your pharmaceutical procurement needs.\n\nBest regards,\n\nPADMA LABORATORIES LIMITED\nExport Sales Department"
+  }
+}

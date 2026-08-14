@@ -1,0 +1,537 @@
+{
+  "hash": "08d3a599217b50f2197b9f17e162a9c4b6f3e295b7a7217f95a73aa33806f6ff",
+  "request": {
+    "effort": "low",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "extraction",
+    "schema_name": "RawExtraction",
+    "system": "You read supplier quotations for pharmaceutical products and return their contents as structured data.\n\nExtract only what the document literally says. You are transcribing, not interpreting: if the page does not state a value, the field is null. Do not supply a value because it is typical, because another line has it, because the supplier's other products carry it, or because the field looks incomplete without it. An absent field is a fact this system acts on — it is what the buyer asks the supplier for next — and a plausible value put in its place is indistinguishable from a real one, so it is never discovered.\n\nFor every field you fill in, add a provenance entry saying how you got it:\n\n- verbatim - the value is on the page exactly as you report it.\n- normalised - the page states this value, written differently: '35,000' reported as 35000, 'Tabs' reported as 'Tabs' is verbatim but '12 weeks' reported as 84 days is normalised.\n- inferred - you worked it out from something other than a direct statement of this field.\n\nReport provenance honestly, including when it is 'inferred'. These labels are scored: they decide how much a downstream reader trusts each number, and a value labelled 'verbatim' is treated as certain.\n\nCopy the supplier's own wording. Misspelled and abbreviated product names are resolved later against a catalogue, so 'Paracetomol' stays 'Paracetomol' and 'AMOX/CLAV' stays 'AMOX/CLAV'. Do not translate a brand name into its active ingredient. Leave dosage form, incoterm and pack size in the words the document uses; code maps them afterwards.\n\nNumbers are copied digit for digit, with no rounding and no arithmetic. Prices and strengths are strings so that '0.6388' survives exactly. A price that looks too high or too low for the product is still the price the supplier quoted.\n\nReturn one entry in 'lines' per quoted line item, in the order they appear. Rows that are not line items - totals, subtotals, headers, notes - are not lines.",
+    "user": "[source: pdf, pages: 1]\n--- BEGIN DOCUMENT ---\n[[ page 1 of 1 ]]\nPADMA LABORATORIES LIMITED\nBangladesh\nexport@padma-labs.example\nQUOTATION\nReference: PLL-26-9477\nDate: 2 March 2026\nTo: Axmed Procurement\nprocurement@axmed.example\nDear Sir or Madam,\nThank you for your inquiry. We are pleased to submit our quotation for the\nfollowing pharmaceutical products, offered on CIP basis in USD.\nITEM 1: tenofovir disoproxil fumarate 300 mg tablet\nPack size: 1000 tablets\nQuantity: 2,500,000 tablets\nUnit price: USD 0.2229 per tablet\nShelf life: 36 months\nLead time: 90 days\nITEM 2: dopamine hydrochloride 40 mg/ml injection\nPack size: 50 vials\nQuantity: 250,000 vials\nUnit price: USD 1.27 per vial\nShelf life: 60 months\nLead time: 28 days\nITEM 3: emtricittabine 200 mg capsule\nQuantity: 60,000 capsules\nShelf life: 42 months\nLead time: 75 days\nWe confirm our commitment to supply these products in accordance with all\nrelevant pharmaceutical standards and regulations. Please advise if you\nrequire any further information or clarification.\nYours faithfully,\nPadma Laboratories Limited\nExport Department\n--- END DOCUMENT ---\nExtract this quotation."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 1387,
+      "cost_usd": "0.055900",
+      "latency_ms": 14047,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 4245,
+      "purpose": "extraction"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "currency": "USD",
+            "lines": [
+              {
+                "currency": "USD",
+                "dosage_form": "tablet",
+                "incoterm": "CIP",
+                "inn": "tenofovir disoproxil fumarate",
+                "lead_time_days": 90,
+                "line_no": 1,
+                "pack_size": "1000 tablets",
+                "product_text": "tenofovir disoproxil fumarate 300 mg tablet",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 2500000,
+                "shelf_life_months": 36,
+                "strength_unit": "mg",
+                "strength_value": "300",
+                "unit_price": "0.2229"
+              },
+              {
+                "currency": "USD",
+                "dosage_form": "injection",
+                "incoterm": "CIP",
+                "inn": "dopamine hydrochloride",
+                "lead_time_days": 28,
+                "line_no": 2,
+                "pack_size": "50 vials",
+                "product_text": "dopamine hydrochloride 40 mg/ml injection",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 250000,
+                "shelf_life_months": 60,
+                "strength_unit": "mg/ml",
+                "strength_value": "40",
+                "unit_price": "1.27"
+              },
+              {
+                "currency": null,
+                "dosage_form": "capsule",
+                "incoterm": "CIP",
+                "inn": "emtricittabine",
+                "lead_time_days": 75,
+                "line_no": 3,
+                "pack_size": null,
+                "product_text": "emtricittabine 200 mg capsule",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 60000,
+                "shelf_life_months": 42,
+                "strength_unit": "mg",
+                "strength_value": "200",
+                "unit_price": null
+              }
+            ],
+            "provenance": [
+              {
+                "field": "supplier_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "quote_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "currency",
+                "provenance": "verbatim",
+                "span": null
+              }
+            ],
+            "quote_ref": "PLL-26-9477",
+            "supplier_ref": "PADMA LABORATORIES LIMITED"
+          },
+          "text": "{\"supplier_ref\":\"PADMA LABORATORIES LIMITED\",\"quote_ref\":\"PLL-26-9477\",\"currency\":\"USD\",\"provenance\":[{\"field\":\"supplier_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quote_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null}],\"lines\":[{\"line_no\":1,\"product_text\":\"tenofovir disoproxil fumarate 300 mg tablet\",\"inn\":\"tenofovir disoproxil fumarate\",\"strength_value\":\"300\",\"strength_unit\":\"mg\",\"dosage_form\":\"tablet\",\"pack_size\":\"1000 tablets\",\"quantity\":2500000,\"unit_price\":\"0.2229\",\"currency\":\"USD\",\"incoterm\":\"CIP\",\"lead_time_days\":90,\"shelf_life_months\":36,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":2,\"product_text\":\"dopamine hydrochloride 40 mg/ml injection\",\"inn\":\"dopamine hydrochloride\",\"strength_value\":\"40\",\"strength_unit\":\"mg/ml\",\"dosage_form\":\"injection\",\"pack_size\":\"50 vials\",\"quantity\":250000,\"unit_price\":\"1.27\",\"currency\":\"USD\",\"incoterm\":\"CIP\",\"lead_time_days\":28,\"shelf_life_months\":60,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":3,\"product_text\":\"emtricittabine 200 mg capsule\",\"inn\":\"emtricittabine\",\"strength_value\":\"200\",\"strength_unit\":\"mg\",\"dosage_form\":\"capsule\",\"pack_size\":null,\"quantity\":60000,\"unit_price\":null,\"currency\":null,\"incoterm\":\"CIP\",\"lead_time_days\":75,\"shelf_life_months\":42,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2g4mJ3wk1c8j2HASDCq",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 4245,
+        "output_tokens": 1387,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "currency": "USD",
+      "lines": [
+        {
+          "currency": "USD",
+          "dosage_form": "tablet",
+          "incoterm": "CIP",
+          "inn": "tenofovir disoproxil fumarate",
+          "lead_time_days": 90,
+          "line_no": 1,
+          "pack_size": "1000 tablets",
+          "product_text": "tenofovir disoproxil fumarate 300 mg tablet",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 2500000,
+          "shelf_life_months": 36,
+          "strength_unit": "mg",
+          "strength_value": "300",
+          "unit_price": "0.2229"
+        },
+        {
+          "currency": "USD",
+          "dosage_form": "injection",
+          "incoterm": "CIP",
+          "inn": "dopamine hydrochloride",
+          "lead_time_days": 28,
+          "line_no": 2,
+          "pack_size": "50 vials",
+          "product_text": "dopamine hydrochloride 40 mg/ml injection",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 250000,
+          "shelf_life_months": 60,
+          "strength_unit": "mg/ml",
+          "strength_value": "40",
+          "unit_price": "1.27"
+        },
+        {
+          "currency": null,
+          "dosage_form": "capsule",
+          "incoterm": "CIP",
+          "inn": "emtricittabine",
+          "lead_time_days": 75,
+          "line_no": 3,
+          "pack_size": null,
+          "product_text": "emtricittabine 200 mg capsule",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 60000,
+          "shelf_life_months": 42,
+          "strength_unit": "mg",
+          "strength_value": "200",
+          "unit_price": null
+        }
+      ],
+      "provenance": [
+        {
+          "field": "supplier_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "quote_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "currency",
+          "provenance": "verbatim",
+          "span": null
+        }
+      ],
+      "quote_ref": "PLL-26-9477",
+      "supplier_ref": "PADMA LABORATORIES LIMITED"
+    }
+  }
+}

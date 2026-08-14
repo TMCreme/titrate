@@ -1,0 +1,56 @@
+{
+  "hash": "2d65c48b0b638e72ffa551ce403b1020514d175a23683682ec4c051afe3a8a93",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Deltahaven Pharma BV, Netherlands <orders@deltahaven-pharma.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: DPB-26-8683\nDate: 2 February 2026\nLayout: tabular\nDelivered as: email\nCurrency: EUR\nIncoterm: CPT\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: sofosubvir\n    strength: 400 mg\n    dosage form: tablet\n    pack size: 500\n    quantity: 500,000\n    unit price: EUR 0.0156\n    shelf life: 42 months\n    lead time: 75 days\n  Item 2:\n    product name as written: ritonavir\n    strength: 100 mg\n    dosage form: tablet\n    pack size: 500\n    quantity: 2,500,000\n    unit price: EUR 0.1306\n    shelf life: 24 months\n    lead time: 60 days\n  Item 3:\n    product name as written: FERR/FUM\n    strength: 200 mg\n    dosage form: tablet\n    pack size: 60\n    quantity: 6,000\n    unit price: EUR 0.0073\n    shelf life: 24 months\n    lead time: 45 days\n  Item 4:\n    product name as written: ketamine hydrochloride\n    strength: 50 mg/ml\n    dosage form: injection\n    pack size: 25\n    quantity: 125,000\n    unit price: EUR 0.3805\n    shelf life: 36 months\n    lead time: 120 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 300,
+      "cost_usd": "0.002659",
+      "latency_ms": 2572,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1159,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "DELTAHAVEN PHARMA BV\nPharmaceutical Suppliers\nNetherlands\n\nTo: Axmed Procurement\nprocurement@axmed.example\n\nReference: DPB-26-8683\nDate: 2 February 2026\n\nDear Procurement Team,\n\nThank you for your inquiry. We are pleased to quote the following items\nfor immediate consideration. All prices are quoted CPT and in EUR.\n\nQUOTATION\n\nProduct                   Strength    Form        Pack    Quantity  Unit Price  Shelf Life  Lead Time\nsofosubvir               400 mg      tablet      500     500,000   0.0156      42 months   75 days\nritonavir                100 mg      tablet      500     2,500,000 0.1306      24 months   60 days\nFERR/FUM                 200 mg      tablet      60      6,000     0.0073      24 months   45 days\nketamine hydrochloride   50 mg/ml    injection   25      125,000   0.3805      36 months   120 days\n\nThese quotations are valid subject to our standard terms and conditions.\nWe look forward to receiving your purchase order.\n\nBest regards,\n\nDeltahaven Pharma BV\nSales Department\norders@deltahaven-pharma.example",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RRkAvNCeXr5oYHQBMm",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1159,
+        "output_tokens": 300,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "DELTAHAVEN PHARMA BV\nPharmaceutical Suppliers\nNetherlands\n\nTo: Axmed Procurement\nprocurement@axmed.example\n\nReference: DPB-26-8683\nDate: 2 February 2026\n\nDear Procurement Team,\n\nThank you for your inquiry. We are pleased to quote the following items\nfor immediate consideration. All prices are quoted CPT and in EUR.\n\nQUOTATION\n\nProduct                   Strength    Form        Pack    Quantity  Unit Price  Shelf Life  Lead Time\nsofosubvir               400 mg      tablet      500     500,000   0.0156      42 months   75 days\nritonavir                100 mg      tablet      500     2,500,000 0.1306      24 months   60 days\nFERR/FUM                 200 mg      tablet      60      6,000     0.0073      24 months   45 days\nketamine hydrochloride   50 mg/ml    injection   25      125,000   0.3805      36 months   120 days\n\nThese quotations are valid subject to our standard terms and conditions.\nWe look forward to receiving your purchase order.\n\nBest regards,\n\nDeltahaven Pharma BV\nSales Department\norders@deltahaven-pharma.example"
+  }
+}

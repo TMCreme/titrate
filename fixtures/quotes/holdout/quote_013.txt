@@ -3,23 +3,32 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation PLL-26-1210
 Date: Fri, 23 Jan 2026 07:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
+PADMA LABORATORIES LIMITED
+DHAKA, BANGLADESH
+
+23 January 2026
+
+Axmed Procurement
+procurement@axmed.example
+
+QUOTATION REFERENCE: PLL-26-1210
+
+Dear Valued Customer,
+
+Thank you for your inquiry. We are pleased to offer the following product
+for your consideration:
+
+levettiracetam 500 mg tablet, pack of 10 units. Quantity required: 1,000
+packs. Unit price: USD 0.2084 per pack. Shelf life: 30 months. Lead time:
+45 days. Delivery terms: CPT.
+
+We trust this quotation meets your requirements. Please feel free to contact
+us should you require any further information or wish to proceed with an
+order.
+
+Yours faithfully,
+
+Export Sales Team
 Padma Laboratories Limited
 export@padma-labs.example
-
-Our quotation reference PLL-26-1210, dated 23 January 2026.
-
-Dear Sir or Madam,
-
-With reference to your recent enquiry, we submit the following quotation.
-
-Against item levettiracetam 500 mg tablet we can offer packs of 10, a total requirement of
-1,000 units, a unit price of USD 0.2084, 30 months remaining shelf life on despatch and
-delivery within 45 days of a firm order.
-
-All prices are quoted CPT. Amounts are stated in USD.
-
-Please confirm by return so that we may reserve production capacity.
-
-With best regards,
-Export Sales Desk
-Padma Laboratories Limited

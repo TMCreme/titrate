@@ -3,6 +3,7 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation NAG-26-2028
 Date: Sun, 04 Jan 2026 03:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 NORDWIND ARZNEIMITTEL GMBH
 Germany | export@nordwind-arzneimittel.example
 
@@ -18,7 +19,7 @@ Incoterms: DDP
 2   hyoscine butylbromida 20 mg/ml injection            5    25,000      EUR 1.02  42 months   60 days
 3   ARTE 60 mg injection                               25    12,500      EUR 3.86  36 months   14 days
 
-This quotation is valid for 30 days from the date of issue.
+This quotation remains open until we advise otherwise.
 
 Kind regards,
 Export Sales Desk

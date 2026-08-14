@@ -3,24 +3,40 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation DPB-26-8683
 Date: Mon, 02 Feb 2026 08:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 DELTAHAVEN PHARMA BV
-Netherlands | orders@deltahaven-pharma.example
+Pharmaceutical Suppliers
+Netherlands
 
-QUOTATION  Ref: DPB-26-8683
+To: Axmed Procurement
+procurement@axmed.example
+
+Reference: DPB-26-8683
 Date: 2 February 2026
-Attn: Axmed Procurement
-Currency: EUR
-Incoterms: CPT
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   sofosubvir 400 mg tablet                          500   500,000    EUR 0.0156  42 months   75 days
-2   ritonavir 100 mg tablet                           500 2,500,000    EUR 0.1306  24 months   60 days
-3   FERR/FUM 200 mg tablet                             60     6,000    EUR 0.0073  24 months   45 days
-4   ketamine hydrochloride 50 mg/ml injection          25   125,000    EUR 0.3805  36 months  120 days
+Dear Procurement Team,
 
-Please confirm by return so that we may reserve production capacity.
+Thank you for your inquiry. We are pleased to quote the following items
+for immediate consideration. All prices are quoted CPT and in EUR.
 
-With best regards,
-Export Sales Desk
+QUOTATION
+
+Product                   Strength    Form        Pack    Quantity  Unit Price  Shelf Life
+Lead Time
+sofosubvir               400 mg      tablet      500     500,000   0.0156      42 months   75
+days
+ritonavir                100 mg      tablet      500     2,500,000 0.1306      24 months   60
+days
+FERR/FUM                 200 mg      tablet      60      6,000     0.0073      24 months   45
+days
+ketamine hydrochloride   50 mg/ml    injection   25      125,000   0.3805      36 months   120
+days
+
+These quotations are valid subject to our standard terms and conditions.
+We look forward to receiving your purchase order.
+
+Best regards,
+
 Deltahaven Pharma BV
+Sales Department
+orders@deltahaven-pharma.example

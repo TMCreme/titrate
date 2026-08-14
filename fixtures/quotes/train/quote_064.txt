@@ -3,43 +3,71 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation RVM-26-5236
 Date: Wed, 24 Dec 2025 08:00:00 +0000
 Content-Type: text/plain; charset=utf-8
-Rift Valley Medical Supplies Limited
+
+From: Rift Valley Medical Supplies Limited
+Nairobi, Kenya
 tenders@riftvalley-medical.example
 
-Our quotation reference RVM-26-5236, dated 24 December 2025.
+To: Axmed Procurement
+procurement@axmed.example
 
-Dear Colleague,
+Date: 24 December 2025
+Reference: RVM-26-5236
 
-Thank you for your enquiry. We are pleased to quote as follows.
+Dear Procurement Team,
 
-For fentanyl citrate 50 mcg/ml injection we can offer packs of 5, a total requirement of 100
-units, a unit price of USD 2.82, 24 months remaining shelf life on despatch and delivery
-within 60 days of a firm order.
+Thank you for your inquiry. We are pleased to quote the following
+items for your consideration, all prices shown in USD and delivered
+CIP to your location.
 
-As to CLAR 500 mg tablet we can offer packs of 20, a total requirement of 50,000 units, a
-unit price of USD 0.0115, 36 months remaining shelf life on despatch and delivery within 120
-days of a firm order.
+QUOTATION SUMMARY
 
-As to ibuprofen 100 mg/5ml suspension we can offer packs of 6, a total requirement of 120
-units, a unit price of USD 2.72, 48 months remaining shelf life on despatch and delivery
-within 28 days of a firm order.
+1. fentanyl citrate 50 mcg/ml injection
+   Pack size: 5
+   Quantity required: 100 packs
+   Unit price: USD 2.82
+   Shelf life: 24 months
+   Lead time: 60 days
 
-As to ATAZ/SUL 300 mg capsule we can offer packs of 30, a total requirement of 75,000 units,
-a unit price of USD 0.1562, 24 months remaining shelf life on despatch and delivery within
-28 days of a firm order.
+2. CLAR 500 mg tablet
+   Pack size: 20
+   Quantity required: 50,000 packs
+   Unit price: USD 0.0115
+   Shelf life: 36 months
+   Lead time: 120 days
 
-As to NATA 5 % drops we can offer packs of 12, a total requirement of 30,000 units, a unit
-price of USD 1.84, 24 months remaining shelf life on despatch and delivery within 75 days of
-a firm order.
+3. ibuprofen 100 mg/5ml suspension
+   Pack size: 6
+   Quantity required: 120 packs
+   Unit price: USD 2.72
+   Shelf life: 48 months
+   Lead time: 28 days
 
-As to propylthiouracil 50 mg tablet we can offer packs of 10, a total requirement of 10,000
-units, a unit price of USD 0.0109, 24 months remaining shelf life on despatch and delivery
-within 14 days of a firm order.
+4. ATAZ/SUL 300 mg capsule
+   Pack size: 30
+   Quantity required: 75,000 packs
+   Unit price: USD 0.1562
+   Shelf life: 24 months
+   Lead time: 28 days
 
-All prices are quoted CIP. Amounts are stated in USD.
+5. NATA 5 % drops
+   Pack size: 12
+   Quantity required: 30,000 packs
+   Unit price: USD 1.84
+   Shelf life: 24 months
+   Lead time: 75 days
 
-This quotation is valid for 30 days from the date of issue.
+6. propylthiouracil 50 mg tablet
+   Pack size: 10
+   Quantity required: 10,000 packs
+   Unit price: USD 0.0109
+   Shelf life: 24 months
+   Lead time: 14 days
 
-Kind regards,
-Export Sales Desk
+We look forward to receiving your order. Please confirm your
+acceptance at your earliest convenience.
+
+Best regards,
+
 Rift Valley Medical Supplies Limited
+Sales Department

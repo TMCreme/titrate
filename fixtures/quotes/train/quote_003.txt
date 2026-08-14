@@ -3,23 +3,45 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation BNP-26-6675
 Date: Wed, 04 Feb 2026 01:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 BLUE NILE PHARMACEUTICAL INDUSTRIES
-Egypt | sales@bluenile-pharma.example
+Sales Department
+Cairo, Egypt
+sales@bluenile-pharma.example
 
-QUOTATION  Ref: BNP-26-6675
-Date: 4 February 2026
-Attn: Axmed Procurement
-Currency: USD
-Incoterms: DDP
+---
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   silver sulfadiazine 1 % cream                       1     2,500    USD 0.4589  48 months  120 days
-2   MEFL/HYD 250 mg tablet                            100   500,000    USD 0.6129  24 months   60 days
-3   tranexamic acid 100 mg/ml injection                 5       100      USD 2.21  36 months   14 days
+4 February 2026
 
-Please confirm by return so that we may reserve production capacity.
+Axmed Procurement
+procurement@axmed.example
 
-With best regards,
-Export Sales Desk
+Dear Valued Client,
+
+Thank you for your inquiry. We are pleased to submit our formal quotation
+for the pharmaceutical products listed below. All items are offered on a
+DDP basis and subject to immediate confirmation.
+
+QUOTATION REFERENCE: BNP-26-6675
+
++---+----------------------+----------+------+-----+-------+-------+---------+
+|No |Product               |Strength  |Form  |Pack |Qty    |Price  |Lead Time|
++---+----------------------+----------+------+-----+-------+-------+---------+
+| 1 |silver sulfadiazine   |1 %       |cream |1    |2,500  |0.4589 |120 days |
+| 2 |MEFL/HYD              |250 mg    |tablet|100  |500,000|0.6129 |60 days  |
+| 3 |tranexamic acid       |100 mg/ml |inj   |5    |100    |2.21   |14 days  |
++---+----------------------+----------+------+-----+-------+-------+---------+
+
+All prices are in USD per unit.
+
+Shelf life for silver sulfadiazine is 48 months from date of manufacture.
+MEFL/HYD carries a shelf life of 24 months. Tranexamic acid injection is
+guaranteed for 36 months.
+
+We confirm our commitment to delivery on the terms specified. Please advise
+your acceptance and we shall proceed without delay.
+
+Best regards,
+
 Blue Nile Pharmaceutical Industries
+Sales Department

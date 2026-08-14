@@ -1,0 +1,249 @@
+{
+  "hash": "6da4710d1420ba188b20e386c051ecf29f8dd11ebf4533a802c136a4551812ae",
+  "request": {
+    "effort": "low",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "extraction",
+    "schema_name": "RawExtraction",
+    "system": "You read supplier quotations for pharmaceutical products and return their contents as structured data.\n\nExtract only what the document literally says. You are transcribing, not interpreting: if the page does not state a value, the field is null. Do not supply a value because it is typical, because another line has it, because the supplier's other products carry it, or because the field looks incomplete without it. An absent field is a fact this system acts on — it is what the buyer asks the supplier for next — and a plausible value put in its place is indistinguishable from a real one, so it is never discovered.\n\nFor every field you fill in, add a provenance entry saying how you got it:\n\n- verbatim - the value is on the page exactly as you report it.\n- normalised - the page states this value, written differently: '35,000' reported as 35000, 'Tabs' reported as 'Tabs' is verbatim but '12 weeks' reported as 84 days is normalised.\n- inferred - you worked it out from something other than a direct statement of this field.\n\nReport provenance honestly, including when it is 'inferred'. These labels are scored: they decide how much a downstream reader trusts each number, and a value labelled 'verbatim' is treated as certain.\n\nCopy the supplier's own wording. Misspelled and abbreviated product names are resolved later against a catalogue, so 'Paracetomol' stays 'Paracetomol' and 'AMOX/CLAV' stays 'AMOX/CLAV'. Do not translate a brand name into its active ingredient. Leave dosage form, incoterm and pack size in the words the document uses; code maps them afterwards.\n\nNumbers are copied digit for digit, with no rounding and no arithmetic. Prices and strengths are strings so that '0.6388' survives exactly. A price that looks too high or too low for the product is still the price the supplier quoted.\n\nReturn one entry in 'lines' per quoted line item, in the order they appear. Rows that are not line items - totals, subtotals, headers, notes - are not lines.",
+    "user": "[source: pdf, pages: 1]\n--- BEGIN DOCUMENT ---\n[[ page 1 of 1 ]]\nCAPE POINT PHARMACEUTICALS PTY LIMITED\nSouth Africa\nquotes@capepoint-pharma.example\nQUOTATION\nReference: CPP-26-4629\nDate: 13 February 2026\nCustomer: Axmed Procurement\nDear Procurement Team,\nThank you for your inquiry. We are pleased to provide the following\nquotation for your consideration.\nPRODUCT DETAILS\nProduct: PYRA\nStrength: 400 mg\nDosage Form: Tablet\nPack Size: 14\nQuantity Required: 280 packs\nUnit Price: USD 0.0172 per pack\nShelf Life: 30 months\nLead Time: 90 days\nIncoterm: EXW\nWe trust this quotation meets your requirements. Should you have any\nquestions or wish to proceed with an order, please do not hesitate to\ncontact us.\nYours faithfully,\nCape Point Pharmaceuticals Pty Limited\nSales Department\n--- END DOCUMENT ---\nExtract this quotation."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 540,
+      "cost_usd": "0.034030",
+      "latency_ms": 7434,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 4106,
+      "purpose": "extraction"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "currency": "USD",
+            "lines": [
+              {
+                "currency": "USD",
+                "dosage_form": "Tablet",
+                "incoterm": "EXW",
+                "inn": null,
+                "lead_time_days": 90,
+                "line_no": null,
+                "pack_size": "14",
+                "product_text": "PYRA",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 280,
+                "shelf_life_months": 30,
+                "strength_unit": "mg",
+                "strength_value": "400",
+                "unit_price": "0.0172"
+              }
+            ],
+            "provenance": [
+              {
+                "field": "supplier_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "quote_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "currency",
+                "provenance": "verbatim",
+                "span": null
+              }
+            ],
+            "quote_ref": "CPP-26-4629",
+            "supplier_ref": "CAPE POINT PHARMACEUTICALS PTY LIMITED"
+          },
+          "text": "{\"supplier_ref\":\"CAPE POINT PHARMACEUTICALS PTY LIMITED\",\"quote_ref\":\"CPP-26-4629\",\"currency\":\"USD\",\"provenance\":[{\"field\":\"supplier_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quote_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null}],\"lines\":[{\"line_no\":null,\"product_text\":\"PYRA\",\"inn\":null,\"strength_value\":\"400\",\"strength_unit\":\"mg\",\"dosage_form\":\"Tablet\",\"pack_size\":\"14\",\"quantity\":280,\"unit_price\":\"0.0172\",\"currency\":\"USD\",\"incoterm\":\"EXW\",\"lead_time_days\":90,\"shelf_life_months\":30,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2iVRsgTXrNN4m6CF3AU",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 4106,
+        "output_tokens": 540,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "currency": "USD",
+      "lines": [
+        {
+          "currency": "USD",
+          "dosage_form": "Tablet",
+          "incoterm": "EXW",
+          "inn": null,
+          "lead_time_days": 90,
+          "line_no": null,
+          "pack_size": "14",
+          "product_text": "PYRA",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 280,
+          "shelf_life_months": 30,
+          "strength_unit": "mg",
+          "strength_value": "400",
+          "unit_price": "0.0172"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "supplier_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "quote_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "currency",
+          "provenance": "verbatim",
+          "span": null
+        }
+      ],
+      "quote_ref": "CPP-26-4629",
+      "supplier_ref": "CAPE POINT PHARMACEUTICALS PTY LIMITED"
+    }
+  }
+}

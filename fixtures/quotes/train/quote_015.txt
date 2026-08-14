@@ -3,25 +3,47 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation ZSP-26-3353
 Date: Tue, 27 Jan 2026 09:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 ZHENHAI SUNRISE PHARMACEUTICAL COMPANY
-China | intl@zhenhai-sunrise.example
+Pharmaceutical Export Division
+intl@zhenhai-sunrise.example
 
-QUOTATION  Ref: ZSP-26-3353
-Date: 27 January 2026
-Attn: Axmed Procurement
-Currency: USD
-Incoterms: DAP
+TO: Axmed Procurement
+procurement@axmed.example
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   ephedriine sulfate 30 mg/ml injection               5       250      USD 8.42  30 months   14 days
-2   ppyridostigmine bromide 60 mg tablet               10    10,000    USD 0.4634  30 months   30 days
-3   fludrocortisone acetate 100 mcg tablet           1000   500,000    USD 0.2337  36 months   21 days
-4   Dormicum 5 mg/ml injection                         10     1,000    USD 0.7750  36 months   28 days
-5   Nurofen 200 mg tablet                             500 1,250,000    USD 0.0109  30 months  120 days
+QUOTATION REFERENCE: ZSP-26-3353
+DATE: 27 January 2026
 
-Prices are subject to confirmation at the time of order placement.
+Dear Valued Customer,
+
+Thank you for your inquiry. We are pleased to submit our quotation for the
+following pharmaceutical products, available for immediate consideration.
+
+All prices quoted below are valid on DAP incoterm basis.
+
+PRODUCT QUOTATION
+
+Item | Product Name            | Strength      | Form      | Pack | Qty
+-----|-------------------------|---------------|-----------|------|----------
+1    | ephedriine sulfate      | 30 mg/ml      | injection | 5    | 250
+2    | ppyridostigmine bromide | 60 mg         | tablet    | 10   | 10,000
+3    | fludrocortisone acetate | 100 mcg       | tablet    | 1000 | 500,000
+4    | Dormicum                | 5 mg/ml       | injection | 10   | 1,000
+5    | Nurofen                 | 200 mg        | tablet    | 500  | 1,250,000
+
+PRICING AND DELIVERY
+
+Item | Unit Price    | Shelf Life  | Lead Time
+-----|---------------|-------------|----------
+1    | USD 8.42      | 30 months   | 14 days
+2    | USD 0.4634    | 30 months   | 30 days
+3    | USD 0.2337    | 36 months   | 21 days
+4    | USD 0.7750    | 36 months   | 28 days
+5    | USD 0.0109    | 30 months   | 120 days
+
+We trust these terms are agreeable and look forward to your prompt response.
 
 Best regards,
-Export Sales Desk
-Zhenhai Sunrise Pharmaceutical Company
+
+ZHENHAI SUNRISE PHARMACEUTICAL COMPANY
+International Sales Team

@@ -1,0 +1,865 @@
+{
+  "hash": "14f5a7dce10da963fe2f316adfb4b823f7f6d0cb091c2fc4cfad92e074a651cf",
+  "request": {
+    "effort": "low",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "extraction",
+    "schema_name": "RawExtraction",
+    "system": "You read supplier quotations for pharmaceutical products and return their contents as structured data.\n\nExtract only what the document literally says. You are transcribing, not interpreting: if the page does not state a value, the field is null. Do not supply a value because it is typical, because another line has it, because the supplier's other products carry it, or because the field looks incomplete without it. An absent field is a fact this system acts on — it is what the buyer asks the supplier for next — and a plausible value put in its place is indistinguishable from a real one, so it is never discovered.\n\nFor every field you fill in, add a provenance entry saying how you got it:\n\n- verbatim - the value is on the page exactly as you report it.\n- normalised - the page states this value, written differently: '35,000' reported as 35000, 'Tabs' reported as 'Tabs' is verbatim but '12 weeks' reported as 84 days is normalised.\n- inferred - you worked it out from something other than a direct statement of this field.\n\nReport provenance honestly, including when it is 'inferred'. These labels are scored: they decide how much a downstream reader trusts each number, and a value labelled 'verbatim' is treated as certain.\n\nCopy the supplier's own wording. Misspelled and abbreviated product names are resolved later against a catalogue, so 'Paracetomol' stays 'Paracetomol' and 'AMOX/CLAV' stays 'AMOX/CLAV'. Do not translate a brand name into its active ingredient. Leave dosage form, incoterm and pack size in the words the document uses; code maps them afterwards.\n\nNumbers are copied digit for digit, with no rounding and no arithmetic. Prices and strengths are strings so that '0.6388' survives exactly. A price that looks too high or too low for the product is still the price the supplier quoted.\n\nReturn one entry in 'lines' per quoted line item, in the order they appear. Rows that are not line items - totals, subtotals, headers, notes - are not lines.",
+    "user": "[source: email]\nFrom: Zhenhai Sunrise Pharmaceutical Company <intl@zhenhai-sunrise.example>\nTo: Axmed Procurement <procurement@axmed.example>\nSubject: Quotation ZSP-26-1245\nDate: Tue, 13 Jan 2026 07:00:00 +0000\n--- BEGIN DOCUMENT ---\nFrom: Zhenhai Sunrise Pharmaceutical Company\n      intl@zhenhai-sunrise.example\n\nTo: Axmed Procurement\n    procurement@axmed.example\n\nDate: 13 January 2026\nReference: ZSP-26-1245\n\nDear Procurement Team,\n\nThank you for your inquiry. We are pleased to provide the following\nquotation for pharmaceutical supply, delivered on CPT terms.\n\nQUOTATION DETAILS\n\nWe offer the products listed below at the unit prices shown. All items\nare quoted in GBP and subject to the shelf life and delivery schedule\nstated.\n\nItem 1: prednislone 5 mg tablet, pack size 60. Order quantity: 60,000\npacks. Unit price GBP 0.0745 per pack. Shelf life 24 months. Lead time\n30 days.\n\nItem 2: niclosamide 500 mg tablet, pack size 60. Order quantity:\n300,000 packs. Unit price GBP 0.0103 per pack. Shelf life 24 months.\nLead time 28 days.\n\nItem 3: PROP 10 mg/ml injection, pack size 10. Order quantity: 25,000\npacks. Unit price GBP 1.42 per pack. Shelf life 60 months. Lead time\n14 days.\n\nItem 4: amikacin sulphate 250 mg/ml injection, pack size 100. Order\nquantity: 25,000 packs. Unit price GBP 0.4770 per pack. Shelf life 48\nmonths. Lead time 90 days.\n\nItem 5: letanoprost 50 mcg/ml drops, pack size 6. Order quantity: 3,000\npacks. Unit price GBP 5.42 per pack. Shelf life 24 months. Lead time\n90 days.\n\nAll shipments will be arranged under CPT incoterm. We welcome your\npurchase order and stand ready to proceed with delivery upon receipt of\nyour confirmation.\n\nBest regards,\n\nZhenhai Sunrise Pharmaceutical Company\nInternational Sales Division\n--- END DOCUMENT ---\nExtract this quotation."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 2273,
+      "cost_usd": "0.079540",
+      "latency_ms": 20198,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 4543,
+      "purpose": "extraction"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "currency": "GBP",
+            "lines": [
+              {
+                "currency": "GBP",
+                "dosage_form": "tablet",
+                "incoterm": "CPT",
+                "inn": "prednislone",
+                "lead_time_days": 30,
+                "line_no": 1,
+                "pack_size": "60",
+                "product_text": "prednislone 5 mg tablet",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 60000,
+                "shelf_life_months": 24,
+                "strength_unit": "mg",
+                "strength_value": "5",
+                "unit_price": "0.0745"
+              },
+              {
+                "currency": "GBP",
+                "dosage_form": "tablet",
+                "incoterm": "CPT",
+                "inn": "niclosamide",
+                "lead_time_days": 28,
+                "line_no": 2,
+                "pack_size": "60",
+                "product_text": "niclosamide 500 mg tablet",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 300000,
+                "shelf_life_months": 24,
+                "strength_unit": "mg",
+                "strength_value": "500",
+                "unit_price": "0.0103"
+              },
+              {
+                "currency": "GBP",
+                "dosage_form": "injection",
+                "incoterm": "CPT",
+                "inn": null,
+                "lead_time_days": 14,
+                "line_no": 3,
+                "pack_size": "10",
+                "product_text": "PROP 10 mg/ml injection",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 25000,
+                "shelf_life_months": 60,
+                "strength_unit": "mg/ml",
+                "strength_value": "10",
+                "unit_price": "1.42"
+              },
+              {
+                "currency": "GBP",
+                "dosage_form": "injection",
+                "incoterm": "CPT",
+                "inn": "amikacin sulphate",
+                "lead_time_days": 90,
+                "line_no": 4,
+                "pack_size": "100",
+                "product_text": "amikacin sulphate 250 mg/ml injection",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 25000,
+                "shelf_life_months": 48,
+                "strength_unit": "mg/ml",
+                "strength_value": "250",
+                "unit_price": "0.4770"
+              },
+              {
+                "currency": "GBP",
+                "dosage_form": "drops",
+                "incoterm": "CPT",
+                "inn": "letanoprost",
+                "lead_time_days": 90,
+                "line_no": 5,
+                "pack_size": "6",
+                "product_text": "letanoprost 50 mcg/ml drops",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 3000,
+                "shelf_life_months": 24,
+                "strength_unit": "mcg/ml",
+                "strength_value": "50",
+                "unit_price": "5.42"
+              }
+            ],
+            "provenance": [
+              {
+                "field": "supplier_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "quote_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "currency",
+                "provenance": "verbatim",
+                "span": null
+              }
+            ],
+            "quote_ref": "ZSP-26-1245",
+            "supplier_ref": "Zhenhai Sunrise Pharmaceutical Company"
+          },
+          "text": "{\"supplier_ref\":\"Zhenhai Sunrise Pharmaceutical Company\",\"quote_ref\":\"ZSP-26-1245\",\"currency\":\"GBP\",\"provenance\":[{\"field\":\"supplier_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quote_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null}],\"lines\":[{\"line_no\":1,\"product_text\":\"prednislone 5 mg tablet\",\"inn\":\"prednislone\",\"strength_value\":\"5\",\"strength_unit\":\"mg\",\"dosage_form\":\"tablet\",\"pack_size\":\"60\",\"quantity\":60000,\"unit_price\":\"0.0745\",\"currency\":\"GBP\",\"incoterm\":\"CPT\",\"lead_time_days\":30,\"shelf_life_months\":24,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":2,\"product_text\":\"niclosamide 500 mg tablet\",\"inn\":\"niclosamide\",\"strength_value\":\"500\",\"strength_unit\":\"mg\",\"dosage_form\":\"tablet\",\"pack_size\":\"60\",\"quantity\":300000,\"unit_price\":\"0.0103\",\"currency\":\"GBP\",\"incoterm\":\"CPT\",\"lead_time_days\":28,\"shelf_life_months\":24,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":3,\"product_text\":\"PROP 10 mg/ml injection\",\"inn\":null,\"strength_value\":\"10\",\"strength_unit\":\"mg/ml\",\"dosage_form\":\"injection\",\"pack_size\":\"10\",\"quantity\":25000,\"unit_price\":\"1.42\",\"currency\":\"GBP\",\"incoterm\":\"CPT\",\"lead_time_days\":14,\"shelf_life_months\":60,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":4,\"product_text\":\"amikacin sulphate 250 mg/ml injection\",\"inn\":\"amikacin sulphate\",\"strength_value\":\"250\",\"strength_unit\":\"mg/ml\",\"dosage_form\":\"injection\",\"pack_size\":\"100\",\"quantity\":25000,\"unit_price\":\"0.4770\",\"currency\":\"GBP\",\"incoterm\":\"CPT\",\"lead_time_days\":90,\"shelf_life_months\":48,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":5,\"product_text\":\"letanoprost 50 mcg/ml drops\",\"inn\":\"letanoprost\",\"strength_value\":\"50\",\"strength_unit\":\"mcg/ml\",\"dosage_form\":\"drops\",\"pack_size\":\"6\",\"quantity\":3000,\"unit_price\":\"5.42\",\"currency\":\"GBP\",\"incoterm\":\"CPT\",\"lead_time_days\":90,\"shelf_life_months\":24,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2ehFoZqdGpLJeTW9nhG",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 4543,
+        "output_tokens": 2273,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "currency": "GBP",
+      "lines": [
+        {
+          "currency": "GBP",
+          "dosage_form": "tablet",
+          "incoterm": "CPT",
+          "inn": "prednislone",
+          "lead_time_days": 30,
+          "line_no": 1,
+          "pack_size": "60",
+          "product_text": "prednislone 5 mg tablet",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 60000,
+          "shelf_life_months": 24,
+          "strength_unit": "mg",
+          "strength_value": "5",
+          "unit_price": "0.0745"
+        },
+        {
+          "currency": "GBP",
+          "dosage_form": "tablet",
+          "incoterm": "CPT",
+          "inn": "niclosamide",
+          "lead_time_days": 28,
+          "line_no": 2,
+          "pack_size": "60",
+          "product_text": "niclosamide 500 mg tablet",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 300000,
+          "shelf_life_months": 24,
+          "strength_unit": "mg",
+          "strength_value": "500",
+          "unit_price": "0.0103"
+        },
+        {
+          "currency": "GBP",
+          "dosage_form": "injection",
+          "incoterm": "CPT",
+          "inn": null,
+          "lead_time_days": 14,
+          "line_no": 3,
+          "pack_size": "10",
+          "product_text": "PROP 10 mg/ml injection",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 25000,
+          "shelf_life_months": 60,
+          "strength_unit": "mg/ml",
+          "strength_value": "10",
+          "unit_price": "1.42"
+        },
+        {
+          "currency": "GBP",
+          "dosage_form": "injection",
+          "incoterm": "CPT",
+          "inn": "amikacin sulphate",
+          "lead_time_days": 90,
+          "line_no": 4,
+          "pack_size": "100",
+          "product_text": "amikacin sulphate 250 mg/ml injection",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 25000,
+          "shelf_life_months": 48,
+          "strength_unit": "mg/ml",
+          "strength_value": "250",
+          "unit_price": "0.4770"
+        },
+        {
+          "currency": "GBP",
+          "dosage_form": "drops",
+          "incoterm": "CPT",
+          "inn": "letanoprost",
+          "lead_time_days": 90,
+          "line_no": 5,
+          "pack_size": "6",
+          "product_text": "letanoprost 50 mcg/ml drops",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 3000,
+          "shelf_life_months": 24,
+          "strength_unit": "mcg/ml",
+          "strength_value": "50",
+          "unit_price": "5.42"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "supplier_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "quote_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "currency",
+          "provenance": "verbatim",
+          "span": null
+        }
+      ],
+      "quote_ref": "ZSP-26-1245",
+      "supplier_ref": "Zhenhai Sunrise Pharmaceutical Company"
+    }
+  }
+}

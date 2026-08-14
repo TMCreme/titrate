@@ -1,6 +1,6 @@
 """Ingestion tests, run against the committed corpus rather than toy documents.
 
-Three properties are load-bearing here:
+Four properties are load-bearing here:
 
 1.  **Every committed PDF yields text.** The corpus is the substrate of every
     accuracy number in the project; a document ingestion silently returns empty
@@ -11,6 +11,10 @@ Three properties are load-bearing here:
     is being checked is what pdfplumber does with one.
 3.  **Quoted history never re-enters the pipeline.** A chase thread that
     re-ingests round 1 hands the extractor two answers to the same question.
+4.  **An email missing the RFC 5322 header/body separator still yields its
+    body.** This is why the parser uses compat32, and it is tested on hand-built
+    documents rather than corpus ones: the corpus emits the separator now, so
+    coupling the two would leave the tolerance untested and deletable.
 """
 
 from __future__ import annotations
@@ -267,15 +271,117 @@ def test_every_corpus_email_yields_headers_and_a_body(path: Path, clock: Virtual
     assert parsed.from_address is not None and "@" in parsed.from_address
     assert parsed.date is not None and parsed.date.tzinfo is not None
     assert not parsed.date_is_malformed
-    # The corpus omits the blank line between headers and body (RFC 5322 requires
-    # it). The parser must recover the body anyway rather than swallowing it.
-    assert "From:" not in document.text
+
+    # Nothing of the body may be lost. This used to assert that "From:" was
+    # *absent* from the text, which recorded a container defect as if it were
+    # correct: the corpus emitted no blank line between headers and body, so a
+    # prose letterhead opening "From: … / To: …" was read as a continuation of
+    # the header block and vanished. The separator is emitted now, so the
+    # letterhead is body and must survive — and the strictly stronger claim is
+    # that the ingested text *is* the payload, whatever it happens to contain.
+    envelope, separator, payload = path.read_text().partition("\n\n")
+    assert separator, "the corpus must emit the RFC 5322 header/body separator"
+    assert envelope, "an email with no header block would make the split vacuous"
+    assert document.text.strip() == payload.strip()
 
 
 def test_email_headers_are_read_only(clock: VirtualClock) -> None:
     document = ingest(CORPUS_EMAILS[0], clock=clock)
     with pytest.raises(TypeError):
         document.headers["from"] = "attacker@example"  # type: ignore[index]
+
+
+# ------------------------------------------- the missing header/body separator
+#
+# `parse_email` uses the compat32 policy for exactly one reason: real mail omits
+# the blank line RFC 5322 requires between the headers and the body, and the body
+# has to be recovered rather than lost. The committed corpus used to be the thing
+# that exercised this — it shipped 48 emails with no separator — and it no longer
+# is, so the tolerance would have gone untested and could have been deleted by a
+# refactor with the whole suite still green. These documents are therefore built
+# by hand: the parser's tolerance and the corpus's correctness are two different
+# claims and must not share a fixture.
+
+MALFORMED = (
+    "From: Sales Desk <sales@acme-pharma.example>\n"
+    "To: Axmed Procurement <procurement@axmed.example>\n"
+    "Subject: Quotation ACME-26-0001\n"
+    "Date: Wed, 04 Feb 2026 09:12:00 +0000\n"
+    # No blank line here. This is the defect.
+    "ACME PHARMA LIMITED, Nairobi\n"
+    "1 paracetamol 500 mg tablet 5,000 units at USD 0.0123, 24 months shelf life\n"
+)
+
+
+def test_an_email_missing_the_separator_still_yields_its_body() -> None:
+    parsed = parse_email(MALFORMED)
+
+    assert parsed.from_address == "sales@acme-pharma.example"
+    assert parsed.subject == "Quotation ACME-26-0001"
+    assert parsed.date is not None
+    assert parsed.body == (
+        "ACME PHARMA LIMITED, Nairobi\n"
+        "1 paracetamol 500 mg tablet 5,000 units at USD 0.0123, 24 months shelf life"
+    )
+
+
+def test_the_missing_separator_is_recorded_as_a_defect_not_guessed_around() -> None:
+    """The recovery is the stdlib parser noticing, not this code pattern-matching.
+
+    Asserted through the parser directly, because "compat32 records the defect and
+    carries on" is the premise the whole email path rests on: if a future policy
+    change made the parser raise or restructure instead, the assertion above could
+    still pass for a different reason.
+    """
+    from email.errors import MissingHeaderBodySeparatorDefect
+    from email.parser import Parser
+
+    message = Parser().parsestr(MALFORMED)
+    assert any(
+        isinstance(defect, MissingHeaderBodySeparatorDefect) for defect in message.defects
+    ), message.defects
+
+
+def test_ingesting_a_separatorless_email_from_disk_recovers_the_body(
+    tmp_path: Path, clock: VirtualClock
+) -> None:
+    path = tmp_path / "no_separator.txt"
+    path.write_text(MALFORMED, encoding="utf-8")
+
+    document = ingest(path, clock=clock)
+
+    assert document.source_type is SourceType.EMAIL
+    assert document.header("subject") == "Quotation ACME-26-0001"
+    assert "ACME PHARMA LIMITED, Nairobi" in document.text
+    assert "0.0123" in document.text
+
+
+def test_without_the_separator_a_header_shaped_first_body_line_is_swallowed(
+    tmp_path: Path, clock: VirtualClock
+) -> None:
+    """Why the corpus must emit the separator, stated as a test rather than a note.
+
+    The tolerance above has a limit that no parser can work around: with no blank
+    line, a body opening ``From: …`` is indistinguishable from a continued header
+    block, so a prose letterhead disappears *and* overwrites the envelope's own
+    ``From:``. The corpus emits the separator now, and this pins what that buys —
+    the same document with the blank line keeps its letterhead and its sender.
+    """
+    letterhead = "From: ACME PHARMA LIMITED, Nairobi\nTo: Whom It May Concern\n"
+    body = "1 paracetamol 500 mg tablet 5,000 units at USD 0.0123\n"
+    envelope = "From: Sales Desk <sales@acme-pharma.example>\nSubject: Quotation ACME-26-0001\n"
+
+    swallowed = parse_email(envelope + letterhead + "\n" + body)
+    assert "ACME PHARMA LIMITED" not in swallowed.body
+    # The letterhead's "From:" won, so supplier resolution would look up a
+    # sender the message never had.
+    assert swallowed.from_address != "sales@acme-pharma.example"
+
+    path = tmp_path / "with_separator.txt"
+    path.write_text(envelope + "\n" + letterhead + body, encoding="utf-8")
+    document = ingest(path, clock=clock)
+    assert "ACME PHARMA LIMITED, Nairobi" in document.text
+    assert document.header("from") == "Sales Desk <sales@acme-pharma.example>"
 
 
 # ------------------------------------------------------- header edge cases

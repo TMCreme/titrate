@@ -1,0 +1,56 @@
+{
+  "hash": "84af518998072c43983d1672349a471d5e0710ac9c84ca5312b02fd4eb81e51f",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Meridian Generics Private Limited, India <quotes@meridian-generics.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: MGP-26-6318\nDate: 3 February 2026\nLayout: mixed\nDelivered as: pdf\nCurrency: USD\nIncoterm: CPT\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: Norvasc\n    strength: 5 mg\n    dosage form: tablet\n    pack size: 1000\n    quantity: 5,000,000\n    unit price: USD 0.0099\n    shelf life: 42 months\n    lead time: 21 days\n  Item 2:\n    product name as written: Norvir\n    strength: 100 mg\n    dosage form: tablet\n    pack size: 14\n    quantity: 1,400\n    unit price: USD 0.1349\n    shelf life: 36 months\n    lead time: 90 days\n  Item 3:\n    product name as written: doxorubicin hydrochloride\n    strength: 50 mg\n    dosage form: injection\n    pack size: 1\n    quantity: 2,500\n    unit price: USD 7.10\n    shelf life: 48 months\n    lead time: 75 days\n  Item 4:\n    product name as written: paracetamol\n    strength: 100 mg\n    dosage form: suppository\n    pack size: 30\n    quantity: 600\n    unit price: USD 0.3552\n    shelf life: 24 months\n    lead time: 45 days\n  Item 5:\n    product name as written: chloroquine phosphate\n    strength: 150 mg\n    dosage form: tablet\n    pack size: 1000\n    quantity: 500,000\n    unit price: USD 0.3266\n    shelf life: 36 months\n    lead time: 28 days\n  Item 6:\n    product name as written: midazolam\n    strength: 5 mg/ml\n    dosage form: injection\n    pack size: 10\n    quantity: 5,000\n    unit price: USD 0.7574\n    shelf life: 48 months\n    lead time: 90 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 533,
+      "cost_usd": "0.003974",
+      "latency_ms": 4393,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1309,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "MERIDIAN GENERICS PRIVATE LIMITED\nquotes@meridian-generics.example\nIndia\n\nQuotation Reference: MGP-26-6318\nDate: 3 February 2026\n\nDear Axmed Procurement,\n\nThank you for your enquiry. We are pleased to submit our quotation for\nthe supply of pharmaceutical products as detailed below, valid on the\nterms stated herein.\n\nPRODUCT QUOTATION\n\nItem 1: Norvasc 5 mg tablet\nPack size: 1000\nQuantity: 5,000,000 packs\nUnit price: USD 0.0099 per pack\nShelf life: 42 months\nLead time: 21 days\n\nItem 2: Norvir 100 mg tablet\nPack size: 14\nQuantity: 1,400 packs\nUnit price: USD 0.1349 per pack\nShelf life: 36 months\nLead time: 90 days\n\nItem 3: doxorubicin hydrochloride 50 mg injection\nPack size: 1\nQuantity: 2,500 packs\nUnit price: USD 7.10 per pack\nShelf life: 48 months\nLead time: 75 days\n\nItem 4: paracetamol 100 mg suppository\nPack size: 30\nQuantity: 600 packs\nUnit price: USD 0.3552 per pack\nShelf life: 24 months\nLead time: 45 days\n\nItem 5: chloroquine phosphate 150 mg tablet\nPack size: 1000\nQuantity: 500,000 packs\nUnit price: USD 0.3266 per pack\nShelf life: 36 months\nLead time: 28 days\n\nItem 6: midazolam 5 mg/ml injection\nPack size: 10\nQuantity: 5,000 packs\nUnit price: USD 0.7574 per pack\nShelf life: 48 months\nLead time: 90 days\n\nTERMS OF DELIVERY\n\nAll shipments are offered on CPT terms. We trust this quotation meets\nyour requirements. Kindly confirm your acceptance at your earliest\nconvenience.\n\nYours sincerely,\n\nMeridian Generics Private Limited\nExport Sales Division",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RQDHmecMGJebtCoJe9",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1309,
+        "output_tokens": 533,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "MERIDIAN GENERICS PRIVATE LIMITED\nquotes@meridian-generics.example\nIndia\n\nQuotation Reference: MGP-26-6318\nDate: 3 February 2026\n\nDear Axmed Procurement,\n\nThank you for your enquiry. We are pleased to submit our quotation for\nthe supply of pharmaceutical products as detailed below, valid on the\nterms stated herein.\n\nPRODUCT QUOTATION\n\nItem 1: Norvasc 5 mg tablet\nPack size: 1000\nQuantity: 5,000,000 packs\nUnit price: USD 0.0099 per pack\nShelf life: 42 months\nLead time: 21 days\n\nItem 2: Norvir 100 mg tablet\nPack size: 14\nQuantity: 1,400 packs\nUnit price: USD 0.1349 per pack\nShelf life: 36 months\nLead time: 90 days\n\nItem 3: doxorubicin hydrochloride 50 mg injection\nPack size: 1\nQuantity: 2,500 packs\nUnit price: USD 7.10 per pack\nShelf life: 48 months\nLead time: 75 days\n\nItem 4: paracetamol 100 mg suppository\nPack size: 30\nQuantity: 600 packs\nUnit price: USD 0.3552 per pack\nShelf life: 24 months\nLead time: 45 days\n\nItem 5: chloroquine phosphate 150 mg tablet\nPack size: 1000\nQuantity: 500,000 packs\nUnit price: USD 0.3266 per pack\nShelf life: 36 months\nLead time: 28 days\n\nItem 6: midazolam 5 mg/ml injection\nPack size: 10\nQuantity: 5,000 packs\nUnit price: USD 0.7574 per pack\nShelf life: 48 months\nLead time: 90 days\n\nTERMS OF DELIVERY\n\nAll shipments are offered on CPT terms. We trust this quotation meets\nyour requirements. Kindly confirm your acceptance at your earliest\nconvenience.\n\nYours sincerely,\n\nMeridian Generics Private Limited\nExport Sales Division"
+  }
+}

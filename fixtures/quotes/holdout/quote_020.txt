@@ -3,37 +3,71 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation BNP-26-4125
 Date: Sun, 08 Feb 2026 05:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 BLUE NILE PHARMACEUTICAL INDUSTRIES
-Egypt | sales@bluenile-pharma.example
+Export Sales Division
+Cairo, Egypt
+sales@bluenile-pharma.example
 
-QUOTATION  Ref: BNP-26-4125
-Date: 8 February 2026
-Attn: Axmed Procurement
-Currency: USD
-Incoterms: CIF
+8 February 2026
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   calcium carbonate 500 mg tablet                    28       560    USD 0.6367  30 months   75 days
-2   METH/HYD 5 mg tablet                               30    30,000    USD 0.0139  60 months   60 days
-3   meeropenem 500 mg injection                         5     2,500      USD 1.87  30 months   30 days
+Axmed Procurement
+procurement@axmed.example
 
-With reference to your recent enquiry, we submit the following quotation.
+Dear Valued Customer,
 
-Additionally, for RISP 2 mg tablet we can offer packs of 20, a total requirement of 20,000
-units, a unit price of USD 0.3230, 36 months remaining shelf life on despatch and delivery
-within 14 days of a firm order.
+Thank you for your inquiry. We are pleased to submit our quotation
+for the following pharmaceutical products. All prices are quoted CIF
+and stated in USD.
 
-Additionally, for melrasoprol 36 mg/ml injection we can offer packs of 100, a total
-requirement of 25,000 units, a unit price of USD 0.5671, 30 months remaining shelf life on
-despatch and delivery within 90 days of a firm order.
+QUOTATION REFERENCE: BNP-26-4125
 
-Additionally, for clindamyci hydrochloride 150 mg capsule we can offer packs of 28, a total
-requirement of 28,000 units, a unit price of USD 0.0147, 36 months remaining shelf life on
-despatch and delivery within 45 days of a firm order.
+ITEM 1: calcium carbonate 500 mg tablet
+Pack size: 28 tablets
+Quantity: 560 packs
+Unit price: USD 0.6367 per pack
+Shelf life: 30 months
+Lead time: 75 days
 
-Please confirm by return so that we may reserve production capacity.
+ITEM 2: METH/HYD 5 mg tablet
+Pack size: 30 tablets
+Quantity: 30,000 packs
+Unit price: USD 0.0139 per pack
+Shelf life: 60 months
+Lead time: 60 days
 
-With best regards,
-Export Sales Desk
+ITEM 3: meeropenem 500 mg injection
+Pack size: 5 vials
+Quantity: 2,500 packs
+Unit price: USD 1.87 per pack
+Shelf life: 30 months
+Lead time: 30 days
+
+ITEM 4: RISP 2 mg tablet
+Pack size: 20 tablets
+Quantity: 20,000 packs
+Unit price: USD 0.3230 per pack
+Shelf life: 36 months
+Lead time: 14 days
+
+ITEM 5: melrasoprol 36 mg/ml injection
+Pack size: 100 vials
+Quantity: 25,000 packs
+Unit price: USD 0.5671 per pack
+Shelf life: 30 months
+Lead time: 90 days
+
+ITEM 6: clindamyci hydrochloride 150 mg capsule
+Pack size: 28 capsules
+Quantity: 28,000 packs
+Unit price: USD 0.0147 per pack
+Shelf life: 36 months
+Lead time: 45 days
+
+We look forward to receiving your purchase order. Please contact us
+with any questions regarding this quotation.
+
+Best regards,
+
 Blue Nile Pharmaceutical Industries
+Export Sales Team

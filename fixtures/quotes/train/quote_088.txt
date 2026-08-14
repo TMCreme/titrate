@@ -3,35 +3,38 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation AIS-26-7761
 Date: Wed, 14 Jan 2026 07:00:00 +0000
 Content-Type: text/plain; charset=utf-8
-Anatolia Ilac Sanayi AS
-ihracat@anatolia-ilac.example
 
-Our quotation reference AIS-26-7761, dated 14 January 2026.
+From: Anatolia Ilac Sanayi AS
+To: Axmed Procurement <procurement@axmed.example>
+Date: 14 January 2026
+Quotation Reference: AIS-26-7761
 
-Dear Procurement Team,
+Dear Valued Customer,
 
-Further to your request for pricing, please find our offer below.
+Thank you for your inquiry. We are pleased to submit our quotation for the
+pharmaceutical supplies listed below, all prices quoted on a DDP basis and
+payable in USD.
 
-Regarding NEOS/MET 500 mcg/ml injection we can offer packs of 5, a total requirement of
-12,500 units, a unit price of USD 2.10, 36 months remaining shelf life on despatch and
-delivery within 90 days of a firm order.
+QUOTED ITEMS:
 
-As to hydralazine hydrochloride 20 mg injection we can offer packs of 1, a total requirement
-of 100 units, a unit price of USD 2.23, 42 months remaining shelf life on despatch and
-delivery within 45 days of a firm order.
+1. NEOS/MET injection 500 mcg/ml, pack size 5. Quantity: 12,500 packs at
+   USD 2.10 per pack. Shelf life: 36 months. Lead time: 90 days.
 
-As to alenndronic acid 70 mg tablet we can offer packs of 10, a total requirement of 5,000
-units, a unit price of USD 0.3270, 24 months remaining shelf life on despatch and delivery
-within 28 days of a firm order.
+2. hydralazine hydrochloride injection 20 mg, pack size 1. Quantity: 100
+   packs at USD 2.23 per pack. Shelf life: 42 months. Lead time: 45 days.
 
-As to pretomanid 200 mg tablet we can offer packs of 30, a total requirement of 600 units, a
-unit price of USD 0.0656, 60 months remaining shelf life on despatch and delivery within 14
-days of a firm order.
+3. alenndronic acid tablet 70 mg, pack size 10. Quantity: 5,000 packs at
+   USD 0.3270 per pack. Shelf life: 24 months. Lead time: 28 days.
 
-All prices are quoted DDP. Amounts are stated in USD.
+4. pretomanid tablet 200 mg, pack size 30. Quantity: 600 packs at USD 0.0656
+   per pack. Shelf life: 60 months. Lead time: 14 days.
 
-Prices are subject to confirmation at the time of order placement.
+All items are subject to availability and acceptance of terms. We look forward
+to your confirmation and are ready to proceed upon receipt of your purchase
+order.
 
 Best regards,
-Export Sales Desk
+
 Anatolia Ilac Sanayi AS
+Export Sales Department
+ihracat@anatolia-ilac.example

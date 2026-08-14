@@ -3,33 +3,42 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation CPP-26-3680
 Date: Mon, 16 Feb 2026 05:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 CAPE POINT PHARMACEUTICALS PTY LIMITED
-South Africa | quotes@capepoint-pharma.example
+South Africa
+quotes@capepoint-pharma.example
 
-QUOTATION  Ref: CPP-26-3680
+QUOTATION
+
+Reference: CPP-26-3680
 Date: 16 February 2026
-Attn: Axmed Procurement
-Currency: USD
-Incoterms: CFR
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   testosterone enanthate 200 mg/ml injection         10    10,000      USD 4.27  30 months  120 days
-2   dexametahsone 500 mcg tablet                       20    20,000    USD 0.0491  60 months   21 days
-3   PROP 10 mg/ml injection                             5     5,000      USD 1.12  30 months   14 days
+Dear Axmed Procurement,
 
-Further to your request for pricing, please find our offer below.
+Thank you for your inquiry. We are pleased to provide the following
+quotation for your pharmaceutical requirements:
 
-Additionally, for amiodarona hydrochloride 200 mg tablet we can offer packs of 10, a total
-requirement of 1,000 units, a unit price of USD 0.0442, 60 months remaining shelf life on
-despatch and delivery within 21 days of a firm order.
+PRODUCT                          STRENGTH      FORM       PACK   QUANTITY
+                                                                   UNIT PRICE
+testosterone enanthate           200 mg/ml     injection  10     10,000
+USD 4.27 per pack, shelf life 30 months, lead time 120 days
 
-Additionally, for iron fumarate 200 mg tablet we can offer packs of 60, a total requirement
-of 30,000 units, a unit price of USD 0.0091, 24 months remaining shelf life on despatch and
-delivery within 14 days of a firm order.
+dexametahsone                    500 mcg       tablet     20     20,000
+USD 0.0491 per pack, shelf life 60 months, lead time 21 days
 
-Prices are subject to confirmation at the time of order placement.
+PROP                             10 mg/ml      injection  5      5,000
+USD 1.12 per pack, shelf life 30 months, lead time 14 days
+
+amiodarona hydrochloride         200 mg        tablet     10     1,000
+USD 0.0442 per pack, shelf life 60 months, lead time 21 days
+
+iron fumarate                    200 mg        tablet     60     30,000
+USD 0.0091 per pack, shelf life 24 months, lead time 14 days
+
+All prices quoted CFR. We can meet your delivery timeline and look
+forward to your confirmation.
 
 Best regards,
-Export Sales Desk
+
 Cape Point Pharmaceuticals Pty Limited
+Procurement Team

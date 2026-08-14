@@ -1,0 +1,56 @@
+{
+  "hash": "b75077313af6f5d378cc001b58691159742f70952a8a73ef3ee3c28f3f5fc862",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Rift Valley Medical Supplies Limited, Kenya <tenders@riftvalley-medical.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: RVM-26-8475\nDate: 22 January 2026\nLayout: mixed\nDelivered as: pdf\nCurrency: USD\nIncoterm: CFR\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: ergotamine tartrate\n    strength: 1 mg\n    dosage form: tablet\n    pack size: 100\n    quantity: 50,000\n    unit price: USD 0.2669\n    shelf life: 48 months\n    lead time: 30 days\n  Item 2:\n    product name as written: metoclopramide hydrochloride\n    strength: 10 mg\n    dosage form: tablet\n    pack size: 14\n    quantity: 3,500\n    unit price: USD 0.0738\n    shelf life: 48 months\n    lead time: 30 days\n  Item 3:\n    product name as written: misoprostol\n    strength: 200 mcg\n    dosage form: tablet\n    pack size: 100\n    quantity: 2,000\n    unit price: USD 0.0441\n    shelf life: 48 months\n    lead time: 120 days\n  Item 4:\n    product name as written: tenofovir disoproxil fumarate\n    strength: 300 mg\n    dosage form: tablet\n    pack size: 100\n    quantity: 10,000\n    unit price: USD 0.2515\n    shelf life: 42 months\n    lead time: 30 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 435,
+      "cost_usd": "0.003337",
+      "latency_ms": 3252,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1162,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "RIFT VALLEY MEDICAL SUPPLIES LIMITED\nNairobi, Kenya\ntenders@riftvalley-medical.example\n\nQUOTATION\n\nReference: RVM-26-8475\nDate: 22 January 2026\nBuyer: Axmed Procurement\nprocurement@axmed.example\n\nDear Procurement Team,\n\nWe are pleased to submit our quotation for the following pharmaceutical\nsupplies, available for immediate processing.\n\nPRODUCT SPECIFICATIONS AND PRICING\n\nItem 1: ergotamine tartrate 1 mg tablet\nPack size: 100\nQuantity required: 50,000 packs\nUnit price: USD 0.2669 per pack\nShelf life: 48 months\nLead time: 30 days\n\nItem 2: metoclopramide hydrochloride 10 mg tablet\nPack size: 14\nQuantity required: 3,500 packs\nUnit price: USD 0.0738 per pack\nShelf life: 48 months\nLead time: 30 days\n\nItem 3: misoprostol 200 mcg tablet\nPack size: 100\nQuantity required: 2,000 packs\nUnit price: USD 0.0441 per pack\nShelf life: 48 months\nLead time: 120 days\n\nItem 4: tenofovir disoproxil fumarate 300 mg tablet\nPack size: 100\nQuantity required: 10,000 packs\nUnit price: USD 0.2515 per pack\nShelf life: 42 months\nLead time: 30 days\n\nTERMS OF DELIVERY\n\nAll prices quoted on a CFR basis. Payment terms and full specifications\navailable upon request. This quotation remains valid pending your formal\norder placement.\n\nWe look forward to your response.\n\nYours sincerely,\n\nRift Valley Medical Supplies Limited\nProcurement Department",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RPgQQCsHsVbNBxMMdG",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1162,
+        "output_tokens": 435,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "RIFT VALLEY MEDICAL SUPPLIES LIMITED\nNairobi, Kenya\ntenders@riftvalley-medical.example\n\nQUOTATION\n\nReference: RVM-26-8475\nDate: 22 January 2026\nBuyer: Axmed Procurement\nprocurement@axmed.example\n\nDear Procurement Team,\n\nWe are pleased to submit our quotation for the following pharmaceutical\nsupplies, available for immediate processing.\n\nPRODUCT SPECIFICATIONS AND PRICING\n\nItem 1: ergotamine tartrate 1 mg tablet\nPack size: 100\nQuantity required: 50,000 packs\nUnit price: USD 0.2669 per pack\nShelf life: 48 months\nLead time: 30 days\n\nItem 2: metoclopramide hydrochloride 10 mg tablet\nPack size: 14\nQuantity required: 3,500 packs\nUnit price: USD 0.0738 per pack\nShelf life: 48 months\nLead time: 30 days\n\nItem 3: misoprostol 200 mcg tablet\nPack size: 100\nQuantity required: 2,000 packs\nUnit price: USD 0.0441 per pack\nShelf life: 48 months\nLead time: 120 days\n\nItem 4: tenofovir disoproxil fumarate 300 mg tablet\nPack size: 100\nQuantity required: 10,000 packs\nUnit price: USD 0.2515 per pack\nShelf life: 42 months\nLead time: 30 days\n\nTERMS OF DELIVERY\n\nAll prices quoted on a CFR basis. Payment terms and full specifications\navailable upon request. This quotation remains valid pending your formal\norder placement.\n\nWe look forward to your response.\n\nYours sincerely,\n\nRift Valley Medical Supplies Limited\nProcurement Department"
+  }
+}

@@ -3,32 +3,67 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation RVM-26-1366
 Date: Sat, 31 Jan 2026 08:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 RIFT VALLEY MEDICAL SUPPLIES LIMITED
-Kenya | tenders@riftvalley-medical.example
+Nairobi, Kenya
+tenders@riftvalley-medical.example
 
-QUOTATION  Ref: RVM-26-1366
-Date: 31 January 2026
-Attn: Axmed Procurement
-Currency: USD
-Incoterms: CPT
+31 January 2026
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   ERGO 1.25 mg capsule                               10     2,500    USD 0.0221  36 months   90 days
-2   atracurium besylate 10 mg/ml injection             50   125,000     USD 10.13  48 months   75 days
+Axmed Procurement
+procurement@axmed.example
 
-With reference to your recent enquiry, we submit the following quotation.
+QUOTATION RVM-26-1366
 
-Additionally, for clofazimine 100 mg capsule we can offer packs of 30, a total requirement
-of 75,000 units, a unit price of USD 0.2364, 36 months remaining shelf life on despatch and
-delivery within 75 days of a firm order.
+Dear Procurement Team,
 
-Additionally, for morphine sulphate 10 mg/5ml oral_solution we can offer packs of 24, a
-total requirement of 1,200 units, a unit price of USD 1.44, 36 months remaining shelf life
-on despatch and delivery within 60 days of a firm order.
+Thank you for your inquiry. We are pleased to submit our quotation for the
+following pharmaceutical products, all offered on a CPT basis.
 
-Please confirm by return so that we may reserve production capacity.
+ITEM 1
+Product: ERGO
+Strength: 1.25 mg
+Dosage Form: Capsule
+Pack Size: 10
+Quantity: 2,500 packs
+Unit Price: USD 0.0221
+Shelf Life: 36 months
+Lead Time: 90 days
 
-With best regards,
-Export Sales Desk
-Rift Valley Medical Supplies Limited
+ITEM 2
+Product: atracurium besylate
+Strength: 10 mg/ml
+Dosage Form: Injection
+Pack Size: 50
+Quantity: 125,000 packs
+Unit Price: USD 10.13
+Shelf Life: 48 months
+Lead Time: 75 days
+
+ITEM 3
+Product: clofazimine
+Strength: 100 mg
+Dosage Form: Capsule
+Pack Size: 30
+Quantity: 75,000 packs
+Unit Price: USD 0.2364
+Shelf Life: 36 months
+Lead Time: 75 days
+
+ITEM 4
+Product: morphine sulphate
+Strength: 10 mg/5ml
+Dosage Form: Oral Solution
+Pack Size: 24
+Quantity: 1,200 packs
+Unit Price: USD 1.44
+Shelf Life: 36 months
+Lead Time: 60 days
+
+All products are subject to availability and our standard terms of trade.
+Please confirm your acceptance by return.
+
+Best regards,
+
+RIFT VALLEY MEDICAL SUPPLIES LIMITED
+Export Sales Division

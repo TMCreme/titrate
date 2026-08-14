@@ -188,29 +188,58 @@ def raw_document(
     )
 
 
+def field_provenance(
+    field: str, provenance: str = "verbatim", *, span: CharSpan | None = None
+) -> FieldProvenance:
+    """A provenance entry with every field supplied — ``span`` no longer defaults.
+
+    Nothing on the extraction schema carries a default: an optional property is
+    left out of the JSON schema's ``required`` list, and enough of those overflow
+    the structured-output grammar budget (see the module docstring of
+    ``enrichment/extraction/schema.py``). The absence rule the schema encodes is
+    "null means not stated", so these builders spell the nulls out rather than
+    letting pydantic fill them in.
+    """
+    return FieldProvenance(field=field, provenance=provenance, span=span)  # type: ignore[arg-type]
+
+
 def raw_line(**fields: Any) -> RawLine:
+    """A ``RawLine`` from partial kwargs, every unnamed field explicitly ``None``."""
     provenance = fields.pop("provenance", None)
     if provenance is None:
         provenance = [
-            FieldProvenance(field=name, provenance="verbatim")  # type: ignore[arg-type]
+            field_provenance(name)
             for name in fields
             if name in LINE_FIELD_NAMES and fields[name] is not None
         ]
-    return RawLine(provenance=provenance, **fields)
+    nulls = {name: None for name in RawLine.model_fields if name != "provenance"}
+    return RawLine(**{**nulls, **fields}, provenance=provenance)
+
+
+def raw_extraction(**fields: Any) -> RawExtraction:
+    """A ``RawExtraction`` from partial kwargs, every unnamed field explicitly null."""
+    defaults: dict[str, Any] = {
+        "supplier_ref": None,
+        "quote_ref": None,
+        "currency": None,
+        "provenance": [],
+        "lines": [],
+    }
+    return RawExtraction(**{**defaults, **fields})
 
 
 def valid_extraction() -> RawExtraction:
-    return RawExtraction(
+    return raw_extraction(
         quote_ref="Q-1",
         currency="USD",
-        provenance=[FieldProvenance(field="quote_ref", provenance="verbatim")],
+        provenance=[field_provenance("quote_ref")],
         lines=[raw_line(line_no=1, product_text="Amoxicillin", unit_price="0.2500")],
     )
 
 
 def invalid_extraction() -> RawExtraction:
     """A price with no currency anywhere — the coherence failure that triggers repair."""
-    return RawExtraction(
+    return raw_extraction(
         lines=[raw_line(line_no=1, product_text="Amoxicillin", unit_price="0.2500")]
     )
 
@@ -325,6 +354,53 @@ class TestTheOutputSchema:
 
         walk(schema, "")
 
+    def test_every_property_is_required_so_the_grammar_stays_inside_the_complexity_budget(
+        self,
+    ) -> None:
+        # This was `xfail(strict=True)` while the fix sat in a file Wave 3's
+        # extraction agent did not own. The fix has landed — every field on
+        # RawExtraction, RawLine and FieldProvenance is required-and-nullable —
+        # so the marker is gone and this is now a plain regression pin.
+        #
+        # `claude-opus-5` answers a schema it cannot compile with
+        #     400 invalid_request_error: Schema is too complex.
+        # (measured, request id req_011Ce2Vgyr5ZqsAKDqupvfis), and it answers it
+        # on the *first* call of a recording pass — after the account is funded
+        # and before a single fixture exists.
+        #
+        # The cost driver is optionality, not size. A property absent from
+        # `required` may appear anywhere or not at all, so the constrained
+        # decoder must admit every subset of every ordering; 14 optional
+        # properties on RawLine, nested inside an array, is what overflows the
+        # budget. Making each field required-and-nullable collapses that to one
+        # fixed sequence and the identical schema compiles — verified against
+        # the live API with the field descriptions kept verbatim, so this is
+        # about `required` and not about trimming prose.
+        #
+        # Nothing is lost semantically: every field is already `| None`, and
+        # "absent" and "null" both mean "the document does not state it".
+        from anthropic.lib._parse._transform import transform_schema
+        from pydantic import TypeAdapter
+
+        schema = transform_schema(TypeAdapter(RawExtraction).json_schema())
+
+        def walk(node: Any, path: str) -> None:
+            if isinstance(node, dict):
+                if node.get("type") == "object" and "properties" in node:
+                    optional = set(node["properties"]) - set(node.get("required", ()))
+                    assert not optional, (
+                        f"{path or '/'} leaves {sorted(optional)} out of `required`; "
+                        "the structured-output grammar must admit every subset of "
+                        "them and the API rejects the schema as too complex"
+                    )
+                for key, value in node.items():
+                    walk(value, f"{path}/{key}")
+            elif isinstance(node, list):
+                for index, value in enumerate(node):
+                    walk(value, f"{path}/{index}")
+
+        walk(schema, "")
+
     def test_prices_and_strengths_are_strings(self) -> None:
         # A JSON number arrives as a float and Decimal(float) bakes in the
         # binary representation error before it reaches numeric(14,4).
@@ -338,7 +414,7 @@ class TestTheOutputSchema:
 class TestMappingAppliesTheDomainNormalisers:
     def test_dosage_form_goes_through_normalise_dosage_form(self) -> None:
         doc, issues, _ = map_extraction(
-            RawExtraction(lines=[raw_line(product_text="x", dosage_form="Tabs")]),
+            raw_extraction(lines=[raw_line(product_text="x", dosage_form="Tabs")]),
             document_text="",
         )
         assert doc.lines[0].dosage_form is DosageForm.TABLET
@@ -348,34 +424,34 @@ class TestMappingAppliesTheDomainNormalisers:
         # None means the document said nothing; UNKNOWN means it said something
         # we could not classify. Seam I3 keeps them apart on purpose.
         doc, _, _ = map_extraction(
-            RawExtraction(lines=[raw_line(product_text="x", dosage_form="vial")]),
+            raw_extraction(lines=[raw_line(product_text="x", dosage_form="vial")]),
             document_text="",
         )
         assert doc.lines[0].dosage_form is DosageForm.UNKNOWN
 
     def test_absent_dosage_form_stays_none(self) -> None:
         doc, _, _ = map_extraction(
-            RawExtraction(lines=[raw_line(product_text="x")]), document_text=""
+            raw_extraction(lines=[raw_line(product_text="x")]), document_text=""
         )
         assert doc.lines[0].dosage_form is None
 
     def test_incoterm_goes_through_parse_incoterm(self) -> None:
         doc, _, _ = map_extraction(
-            RawExtraction(lines=[raw_line(product_text="x", incoterm="C&F Mombasa")]),
+            raw_extraction(lines=[raw_line(product_text="x", incoterm="C&F Mombasa")]),
             document_text="",
         )
         assert doc.lines[0].incoterm is Incoterm.CFR
 
     def test_pack_size_goes_through_normalise_pack_size(self) -> None:
         doc, _, _ = map_extraction(
-            RawExtraction(lines=[raw_line(product_text="x", pack_size="10 x 10")]),
+            raw_extraction(lines=[raw_line(product_text="x", pack_size="10 x 10")]),
             document_text="",
         )
         assert doc.lines[0].pack_size == 100
 
     def test_strength_is_canonicalised_the_way_the_catalogue_was_seeded(self) -> None:
         doc, _, _ = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 lines=[raw_line(product_text="x", strength_value="500", strength_unit="MG")]
             ),
             document_text="",
@@ -387,7 +463,7 @@ class TestMappingAppliesTheDomainNormalisers:
         # word, since "1 million IU" read as 1 IU is a 10^6 error. Discarding the
         # value would turn a stated strength into a field the agent chases for.
         doc, issues, _ = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 lines=[raw_line(product_text="x", strength_value="1", strength_unit="million IU")]
             ),
             document_text="",
@@ -398,7 +474,7 @@ class TestMappingAppliesTheDomainNormalisers:
 
     def test_a_strength_value_that_is_not_a_number_is_dropped_and_reported(self) -> None:
         doc, issues, _ = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 lines=[raw_line(product_text="x", strength_value="20/120", strength_unit="mg")]
             ),
             document_text="",
@@ -408,7 +484,7 @@ class TestMappingAppliesTheDomainNormalisers:
 
     def test_a_price_survives_as_an_exact_decimal(self) -> None:
         doc, _, _ = map_extraction(
-            RawExtraction(currency="USD", lines=[raw_line(product_text="x", unit_price="0.6388")]),
+            raw_extraction(currency="USD", lines=[raw_line(product_text="x", unit_price="0.6388")]),
             document_text="",
         )
         assert doc.lines[0].unit_price == Decimal("0.6388")
@@ -418,7 +494,7 @@ class TestMappingAppliesTheDomainNormalisers:
 class TestMappingDropsWhatItCannotUse:
     def test_a_negative_price_is_dropped_and_reported_and_the_line_survives(self) -> None:
         doc, issues, _ = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 currency="USD",
                 lines=[raw_line(product_text="Amoxicillin", unit_price="-1.00", quantity=1000)],
             ),
@@ -431,7 +507,7 @@ class TestMappingDropsWhatItCannotUse:
 
     def test_a_currency_that_is_not_iso_4217_is_dropped(self) -> None:
         doc, issues, _ = map_extraction(
-            RawExtraction(lines=[raw_line(product_text="x", currency="PCS")]),
+            raw_extraction(lines=[raw_line(product_text="x", currency="PCS")]),
             document_text="",
         )
         assert doc.lines[0].currency is None
@@ -439,7 +515,7 @@ class TestMappingDropsWhatItCannotUse:
 
     def test_two_bad_fields_on_one_line_are_both_reported(self) -> None:
         doc, issues, _ = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 lines=[raw_line(product_text="x", currency="EURO", quantity=0, unit_price="1.0")]
             ),
             document_text="",
@@ -471,13 +547,13 @@ class TestMappingDropsWhatItCannotUse:
         # repair attempt with it. A value the schema refuses must come back as an
         # issue, which the repair can act on.
         doc, _, _ = map_extraction(
-            RawExtraction(lines=[raw_line(**{"product_text": "x", **hostile})]), document_text=""
+            raw_extraction(lines=[raw_line(**{"product_text": "x", **hostile})]), document_text=""
         )
         assert len(doc.lines) == 1
 
     def test_a_bad_document_level_currency_is_dropped(self) -> None:
         doc, issues, _ = map_extraction(
-            RawExtraction(currency="US", lines=[raw_line(product_text="x")]), document_text=""
+            raw_extraction(currency="US", lines=[raw_line(product_text="x")]), document_text=""
         )
         assert doc.currency is None
         assert [issue.code for issue in issues] == [IssueCode.UNPARSEABLE_VALUE]
@@ -486,16 +562,16 @@ class TestMappingDropsWhatItCannotUse:
 class TestProvenanceSurvivesTheMapping:
     def test_provenance_is_kept_for_every_field_that_has_a_value(self) -> None:
         _, _, provenance = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 quote_ref="Q-1",
-                provenance=[FieldProvenance(field="quote_ref", provenance="verbatim")],
+                provenance=[field_provenance(field="quote_ref", provenance="verbatim")],
                 lines=[
                     raw_line(
                         product_text="x",
                         quantity=10,
                         provenance=[
-                            FieldProvenance(field="product_text", provenance="verbatim"),
-                            FieldProvenance(field="quantity", provenance="normalised"),
+                            field_provenance(field="product_text", provenance="verbatim"),
+                            field_provenance(field="quantity", provenance="normalised"),
                         ],
                     )
                 ],
@@ -510,13 +586,13 @@ class TestProvenanceSurvivesTheMapping:
         # There is no value for it to describe, and carrying it would let a
         # confidence score be computed for a field that does not exist.
         _, _, provenance = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 lines=[
                     raw_line(
                         product_text="x",
                         provenance=[
-                            FieldProvenance(field="product_text", provenance="verbatim"),
-                            FieldProvenance(field="unit_price", provenance="inferred"),
+                            field_provenance(field="product_text", provenance="verbatim"),
+                            field_provenance(field="unit_price", provenance="inferred"),
                         ],
                     )
                 ]
@@ -527,14 +603,14 @@ class TestProvenanceSurvivesTheMapping:
 
     def test_provenance_for_a_dropped_value_is_discarded_too(self) -> None:
         _, _, provenance = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 lines=[
                     raw_line(
                         product_text="x",
                         currency="PCS",
                         provenance=[
-                            FieldProvenance(field="product_text", provenance="verbatim"),
-                            FieldProvenance(field="currency", provenance="verbatim"),
+                            field_provenance(field="product_text", provenance="verbatim"),
+                            field_provenance(field="currency", provenance="verbatim"),
                         ],
                     )
                 ]
@@ -547,20 +623,20 @@ class TestProvenanceSurvivesTheMapping:
         # Not defaulted to "verbatim": every Wave 4 confidence number is computed
         # from these labels, so an invented one makes the whole scale a lie.
         _, _, provenance = map_extraction(
-            RawExtraction(lines=[raw_line(product_text="x", provenance=[])]), document_text=""
+            raw_extraction(lines=[raw_line(product_text="x", provenance=[])]), document_text=""
         )
         assert provenance.gaps == ((0, "product_text"),)
         assert provenance.lines[0] == {}
 
     def test_a_repeated_field_takes_the_first_entry(self) -> None:
         _, _, provenance = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 lines=[
                     raw_line(
                         product_text="x",
                         provenance=[
-                            FieldProvenance(field="product_text", provenance="verbatim"),
-                            FieldProvenance(field="product_text", provenance="inferred"),
+                            field_provenance(field="product_text", provenance="verbatim"),
+                            field_provenance(field="product_text", provenance="inferred"),
                         ],
                     )
                 ]
@@ -571,9 +647,9 @@ class TestProvenanceSurvivesTheMapping:
 
     def test_a_line_field_reported_at_document_level_is_ignored(self) -> None:
         _, _, provenance = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 quote_ref="Q-1",
-                provenance=[FieldProvenance(field="quantity", provenance="verbatim")],
+                provenance=[field_provenance(field="quantity", provenance="verbatim")],
                 lines=[raw_line(product_text="x")],
             ),
             document_text="",
@@ -587,12 +663,12 @@ class TestSpansAreVerifiedNotTrusted:
     def test_a_correct_span_is_kept(self) -> None:
         start = self.TEXT.index("Amoxicillin")
         doc, _, _ = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 lines=[
                     raw_line(
                         product_text="Amoxicillin",
                         provenance=[
-                            FieldProvenance(
+                            field_provenance(
                                 field="product_text",
                                 provenance="verbatim",
                                 span=CharSpan(start=start, end=start + len("Amoxicillin")),
@@ -607,12 +683,12 @@ class TestSpansAreVerifiedNotTrusted:
 
     def test_a_span_pointing_at_the_wrong_text_is_dropped(self) -> None:
         doc, _, _ = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 lines=[
                     raw_line(
                         product_text="Amoxicillin",
                         provenance=[
-                            FieldProvenance(
+                            field_provenance(
                                 field="product_text",
                                 provenance="verbatim",
                                 span=CharSpan(start=0, end=6),
@@ -627,12 +703,12 @@ class TestSpansAreVerifiedNotTrusted:
 
     def test_a_span_running_past_the_end_of_the_document_is_dropped(self) -> None:
         doc, _, _ = map_extraction(
-            RawExtraction(
+            raw_extraction(
                 lines=[
                     raw_line(
                         product_text="Amoxicillin",
                         provenance=[
-                            FieldProvenance(
+                            field_provenance(
                                 field="product_text",
                                 provenance="verbatim",
                                 span=CharSpan(start=0, end=10_000),
@@ -647,7 +723,7 @@ class TestSpansAreVerifiedNotTrusted:
 
     def test_no_span_claimed_means_no_span_stored(self) -> None:
         doc, _, _ = map_extraction(
-            RawExtraction(lines=[raw_line(product_text="Amoxicillin")]), document_text=self.TEXT
+            raw_extraction(lines=[raw_line(product_text="Amoxicillin")]), document_text=self.TEXT
         )
         assert doc.lines[0].source_spans == {}
 
@@ -756,7 +832,7 @@ class TestFailingTwice:
         ]
 
     async def test_it_keeps_the_repair_rather_than_the_first_attempt(self) -> None:
-        better = RawExtraction(
+        better = raw_extraction(
             lines=[raw_line(line_no=1, product_text="Amoxicillin 500mg", unit_price="0.2500")]
         )
         outcome = await ExtractionService(ScriptedLLM(invalid_extraction(), better)).extract(
@@ -765,7 +841,7 @@ class TestFailingTwice:
         assert outcome.document.lines[0].product_text == "Amoxicillin 500mg"
 
     async def test_an_empty_extraction_fails_twice_rather_than_looping(self) -> None:
-        llm = ScriptedLLM(RawExtraction(), RawExtraction())
+        llm = ScriptedLLM(raw_extraction(), raw_extraction())
         outcome = await ExtractionService(llm).extract(raw_document())
         assert llm.call_count == 2
         assert [issue.code for issue in outcome.issues] == [IssueCode.NO_LINE_ITEMS]

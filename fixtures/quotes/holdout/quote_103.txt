@@ -3,35 +3,40 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation AIS-26-1148
 Date: Fri, 16 Jan 2026 02:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 Anatolia Ilac Sanayi AS
+Turkiye
 ihracat@anatolia-ilac.example
 
-Our quotation reference AIS-26-1148, dated 16 January 2026.
+16 January 2026
 
-Dear Colleague,
+Axmed Procurement
+procurement@axmed.example
 
-Thank you for your enquiry. We are pleased to quote as follows.
+Dear Sir or Madam,
 
-For CALC/CAR 500 mg tablet we can offer packs of 30, a total requirement of 7,500 units, a
-unit price of 0.6711, 42 months remaining shelf life on despatch and delivery within 28 days
-of a firm order.
+Thank you for your interest in our pharmaceutical products. We are pleased to
+submit the following quotation for your consideration.
 
-As to salbutamol sulfate 100 mcg/dose inhaler we can offer packs of 6, a total requirement
-of 600 units, a unit price of 0.5177, 36 months remaining shelf life on despatch and
-delivery within 120 days of a firm order.
+Quotation Reference: AIS-26-1148
 
-As to ONDA/HYD 4 mg tablet we can offer packs of 10, a total requirement of 500 units, a
-unit price of 0.0179, 24 months remaining shelf life on despatch and delivery within 75 days
-of a firm order.
+CALC/CAR 500 mg tablet, pack of 30 units. Quantity required: 7,500 packs.
+Unit price 0.6711. Shelf life 42 months. Lead time 28 days.
 
-As to furosemyde 10 mg/ml injection we can offer packs of 25, a total requirement of 500
-units, a unit price of 12.14, 60 months remaining shelf life on despatch and delivery within
-28 days of a firm order.
+salbutamol sulfate 100 mcg/dose inhaler, pack of 6 units. Quantity required:
+600 packs. Unit price 0.5177. Shelf life 36 months. Lead time 120 days.
+
+ONDA/HYD 4 mg tablet, pack of 10 units. Quantity required: 500 packs. Unit
+price 0.0179. Shelf life 24 months. Lead time 75 days.
+
+furosemyde 10 mg/ml injection, pack of 25 units. Quantity required: 500
+packs. Unit price 12.14. Shelf life 60 months. Lead time 28 days.
 
 All prices are quoted EXW.
 
-This quotation is valid for 30 days from the date of issue.
+We look forward to receiving your purchase order at your earliest convenience.
 
-Kind regards,
-Export Sales Desk
+Best regards,
+
 Anatolia Ilac Sanayi AS
+Export Sales Department

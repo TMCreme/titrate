@@ -3,43 +3,62 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation CPP-26-8298
 Date: Thu, 19 Feb 2026 03:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 Cape Point Pharmaceuticals Pty Limited
+South Africa
 quotes@capepoint-pharma.example
 
-Our quotation reference CPP-26-8298, dated 19 February 2026.
+Quotation Reference: CPP-26-8298
+Date: 19 February 2026
 
-Dear Procurement Team,
+Dear Axmed Procurement,
 
-Further to your request for pricing, please find our offer below.
+Thank you for your inquiry. We are pleased to submit our quotation for the
+following pharmaceutical products, all prices in USD and delivered DDP to your
+location.
 
-For tenofovir disuproxil fumarate 300 mg tablet we can offer packs of 30, a total
-requirement of 75,000 units, a unit price of USD 0.2286, 60 months remaining shelf life on
-despatch and delivery within 14 days of a firm order.
+QUOTATION DETAILS
 
-As to glocose 50 % infusion we can offer packs of 20, a total requirement of 5,000 units, a
-unit price of USD 1.46, 48 months remaining shelf life on despatch and delivery within 28
-days of a firm order.
+Item 1: tenofovir disuproxil fumarate 300 mg tablets, pack size 30
+Quantity: 75,000 packs
+Unit Price: USD 0.2286
+Shelf Life: 60 months
+Lead Time: 14 days
 
-As to benzzylpenicillin sodium 600 mg injection we can offer packs of 1, a total requirement
-of 2,500 units, a unit price of USD 3.38, 36 months remaining shelf life on despatch and
-delivery within 14 days of a firm order.
+Item 2: glocose 50 % infusion, pack size 20
+Quantity: 5,000 packs
+Unit Price: USD 1.46
+Shelf Life: 48 months
+Lead Time: 28 days
 
-As to ihoexol 300 mg/ml injection we can offer packs of 100, a total requirement of 10,000
-units, a unit price of USD 1.19, 42 months remaining shelf life on despatch and delivery
-within 21 days of a firm order.
+Item 3: benzzylpenicillin sodium 600 mg injection, pack size 1
+Quantity: 2,500 packs
+Unit Price: USD 3.38
+Shelf Life: 36 months
+Lead Time: 14 days
 
-As to Brufen 100 mg/5ml suspension we can offer packs of 24, a total requirement of 1,200
-units, a unit price of USD 3.05, 60 months remaining shelf life on despatch and delivery
-within 28 days of a firm order.
+Item 4: ihoexol 300 mg/ml injection, pack size 100
+Quantity: 10,000 packs
+Unit Price: USD 1.19
+Shelf Life: 42 months
+Lead Time: 21 days
 
-As to MORP/SUL 10 mg tablet we can offer packs of 500, a total requirement of 125,000 units,
-a unit price of USD 0.1059, 48 months remaining shelf life on despatch and delivery within
-45 days of a firm order.
+Item 5: Brufen 100 mg/5ml suspension, pack size 24
+Quantity: 1,200 packs
+Unit Price: USD 3.05
+Shelf Life: 60 months
+Lead Time: 28 days
 
-All prices are quoted DDP. Amounts are stated in USD.
+Item 6: MORP/SUL 10 mg tablets, pack size 500
+Quantity: 125,000 packs
+Unit Price: USD 0.1059
+Shelf Life: 48 months
+Lead Time: 45 days
 
-Prices are subject to confirmation at the time of order placement.
+All products are manufactured to international standards and come with
+certificates of analysis. We look forward to receiving your purchase order.
 
 Best regards,
-Export Sales Desk
+
 Cape Point Pharmaceuticals Pty Limited
+Quotations Department

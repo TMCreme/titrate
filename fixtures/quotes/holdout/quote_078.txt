@@ -3,23 +3,33 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation MGP-26-5442
 Date: Tue, 10 Feb 2026 08:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 MERIDIAN GENERICS PRIVATE LIMITED
-India | quotes@meridian-generics.example
+India
+quotes@meridian-generics.example
 
-QUOTATION  Ref: MGP-26-5442
+QUOTATION
+
+Reference: MGP-26-5442
 Date: 10 February 2026
-Attn: Axmed Procurement
-Currency: USD
-Incoterms: CPT
+For: Axmed Procurement
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   ammoxicillin 500 mg capsule                        60     1,200    USD 0.0790  30 months   45 days
-2   aciclovir 250 mg injection                         10    25,000      USD 9.92  42 months   75 days
-3   PROP 10 mg/ml injection                            25     6,250      USD 1.26  48 months   28 days
+Dear Sir or Madam,
 
-This quotation is valid for 30 days from the date of issue.
+We are pleased to offer the following pharmaceutical products for your consideration:
 
-Kind regards,
-Export Sales Desk
+Product Name        Strength    Form       Pack  Quantity  Unit Price  Shelf Life  Lead Time
+ammoxicillin        500 mg      capsule    60    1,200     USD 0.0790  30 months   45 days
+aciclovir           250 mg      injection  10    25,000    USD 9.92    42 months   75 days
+PROP                10 mg/ml    injection  25    6,250     USD 1.26    48 months   28 days
+
+All shipments will be delivered on CPT basis. We assure you of our commitment
+to quality and timely supply. Should you require any clarification or wish
+to proceed with this quotation, please do not hesitate to contact us.
+
+We look forward to your response.
+
+Yours faithfully,
+
 Meridian Generics Private Limited
+India

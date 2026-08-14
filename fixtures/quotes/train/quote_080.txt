@@ -3,27 +3,49 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation PLL-26-2056
 Date: Sat, 14 Feb 2026 07:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 PADMA LABORATORIES LIMITED
-Bangladesh | export@padma-labs.example
+Dhaka, Bangladesh
+export@padma-labs.example
 
-QUOTATION  Ref: PLL-26-2056
+To: Axmed Procurement
+    procurement@axmed.example
+
 Date: 14 February 2026
-Attn: Axmed Procurement
-Currency: GBP
-Incoterms: CIP
+Reference: PLL-26-2056
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   haloperidol decanoate 50 mg/ml injection           50     5,000      GBP 2.47  24 months  362 days
+Dear Sir/Madam,
 
-Further to your request for pricing, please find our offer below.
+Thank you for your interest in our pharmaceutical products. We are pleased to
+submit the following quotation for your consideration, offered on a CIP basis
+and priced in GBP.
 
-Additionally, for cetirizine hydroochloride 10 mg tablet we can offer packs of 14, a total
-requirement of 280 units, a unit price of GBP 0.0365, 36 months remaining shelf life on
-despatch and delivery within 28 days of a firm order.
+PRODUCT QUOTATION
 
-Prices are subject to confirmation at the time of order placement.
+Item 1 - haloperidol decanoate 50 mg/ml injection
+  Pack size: 50
+  Quantity required: 5,000 packs
+  Unit price: GBP 2.47
+  Shelf life: 24 months
+  Lead time: 362 days
 
-Best regards,
-Export Sales Desk
+Item 2 - cetirizine hydroochloride 10 mg tablet
+  Pack size: 14
+  Quantity required: 280 packs
+  Unit price: GBP 0.0365
+  Shelf life: 36 months
+  Lead time: 28 days
+
+All items are subject to our standard terms and conditions. Stock is
+currently available and we can confirm the delivery schedule upon receipt of
+your formal purchase order.
+
+Please do not hesitate to contact us should you require any further
+information or clarification regarding this quotation.
+
+We look forward to your response.
+
+Yours faithfully,
+
 Padma Laboratories Limited
+Export Sales Desk

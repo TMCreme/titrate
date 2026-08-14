@@ -1,0 +1,56 @@
+{
+  "hash": "0dfe89e0623b008a46e223793b56129ff5f7bb638f9bedf920eed04e54c00047",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Blue Nile Pharmaceutical Industries, Egypt <sales@bluenile-pharma.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: BNP-26-6675\nDate: 4 February 2026\nLayout: tabular\nDelivered as: email\nCurrency: USD\nIncoterm: DDP\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: silver sulfadiazine\n    strength: 1 %\n    dosage form: cream\n    pack size: 1\n    quantity: 2,500\n    unit price: USD 0.4589\n    shelf life: 48 months\n    lead time: 120 days\n  Item 2:\n    product name as written: MEFL/HYD\n    strength: 250 mg\n    dosage form: tablet\n    pack size: 100\n    quantity: 500,000\n    unit price: USD 0.6129\n    shelf life: 24 months\n    lead time: 60 days\n  Item 3:\n    product name as written: tranexamic acid\n    strength: 100 mg/ml\n    dosage form: injection\n    pack size: 5\n    quantity: 100\n    unit price: USD 2.21\n    shelf life: 36 months\n    lead time: 14 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 413,
+      "cost_usd": "0.003141",
+      "latency_ms": 3961,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1076,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "BLUE NILE PHARMACEUTICAL INDUSTRIES\nSales Department\nCairo, Egypt\nsales@bluenile-pharma.example\n\n---\n\n4 February 2026\n\nAxmed Procurement\nprocurement@axmed.example\n\nDear Valued Client,\n\nThank you for your inquiry. We are pleased to submit our formal quotation\nfor the pharmaceutical products listed below. All items are offered on a\nDDP basis and subject to immediate confirmation.\n\nQUOTATION REFERENCE: BNP-26-6675\n\n+---+----------------------+----------+------+-----+-------+-------+---------+\n|No |Product               |Strength  |Form  |Pack |Qty    |Price  |Lead Time|\n+---+----------------------+----------+------+-----+-------+-------+---------+\n| 1 |silver sulfadiazine   |1 %       |cream |1    |2,500  |0.4589 |120 days |\n| 2 |MEFL/HYD              |250 mg    |tablet|100  |500,000|0.6129 |60 days  |\n| 3 |tranexamic acid       |100 mg/ml |inj   |5    |100    |2.21   |14 days  |\n+---+----------------------+----------+------+-----+-------+-------+---------+\n\nAll prices are in USD per unit.\n\nShelf life for silver sulfadiazine is 48 months from date of manufacture.\nMEFL/HYD carries a shelf life of 24 months. Tranexamic acid injection is\nguaranteed for 36 months.\n\nWe confirm our commitment to delivery on the terms specified. Please advise\nyour acceptance and we shall proceed without delay.\n\nBest regards,\n\nBlue Nile Pharmaceutical Industries\nSales Department",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RNuVAwq8UUeezof6z9",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1076,
+        "output_tokens": 413,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "BLUE NILE PHARMACEUTICAL INDUSTRIES\nSales Department\nCairo, Egypt\nsales@bluenile-pharma.example\n\n---\n\n4 February 2026\n\nAxmed Procurement\nprocurement@axmed.example\n\nDear Valued Client,\n\nThank you for your inquiry. We are pleased to submit our formal quotation\nfor the pharmaceutical products listed below. All items are offered on a\nDDP basis and subject to immediate confirmation.\n\nQUOTATION REFERENCE: BNP-26-6675\n\n+---+----------------------+----------+------+-----+-------+-------+---------+\n|No |Product               |Strength  |Form  |Pack |Qty    |Price  |Lead Time|\n+---+----------------------+----------+------+-----+-------+-------+---------+\n| 1 |silver sulfadiazine   |1 %       |cream |1    |2,500  |0.4589 |120 days |\n| 2 |MEFL/HYD              |250 mg    |tablet|100  |500,000|0.6129 |60 days  |\n| 3 |tranexamic acid       |100 mg/ml |inj   |5    |100    |2.21   |14 days  |\n+---+----------------------+----------+------+-----+-------+-------+---------+\n\nAll prices are in USD per unit.\n\nShelf life for silver sulfadiazine is 48 months from date of manufacture.\nMEFL/HYD carries a shelf life of 24 months. Tranexamic acid injection is\nguaranteed for 36 months.\n\nWe confirm our commitment to delivery on the terms specified. Please advise\nyour acceptance and we shall proceed without delay.\n\nBest regards,\n\nBlue Nile Pharmaceutical Industries\nSales Department"
+  }
+}

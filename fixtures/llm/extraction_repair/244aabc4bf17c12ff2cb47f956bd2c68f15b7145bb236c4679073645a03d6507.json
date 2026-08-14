@@ -1,0 +1,383 @@
+{
+  "hash": "244aabc4bf17c12ff2cb47f956bd2c68f15b7145bb236c4679073645a03d6507",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "extraction_repair",
+    "schema_name": "RawExtraction",
+    "system": "You are correcting a structured extraction of a supplier quotation that failed validation.\n\nYou are given the source document, the extraction that was produced from it, and the specific problems found in that extraction. Return a corrected extraction of the whole document.\n\nFix only what the problems name, plus anything you can see is wrong by reading the document. Every rule from a first-pass extraction still holds, and the strongest one holds hardest here: a field the document does not state stays null. Do not resolve a problem by inventing the missing value — if a line has a price and the document names no currency anywhere, the currency is null and the line stays as it is. It is better to return the same value again with an honest provenance than to satisfy a check with a value that was never on the page.\n\nProvenance rules are unchanged: verbatim for values on the page as reported, normalised for values the page states in different words, inferred for anything you worked out.",
+    "user": "[source: email]\nFrom: Amazonia Farmaceutica Ltda <comercial@amazonia-farma.example>\nTo: Axmed Procurement <procurement@axmed.example>\nSubject: Quotation AFL-26-2357\nDate: Wed, 11 Feb 2026 09:00:00 +0000\n--- BEGIN DOCUMENT ---\nSubject: Quotation AFL-26-2357 - Pharmaceutical Supply\n\nDear Axmed Procurement,\n\nThank you for your inquiry. Please find our quotation below for the\nitems requested, valid as presented.\n\nQUOTATION DETAILS\n\nReference: AFL-26-2357\nDate: 11 February 2026\nIncoterm: DDP\n\nLINE ITEMS\n\nWe can supply katamine hydrochloride 50 mg/ml injection in packs of\n100 units. Our price is 0.3840 per pack. We have capacity for an\nimmediate order of 2,000 packs, with a lead time of 14 days and shelf\nlife of 36 months.\n\nWe also offer linezolid 600 mg tablet in packs of 20 units at 0.1009\nper pack. We can dispatch up to 5,000 packs with a lead time of 28\ndays and shelf life of 36 months.\n\nAll prices are quoted on a DDP basis. Please confirm your requirements\nat your earliest convenience so we may proceed with scheduling.\n\nWe look forward to your response.\n\nBest regards,\n\nAmazonia Farmaceutica Ltda\ncomercial@amazonia-farma.example\nBrazil\n--- END DOCUMENT ---\nExtract this quotation.\n\n--- BEGIN REJECTED EXTRACTION ---\n{\n  \"currency\": null,\n  \"lines\": [\n    {\n      \"currency\": null,\n      \"dosage_form\": \"injection\",\n      \"incoterm\": \"DDP\",\n      \"inn\": \"katamine hydrochloride\",\n      \"lead_time_days\": 14,\n      \"line_no\": null,\n      \"pack_size\": \"100\",\n      \"product_text\": \"katamine hydrochloride 50 mg/ml injection\",\n      \"provenance\": [\n        {\n          \"field\": \"product_text\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"inn\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"strength_value\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"strength_unit\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"dosage_form\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"pack_size\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"quantity\",\n          \"provenance\": \"normalised\",\n          \"span\": null\n        },\n        {\n          \"field\": \"unit_price\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"incoterm\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"lead_time_days\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"shelf_life_months\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        }\n      ],\n      \"quantity\": 2000,\n      \"shelf_life_months\": 36,\n      \"strength_unit\": \"mg/ml\",\n      \"strength_value\": \"50\",\n      \"unit_price\": \"0.3840\"\n    },\n    {\n      \"currency\": null,\n      \"dosage_form\": \"tablet\",\n      \"incoterm\": \"DDP\",\n      \"inn\": \"linezolid\",\n      \"lead_time_days\": 28,\n      \"line_no\": null,\n      \"pack_size\": \"20\",\n      \"product_text\": \"linezolid 600 mg tablet\",\n      \"provenance\": [\n        {\n          \"field\": \"product_text\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"inn\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"strength_value\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"strength_unit\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"dosage_form\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"pack_size\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"quantity\",\n          \"provenance\": \"normalised\",\n          \"span\": null\n        },\n        {\n          \"field\": \"unit_price\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"incoterm\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"lead_time_days\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"shelf_life_months\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        }\n      ],\n      \"quantity\": 5000,\n      \"shelf_life_months\": 36,\n      \"strength_unit\": \"mg\",\n      \"strength_value\": \"600\",\n      \"unit_price\": \"0.1009\"\n    }\n  ],\n  \"provenance\": [\n    {\n      \"field\": \"supplier_ref\",\n      \"provenance\": \"verbatim\",\n      \"span\": null\n    },\n    {\n      \"field\": \"quote_ref\",\n      \"provenance\": \"verbatim\",\n      \"span\": null\n    }\n  ],\n  \"quote_ref\": \"AFL-26-2357\",\n  \"supplier_ref\": \"Amazonia Farmaceutica Ltda\"\n}\n--- END REJECTED EXTRACTION ---\n\nProblems found in that extraction:\n- lines[0]: unit_price is 0.3840 but no currency is stated on the line or on the document, so the price has no unit\n- lines[1]: unit_price is 0.1009 but no currency is stated on the line or on the document, so the price has no unit\n\nReturn a corrected extraction of the whole document."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 933,
+      "cost_usd": "0.050100",
+      "latency_ms": 10102,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 5355,
+      "purpose": "extraction_repair"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "currency": null,
+            "lines": [
+              {
+                "currency": null,
+                "dosage_form": "injection",
+                "incoterm": "DDP",
+                "inn": "katamine hydrochloride",
+                "lead_time_days": 14,
+                "line_no": null,
+                "pack_size": "100",
+                "product_text": "katamine hydrochloride 50 mg/ml injection",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 2000,
+                "shelf_life_months": 36,
+                "strength_unit": "mg/ml",
+                "strength_value": "50",
+                "unit_price": "0.3840"
+              },
+              {
+                "currency": null,
+                "dosage_form": "tablet",
+                "incoterm": "DDP",
+                "inn": "linezolid",
+                "lead_time_days": 28,
+                "line_no": null,
+                "pack_size": "20",
+                "product_text": "linezolid 600 mg tablet",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 5000,
+                "shelf_life_months": 36,
+                "strength_unit": "mg",
+                "strength_value": "600",
+                "unit_price": "0.1009"
+              }
+            ],
+            "provenance": [
+              {
+                "field": "supplier_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "quote_ref",
+                "provenance": "verbatim",
+                "span": null
+              }
+            ],
+            "quote_ref": "AFL-26-2357",
+            "supplier_ref": "Amazonia Farmaceutica Ltda"
+          },
+          "text": "{\"supplier_ref\":\"Amazonia Farmaceutica Ltda\",\"quote_ref\":\"AFL-26-2357\",\"currency\":null,\"provenance\":[{\"field\":\"supplier_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quote_ref\",\"provenance\":\"verbatim\",\"span\":null}],\"lines\":[{\"line_no\":null,\"product_text\":\"katamine hydrochloride 50 mg/ml injection\",\"inn\":\"katamine hydrochloride\",\"strength_value\":\"50\",\"strength_unit\":\"mg/ml\",\"dosage_form\":\"injection\",\"pack_size\":\"100\",\"quantity\":2000,\"unit_price\":\"0.3840\",\"currency\":null,\"incoterm\":\"DDP\",\"lead_time_days\":14,\"shelf_life_months\":36,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":null,\"product_text\":\"linezolid 600 mg tablet\",\"inn\":\"linezolid\",\"strength_value\":\"600\",\"strength_unit\":\"mg\",\"dosage_form\":\"tablet\",\"pack_size\":\"20\",\"quantity\":5000,\"unit_price\":\"0.1009\",\"currency\":null,\"incoterm\":\"DDP\",\"lead_time_days\":28,\"shelf_life_months\":36,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2j3ysRBe9KCvNYhsiKK",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 5355,
+        "output_tokens": 933,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "currency": null,
+      "lines": [
+        {
+          "currency": null,
+          "dosage_form": "injection",
+          "incoterm": "DDP",
+          "inn": "katamine hydrochloride",
+          "lead_time_days": 14,
+          "line_no": null,
+          "pack_size": "100",
+          "product_text": "katamine hydrochloride 50 mg/ml injection",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 2000,
+          "shelf_life_months": 36,
+          "strength_unit": "mg/ml",
+          "strength_value": "50",
+          "unit_price": "0.3840"
+        },
+        {
+          "currency": null,
+          "dosage_form": "tablet",
+          "incoterm": "DDP",
+          "inn": "linezolid",
+          "lead_time_days": 28,
+          "line_no": null,
+          "pack_size": "20",
+          "product_text": "linezolid 600 mg tablet",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 5000,
+          "shelf_life_months": 36,
+          "strength_unit": "mg",
+          "strength_value": "600",
+          "unit_price": "0.1009"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "supplier_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "quote_ref",
+          "provenance": "verbatim",
+          "span": null
+        }
+      ],
+      "quote_ref": "AFL-26-2357",
+      "supplier_ref": "Amazonia Farmaceutica Ltda"
+    }
+  }
+}

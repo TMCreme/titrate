@@ -1,0 +1,56 @@
+{
+  "hash": "adecc39446c7d887c7e6c51dadbcafba139161cc46387608288285bf6ddf77a0",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Cape Point Pharmaceuticals Pty Limited, South Africa <quotes@capepoint-pharma.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: CPP-26-9791\nDate: 22 February 2026\nLayout: tabular\nDelivered as: pdf\nCurrency: USD\nIncoterm: CFR\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: ZINC/OXI\n    strength: 15 %\n    dosage form: ointment\n    pack size: 1\n    quantity: 100\n    unit price: USD 0.6388\n    shelf life: 60 months\n    lead time: 14 days\n  Item 2:\n    product name as written: Isentress\n    strength: 400 mg\n    dosage form: tablet\n    pack size: 14\n    quantity: 35,000\n    unit price: USD 0.0204\n    shelf life: 36 months\n    lead time: 60 days\n  Item 3:\n    product name as written: ethionamide\n    strength: 250 mg\n    dosage form: tablet\n    pack size: 20\n    quantity: 10,000\n    unit price: USD 0.4493\n    shelf life: 36 months\n    lead time: 28 days\n  Item 4:\n    product name as written: Stocrin\n    strength: 600 mg\n    dosage form: tablet\n    pack size: 30\n    quantity: 15,000\n    unit price: USD 0.3846\n    shelf life: 24 months\n    lead time: 14 days\n  Item 5:\n    product name as written: erythromycin ethylsuccinate\n    strength: 250 mg\n    dosage form: tablet\n    pack size: 60\n    quantity: 150,000\n    unit price: USD 0.1912\n    shelf life: 36 months\n    lead time: 120 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 451,
+      "cost_usd": "0.003489",
+      "latency_ms": 4292,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1234,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "CAPE POINT PHARMACEUTICALS PTY LIMITED\nSouth Africa\nquotes@capepoint-pharma.example\n\nQUOTATION\n\nReference: CPP-26-9791\nDate: 22 February 2026\n\nDear Axmed Procurement,\n\nThank you for your inquiry. We are pleased to submit the following\nquotation for pharmaceutical supplies, valid on the terms and\nconditions set out herein.\n\nAll prices are in USD and quoted on CFR basis.\n\nITEM | PRODUCT NAME         | STRENGTH  | FORM    | PACK | QUANTITY | UNIT PRICE | SHELF LIFE | LEAD TIME\n-----|----------------------|-----------|---------|------|----------|------------|------------|----------\n1    | ZINC/OXI             | 15 %      | ointment| 1    | 100      | 0.6388     | 60 months  | 14 days\n2    | Isentress            | 400 mg    | tablet  | 14   | 35,000   | 0.0204     | 36 months  | 60 days\n3    | ethionamide          | 250 mg    | tablet  | 20   | 10,000   | 0.4493     | 36 months  | 28 days\n4    | Stocrin              | 600 mg    | tablet  | 30   | 15,000   | 0.3846     | 24 months  | 14 days\n5    | erythromycin         | 250 mg    | tablet  | 60   | 150,000  | 0.1912     | 36 months  | 120 days\n     | ethylsuccinate       |           |         |      |          |            |            |\n\nWe look forward to your order and remain at your service for any\nclarifications.\n\nYours sincerely,\n\nCape Point Pharmaceuticals Pty Limited\nSouth Africa",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RMSskQoxNpcJ8ktQsk",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1234,
+        "output_tokens": 451,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "CAPE POINT PHARMACEUTICALS PTY LIMITED\nSouth Africa\nquotes@capepoint-pharma.example\n\nQUOTATION\n\nReference: CPP-26-9791\nDate: 22 February 2026\n\nDear Axmed Procurement,\n\nThank you for your inquiry. We are pleased to submit the following\nquotation for pharmaceutical supplies, valid on the terms and\nconditions set out herein.\n\nAll prices are in USD and quoted on CFR basis.\n\nITEM | PRODUCT NAME         | STRENGTH  | FORM    | PACK | QUANTITY | UNIT PRICE | SHELF LIFE | LEAD TIME\n-----|----------------------|-----------|---------|------|----------|------------|------------|----------\n1    | ZINC/OXI             | 15 %      | ointment| 1    | 100      | 0.6388     | 60 months  | 14 days\n2    | Isentress            | 400 mg    | tablet  | 14   | 35,000   | 0.0204     | 36 months  | 60 days\n3    | ethionamide          | 250 mg    | tablet  | 20   | 10,000   | 0.4493     | 36 months  | 28 days\n4    | Stocrin              | 600 mg    | tablet  | 30   | 15,000   | 0.3846     | 24 months  | 14 days\n5    | erythromycin         | 250 mg    | tablet  | 60   | 150,000  | 0.1912     | 36 months  | 120 days\n     | ethylsuccinate       |           |         |      |          |            |            |\n\nWe look forward to your order and remain at your service for any\nclarifications.\n\nYours sincerely,\n\nCape Point Pharmaceuticals Pty Limited\nSouth Africa"
+  }
+}

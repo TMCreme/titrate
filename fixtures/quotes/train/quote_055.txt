@@ -3,23 +3,26 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation AFL-26-8085
 Date: Thu, 12 Feb 2026 02:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
+To: procurement@axmed.example
+From: Amazonia Farmaceutica Ltda
+Date: 12 February 2026
+Reference: AFL-26-8085
+
+Dear Axmed Procurement,
+
+Thank you for your inquiry. We are pleased to provide the following quotation for your
+consideration.
+
+We offer DIET/CIT 50 mg tablets in blister packs of 14 units. For your requirement of 280
+packs, our pricing is USD 0.0100 per pack, delivered CIF to your port of destination. The
+product carries a shelf life of 60 months from manufacture and we confirm a lead time of 21
+days from order confirmation to shipment.
+
+We trust this proposal meets your needs and look forward to your feedback.
+
+Best regards,
+
+Comercial Department
 Amazonia Farmaceutica Ltda
 comercial@amazonia-farma.example
-
-Our quotation reference AFL-26-8085, dated 12 February 2026.
-
-Dear Sir or Madam,
-
-With reference to your recent enquiry, we submit the following quotation.
-
-In respect of DIET/CIT 50 mg tablet we can offer packs of 14, a total requirement of 280
-units, a unit price of USD 0.0100, 60 months remaining shelf life on despatch and delivery
-within 21 days of a firm order.
-
-All prices are quoted CIF. Amounts are stated in USD.
-
-Please confirm by return so that we may reserve production capacity.
-
-With best regards,
-Export Sales Desk
-Amazonia Farmaceutica Ltda

@@ -3,26 +3,53 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation AFL-26-4234
 Date: Sun, 04 Jan 2026 02:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 AMAZONIA FARMACEUTICA LTDA
-Brazil | comercial@amazonia-farma.example
+Sao Paulo, Brazil
+comercial@amazonia-farma.example
 
-QUOTATION  Ref: AFL-26-4234
-Date: 4 January 2026
-Attn: Axmed Procurement
-Currency: GBP
-Incoterms: FOB
+4 January 2026
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   COAL/TAR 5 % ointment                               6       120      GBP 2.66  24 months   21 days
-2   empagliflozin 10 mg tablet                         30     7,500    GBP 0.3945  24 months   21 days
-3   vecuronium bromide 10 mg injection                  5     1,250     GBP 13.32  60 months   28 days
-4   ethosuximide 250 mg capsule                        14    35,000    GBP 0.1754  42 months   30 days
-5   SALB/SUL 5 mg/ml inhaler                            6     6,000    GBP 0.6550  24 months   75 days
-6   nystatin 100000 IU tablet                        1000 5,000,000    GBP 0.0234  24 months  120 days
+Axmed Procurement
+procurement@axmed.example
 
-Please confirm by return so that we may reserve production capacity.
+QUOTATION REFERENCE: AFL-26-4234
 
-With best regards,
-Export Sales Desk
+Dear Procurement Team,
+
+Thank you for your enquiry. We are pleased to offer the following
+pharmaceutical products for your consideration, all available ex works
+our facility in Brazil and shipped FOB to your port of destination.
+
+PRODUCT QUOTATION
+
+Product                Strength    Form       Pack   Quantity  Unit Price
+                                                Size
+-----------------------------------------------------------------------
+COAL/TAR              5 %         ointment   6      120       GBP 2.66
+empagliflozin         10 mg       tablet     30     7,500     GBP 0.3945
+vecuronium bromide    10 mg       injection  5      1,250     GBP 13.32
+ethosuximide          250 mg      capsule    14     35,000    GBP 0.1754
+SALB/SUL              5 mg/ml     inhaler    6      6,000     GBP 0.6550
+nystatin              100000 IU   tablet     1000   5,000,000 GBP 0.0234
+
+DELIVERY SCHEDULE
+
+All items are subject to the following lead times and shelf life
+guarantees from date of shipment:
+
+COAL/TAR: 21 days lead time, 24 months shelf life
+empagliflozin: 21 days lead time, 24 months shelf life
+vecuronium bromide: 28 days lead time, 60 months shelf life
+ethosuximide: 30 days lead time, 42 months shelf life
+SALB/SUL: 75 days lead time, 24 months shelf life
+nystatin: 120 days lead time, 24 months shelf life
+
+We look forward to receiving your purchase order and confirmation
+of your delivery requirements. Should you require any clarification,
+please do not hesitate to contact us.
+
+Best regards,
+
 Amazonia Farmaceutica Ltda
+Commercial Division

@@ -1,0 +1,56 @@
+{
+  "hash": "548c62ebca0ea01765e8e14329fca4bf779a4ea208a29e5537246ef6b2aea36b",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Zhenhai Sunrise Pharmaceutical Company, China <intl@zhenhai-sunrise.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: ZSP-26-5034\nDate: 24 December 2025\nLayout: mixed\nDelivered as: email\nCurrency: USD\nIncoterm: CIF\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: thyroxine\n    strength: 100 mcg\n    dosage form: tablet\n    pack size: 1000\n    quantity: 1,000,000\n    unit price: USD 0.0097\n    shelf life: 36 months\n    lead time: 21 days\n  Item 2:\n    product name as written: MERO\n    strength: 500 mg\n    dosage form: injection\n    pack size: 10\n    quantity: 25,000\n    unit price: USD 2.08\n    shelf life: 36 months\n    lead time: 14 days\n  Item 3:\n    product name as written: PYRA/EMB\n    strength: 250 mg\n    dosage form: tablet\n    pack size: 1000\n    quantity: 1,000,000\n    unit price: USD 0.0477\n    shelf life: 30 months\n    lead time: 28 days\n  Item 4:\n    product name as written: eminophylline\n    strength: 25 mg/ml\n    dosage form: injection\n    pack size: 10\n    quantity: 1,000\n    unit price: USD 2.74\n    shelf life: 60 months\n    lead time: 120 days\n  Item 5:\n    product name as written: CARB\n    strength: 200 mg\n    dosage form: tablet\n    pack size: 1000\n    quantity: 250,000\n    unit price: USD 0.3811\n    shelf life: 24 months\n    lead time: 14 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 438,
+      "cost_usd": "0.003424",
+      "latency_ms": 4325,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1234,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "ZHENHAI SUNRISE PHARMACEUTICAL COMPANY\nintl@zhenhai-sunrise.example\n\nTO: Axmed Procurement\nprocurement@axmed.example\n\nQUOTATION REFERENCE: ZSP-26-5034\nDATE: 24 December 2025\n\nDear Valued Customer,\n\nWe are pleased to submit our quotation for the pharmaceutical supplies listed\nbelow. All prices are quoted in USD on a CIF basis.\n\nPRODUCT LISTING:\n\n1. thyroxine 100 mcg tablet\n   Pack size: 1000\n   Quantity: 1,000,000\n   Unit price: USD 0.0097\n   Shelf life: 36 months\n   Lead time: 21 days\n\n2. MERO 500 mg injection\n   Pack size: 10\n   Quantity: 25,000\n   Unit price: USD 2.08\n   Shelf life: 36 months\n   Lead time: 14 days\n\n3. PYRA/EMB 250 mg tablet\n   Pack size: 1000\n   Quantity: 1,000,000\n   Unit price: USD 0.0477\n   Shelf life: 30 months\n   Lead time: 28 days\n\n4. eminophylline 25 mg/ml injection\n   Pack size: 10\n   Quantity: 1,000\n   Unit price: USD 2.74\n   Shelf life: 60 months\n   Lead time: 120 days\n\n5. CARB 200 mg tablet\n   Pack size: 1000\n   Quantity: 250,000\n   Unit price: USD 0.3811\n   Shelf life: 24 months\n   Lead time: 14 days\n\nWe look forward to your confirmation and prompt placement of order.\n\nYours sincerely,\n\nZhenhai Sunrise Pharmaceutical Company\nInternational Sales Division",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RRHLP3cf6dfNv797qN",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1234,
+        "output_tokens": 438,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "ZHENHAI SUNRISE PHARMACEUTICAL COMPANY\nintl@zhenhai-sunrise.example\n\nTO: Axmed Procurement\nprocurement@axmed.example\n\nQUOTATION REFERENCE: ZSP-26-5034\nDATE: 24 December 2025\n\nDear Valued Customer,\n\nWe are pleased to submit our quotation for the pharmaceutical supplies listed\nbelow. All prices are quoted in USD on a CIF basis.\n\nPRODUCT LISTING:\n\n1. thyroxine 100 mcg tablet\n   Pack size: 1000\n   Quantity: 1,000,000\n   Unit price: USD 0.0097\n   Shelf life: 36 months\n   Lead time: 21 days\n\n2. MERO 500 mg injection\n   Pack size: 10\n   Quantity: 25,000\n   Unit price: USD 2.08\n   Shelf life: 36 months\n   Lead time: 14 days\n\n3. PYRA/EMB 250 mg tablet\n   Pack size: 1000\n   Quantity: 1,000,000\n   Unit price: USD 0.0477\n   Shelf life: 30 months\n   Lead time: 28 days\n\n4. eminophylline 25 mg/ml injection\n   Pack size: 10\n   Quantity: 1,000\n   Unit price: USD 2.74\n   Shelf life: 60 months\n   Lead time: 120 days\n\n5. CARB 200 mg tablet\n   Pack size: 1000\n   Quantity: 250,000\n   Unit price: USD 0.3811\n   Shelf life: 24 months\n   Lead time: 14 days\n\nWe look forward to your confirmation and prompt placement of order.\n\nYours sincerely,\n\nZhenhai Sunrise Pharmaceutical Company\nInternational Sales Division"
+  }
+}

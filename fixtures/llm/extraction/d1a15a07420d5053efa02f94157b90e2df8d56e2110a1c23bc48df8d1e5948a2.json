@@ -1,0 +1,259 @@
+{
+  "hash": "d1a15a07420d5053efa02f94157b90e2df8d56e2110a1c23bc48df8d1e5948a2",
+  "request": {
+    "effort": "low",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "extraction",
+    "schema_name": "RawExtraction",
+    "system": "You read supplier quotations for pharmaceutical products and return their contents as structured data.\n\nExtract only what the document literally says. You are transcribing, not interpreting: if the page does not state a value, the field is null. Do not supply a value because it is typical, because another line has it, because the supplier's other products carry it, or because the field looks incomplete without it. An absent field is a fact this system acts on — it is what the buyer asks the supplier for next — and a plausible value put in its place is indistinguishable from a real one, so it is never discovered.\n\nFor every field you fill in, add a provenance entry saying how you got it:\n\n- verbatim - the value is on the page exactly as you report it.\n- normalised - the page states this value, written differently: '35,000' reported as 35000, 'Tabs' reported as 'Tabs' is verbatim but '12 weeks' reported as 84 days is normalised.\n- inferred - you worked it out from something other than a direct statement of this field.\n\nReport provenance honestly, including when it is 'inferred'. These labels are scored: they decide how much a downstream reader trusts each number, and a value labelled 'verbatim' is treated as certain.\n\nCopy the supplier's own wording. Misspelled and abbreviated product names are resolved later against a catalogue, so 'Paracetomol' stays 'Paracetomol' and 'AMOX/CLAV' stays 'AMOX/CLAV'. Do not translate a brand name into its active ingredient. Leave dosage form, incoterm and pack size in the words the document uses; code maps them afterwards.\n\nNumbers are copied digit for digit, with no rounding and no arithmetic. Prices and strengths are strings so that '0.6388' survives exactly. A price that looks too high or too low for the product is still the price the supplier quoted.\n\nReturn one entry in 'lines' per quoted line item, in the order they appear. Rows that are not line items - totals, subtotals, headers, notes - are not lines.",
+    "user": "[source: email]\nFrom: Zhenhai Sunrise Pharmaceutical Company <intl@zhenhai-sunrise.example>\nTo: Axmed Procurement <procurement@axmed.example>\nSubject: Quotation ZSP-26-9016\nDate: Mon, 09 Feb 2026 09:00:00 +0000\n--- BEGIN DOCUMENT ---\nFrom: Zhenhai Sunrise Pharmaceutical Company\nEmail: intl@zhenhai-sunrise.example\nTo: Axmed Procurement <procurement@axmed.example>\n\nSubject: Quotation ZSP-26-9016 - mesalamine Tablets\n\nDear Procurement Team,\n\nThank you for your inquiry. We are pleased to submit our quotation for the\nfollowing pharmaceutical product:\n\nQUOTATION DETAILS\n\nReference: ZSP-26-9016\nDate: 9 February 2026\nCurrency: GBP\nIncoterm: CFR\n\nPRODUCT SPECIFICATION\n\nProduct: mesalamine\nStrength: 400 mg\nDosage Form: Tablet\nPack Size: 28 tablets per pack\n\nCOMMERCIAL TERMS\n\nQuantity: 28,000 packs\nUnit Price: GBP 0.0088 per pack\nShelf Life: 36 months\nLead Time: 21 days\n\nWe confirm availability of this quantity and can meet the requested delivery\nschedule. Our product carries standard pharmaceutical certification and\ndocumentation. Please advise if you require any additional technical\ninformation or samples for evaluation.\n\nWe look forward to your further instructions and thank you for considering\nZhenhai Sunrise as your supplier.\n\nBest regards,\n\nZhenhai Sunrise Pharmaceutical Company\nInternational Sales\nintl@zhenhai-sunrise.example\n--- END DOCUMENT ---\nExtract this quotation."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 573,
+      "cost_usd": "0.036040",
+      "latency_ms": 7878,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 4343,
+      "purpose": "extraction"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "currency": "GBP",
+            "lines": [
+              {
+                "currency": "GBP",
+                "dosage_form": "Tablet",
+                "incoterm": "CFR",
+                "inn": "mesalamine",
+                "lead_time_days": 21,
+                "line_no": null,
+                "pack_size": "28 tablets per pack",
+                "product_text": "mesalamine",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 28000,
+                "shelf_life_months": 36,
+                "strength_unit": "mg",
+                "strength_value": "400",
+                "unit_price": "0.0088"
+              }
+            ],
+            "provenance": [
+              {
+                "field": "supplier_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "quote_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "currency",
+                "provenance": "verbatim",
+                "span": null
+              }
+            ],
+            "quote_ref": "ZSP-26-9016",
+            "supplier_ref": "Zhenhai Sunrise Pharmaceutical Company"
+          },
+          "text": "{\"supplier_ref\":\"Zhenhai Sunrise Pharmaceutical Company\",\"quote_ref\":\"ZSP-26-9016\",\"currency\":\"GBP\",\"provenance\":[{\"field\":\"supplier_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quote_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null}],\"lines\":[{\"line_no\":null,\"product_text\":\"mesalamine\",\"inn\":\"mesalamine\",\"strength_value\":\"400\",\"strength_unit\":\"mg\",\"dosage_form\":\"Tablet\",\"pack_size\":\"28 tablets per pack\",\"quantity\":28000,\"unit_price\":\"0.0088\",\"currency\":\"GBP\",\"incoterm\":\"CFR\",\"lead_time_days\":21,\"shelf_life_months\":36,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2j19rMXywi8zDDU7LTF",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 4343,
+        "output_tokens": 573,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "currency": "GBP",
+      "lines": [
+        {
+          "currency": "GBP",
+          "dosage_form": "Tablet",
+          "incoterm": "CFR",
+          "inn": "mesalamine",
+          "lead_time_days": 21,
+          "line_no": null,
+          "pack_size": "28 tablets per pack",
+          "product_text": "mesalamine",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 28000,
+          "shelf_life_months": 36,
+          "strength_unit": "mg",
+          "strength_value": "400",
+          "unit_price": "0.0088"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "supplier_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "quote_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "currency",
+          "provenance": "verbatim",
+          "span": null
+        }
+      ],
+      "quote_ref": "ZSP-26-9016",
+      "supplier_ref": "Zhenhai Sunrise Pharmaceutical Company"
+    }
+  }
+}

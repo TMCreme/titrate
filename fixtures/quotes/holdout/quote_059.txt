@@ -3,32 +3,66 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation BNP-26-2138
 Date: Thu, 05 Feb 2026 05:00:00 +0000
 Content-Type: text/plain; charset=utf-8
-BLUE NILE PHARMACEUTICAL INDUSTRIES
-Egypt | sales@bluenile-pharma.example
 
-QUOTATION  Ref: BNP-26-2138
-Date: 5 February 2026
-Attn: Axmed Procurement
-Currency: USD
-Incoterms: DAP
-
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   AMPI/SOD 500 mg injection                          10     1,000      USD 5.30  60 months   60 days
-2   esrtadiol 1 mg tablet                              60     6,000    USD 0.2445  30 months   90 days
-
-With reference to your recent enquiry, we submit the following quotation.
-
-Additionally, for EPHE/SUL 30 mg/ml injection we can offer packs of 50, a total requirement
-of 50,000 units, a unit price of USD 8.22, 24 months remaining shelf life on despatch and
-delivery within 45 days of a firm order.
-
-Additionally, for NIFU 120 mg tablet we can offer packs of 100, a total requirement of
-100,000 units, a unit price of USD 0.2373, 42 months remaining shelf life on despatch and
-delivery within 30 days of a firm order.
-
-Please confirm by return so that we may reserve production capacity.
-
-With best regards,
-Export Sales Desk
 Blue Nile Pharmaceutical Industries
+Cairo, Egypt
+sales@bluenile-pharma.example
+
+QUOTATION
+
+Reference: BNP-26-2138
+Date: 5 February 2026
+
+Dear Axmed Procurement,
+
+Thank you for your inquiry. We are pleased to offer the following
+pharmaceutical products for your consideration. All prices are quoted
+in USD on a DAP basis.
+
+ITEM 1
+Product: AMPI/SOD
+Strength: 500 mg
+Dosage Form: injection
+Pack Size: 10
+Quantity: 1,000
+Unit Price: USD 5.30
+Shelf Life: 60 months
+Lead Time: 60 days
+
+ITEM 2
+Product: esrtadiol
+Strength: 1 mg
+Dosage Form: tablet
+Pack Size: 60
+Quantity: 6,000
+Unit Price: USD 0.2445
+Shelf Life: 30 months
+Lead Time: 90 days
+
+ITEM 3
+Product: EPHE/SUL
+Strength: 30 mg/ml
+Dosage Form: injection
+Pack Size: 50
+Quantity: 50,000
+Unit Price: USD 8.22
+Shelf Life: 24 months
+Lead Time: 45 days
+
+ITEM 4
+Product: NIFU
+Strength: 120 mg
+Dosage Form: tablet
+Pack Size: 100
+Quantity: 100,000
+Unit Price: USD 0.2373
+Shelf Life: 42 months
+Lead Time: 30 days
+
+We remain at your service for any questions or clarifications you may
+require. Please advise your acceptance at your earliest convenience.
+
+Best regards,
+
+Blue Nile Pharmaceutical Industries
+Export Sales Division

@@ -1,0 +1,56 @@
+{
+  "hash": "7f46f315f827a514cd9c1f78de41d97b80d4c97dbf70acbe9f47d84f6b04f3df",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Cape Point Pharmaceuticals Pty Limited, South Africa <quotes@capepoint-pharma.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: CPP-26-6762\nDate: 21 December 2025\nLayout: tabular\nDelivered as: email\nCurrency: USD\nIncoterm: CIF\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: fosfomycin trometamol\n    strength: 3 g\n    dosage form: powder\n    pack size: 1\n    quantity: 500\n    unit price: USD 3.05\n    shelf life: 36 months\n    lead time: 120 days\n  Item 2:\n    product name as written: gentamicin sulfate\n    strength: 0.3 %\n    dosage form: drops\n    pack size: 12\n    quantity: 1,200\n    unit price: USD 1.98\n    shelf life: 36 months\n    lead time: 21 days\n  Item 3:\n    product name as written: Epanutin\n    strength: 100 mg\n    dosage form: capsule\n    pack size: 28\n    quantity: 70,000\n    unit price: USD 0.1833\n    shelf life: 7 months\n    lead time: 120 days\n  Item 4:\n    product name as written: timolol meleate\n    strength: 0.5 %\n    dosage form: drops\n    pack size: 6\n    quantity: 300\n    unit price: USD 0.8949\n    shelf life: 36 months\n    lead time: 45 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 291,
+      "cost_usd": "0.002613",
+      "latency_ms": 2911,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1158,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "CAPE POINT PHARMACEUTICALS PTY LIMITED\nSouth Africa\nquotes@capepoint-pharma.example\n\nQUOTATION\n\nReference: CPP-26-6762\nDate: 21 December 2025\n\nDear Axmed Procurement,\n\nThank you for your inquiry. We are pleased to offer the following\npharmaceutical products for your consideration:\n\nProduct                    Strength  Form    Pack  Qty    Unit Price  Shelf Life  Lead Time\nfosfomycin trometamol     3 g       powder  1     500    USD 3.05    36 months   120 days\ngentamicin sulfate        0.3 %     drops   12    1,200  USD 1.98    36 months   21 days\nEpanutin                  100 mg    capsule 28    70,000 USD 0.1833   7 months    120 days\ntimolol meleate           0.5 %     drops   6     300    USD 0.8949  36 months   45 days\n\nAll prices are CIF and quoted in USD. Delivery will be arranged according\nto these lead times from order confirmation.\n\nWe look forward to your response.\n\nBest regards,\n\nCape Point Pharmaceuticals Pty Limited\nSouth Africa",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RQVWLZngD7PA8sUACm",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1158,
+        "output_tokens": 291,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "CAPE POINT PHARMACEUTICALS PTY LIMITED\nSouth Africa\nquotes@capepoint-pharma.example\n\nQUOTATION\n\nReference: CPP-26-6762\nDate: 21 December 2025\n\nDear Axmed Procurement,\n\nThank you for your inquiry. We are pleased to offer the following\npharmaceutical products for your consideration:\n\nProduct                    Strength  Form    Pack  Qty    Unit Price  Shelf Life  Lead Time\nfosfomycin trometamol     3 g       powder  1     500    USD 3.05    36 months   120 days\ngentamicin sulfate        0.3 %     drops   12    1,200  USD 1.98    36 months   21 days\nEpanutin                  100 mg    capsule 28    70,000 USD 0.1833   7 months    120 days\ntimolol meleate           0.5 %     drops   6     300    USD 0.8949  36 months   45 days\n\nAll prices are CIF and quoted in USD. Delivery will be arranged according\nto these lead times from order confirmation.\n\nWe look forward to your response.\n\nBest regards,\n\nCape Point Pharmaceuticals Pty Limited\nSouth Africa"
+  }
+}

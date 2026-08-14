@@ -24,15 +24,25 @@ repaired** versions of real documents, one per repair, each of which must fail.
 **Which backend the committed corpus is pinned to is stated here as a constant**
 (:data:`COMMITTED_BACKEND`) and asserted, so "is this prose or template?" is
 answered by a failing test rather than by reading bytes.
+
+**And the audit run here is the audit the renderer runs.** Two audits of
+different strictness is a defect in its own right: the render-time ladder is what
+decides whether a document is re-asked or falls back to the template, so anything
+only this module checks is something no document can ever be repaired against.
+The bug that cost four documents their quotation reference was exactly that
+shape, and :func:`~titrate.simulation.rendering.audit_delivered` is the single
+entry point both sides now use.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from collections import Counter
 from dataclasses import replace
 from decimal import Decimal
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
@@ -40,6 +50,7 @@ import pdfplumber
 import pytest
 
 from titrate.domain.enums import SourceType
+from titrate.enrichment.ingestion.email import parse_email
 from titrate.infra.llm.base import Effort, ModelCall, Purpose, StructuredResult, TextResult
 from titrate.simulation.generator import (
     ANOMALY_PLAN,
@@ -55,40 +66,60 @@ from titrate.simulation.generator import (
     plan_corpus,
 )
 from titrate.simulation.rendering import (
+    BUYER_NAME,
+    GENERATION_SYSTEM_PROMPT,
     MAX_PROSE_ATTEMPTS,
     PROSE_LINE_WIDTH,
     AuditedProseRenderer,
     TemplateRenderer,
+    audit_delivered,
     audit_document,
     build_generation_prompt,
     clean_prose,
+    delivered_text,
+    to_email_bytes,
+    to_pdf_bytes,
 )
 
-# WHICH BACKEND PRODUCED THE COMMITTED DOCUMENTS. Wave 3's prose pass could not
-# run — the ANTHROPIC_API_KEY authenticates but its organisation has no credit
-# balance, so every inference call returns 400 "credit balance is too low" and
-# not one fixture was recorded (the ledger stands at $0.00). The corpus is
-# therefore still exactly the Wave 2 TemplateRenderer output, byte for byte.
+# WHICH BACKEND PRODUCED THE COMMITTED DOCUMENTS. The prose pass ran once the
+# account was funded: **117 of the 120 documents are model-written prose and 3
+# are the TemplateRenderer output**, at a recorded cost of $0.40 for 133
+# generation fixtures.
 #
-# Flipping this to "prose" is a deliberate act: the assertions below change with
-# it, so a recording pass cannot land without someone saying, in this file, that
-# the corpus is now model-written.
-COMMITTED_BACKEND = "template"
+# The three are not a failure of the pass, they are its designed floor. Each was
+# rendered by the model, failed `audit_delivered`, was re-asked with the
+# corrective notice, and failed again; MAX_PROSE_ATTEMPTS is 2, so each kept the
+# rendering that cannot invent. A partly-template corpus that is honest beats a
+# fully-model-written one that has been quietly repaired, and that is the whole
+# reason the fallback exists.
+COMMITTED_BACKEND = "prose"
+
+#: Corpus indices whose committed document is the template rendering, and the
+#: audit finding that sent each one there on its *second* attempt. Named
+#: individually rather than counted, so a fourth document falling back is a
+#: failure here and not a number quietly ticking up.
+TEMPLATE_RENDERED: dict[int, frozenset[str]] = {
+    # AIS-26-7791, tabular PDF: dropped a dosage form, then dropped a shelf life.
+    12: frozenset({"shelf_life_missing"}),
+    # NAG-26-2028, tabular email: moved a shelf life onto the wrong item, which
+    # reads as one value missing and another invented.
+    51: frozenset({"lead_time_missing", "shelf_life_invented", "shelf_life_missing"}),
+    # MGP-26-3092, tabular PDF: corrected a misspelled product name — the repair
+    # the misspelling tier is scored on — and lost three fields with it.
+    117: frozenset(
+        {"lead_time_missing", "product_text_missing", "shelf_life_invented", "shelf_life_missing"}
+    ),
+}
 
 # Frozen in Wave 2. Re-stated here rather than imported from
 # tests/simulation/test_generator.py so that this module fails on its own if the
 # split ever moves — the two files agreeing with each other proves nothing.
 FROZEN_HOLDOUT_SHA256 = "5d8a97736296a11fd29b19ee967670b0891190374b4d6329d6b959cae1b6f186"
 
-# The one thing the audit flags in the committed corpus, and it is a real defect
-# rather than an audit bug: TemplateRenderer's closing line "This quotation is
-# valid for 30 days from the date of issue" states a duration in days that no
-# ground-truth record carries. An extractor reading "30 days" off such a document
-# has no way to know it is not a lead time. Pinned as an exact expectation so the
-# number of affected documents cannot grow unnoticed — and so that when the
-# closing is fixed, this test fails and gets deleted rather than lingering.
-TEMPLATE_VALIDITY_CLAUSE = "This quotation is valid for 30 days from the date of issue."
-TEMPLATE_VALIDITY_FINDINGS = {("lead_time_invented", "30"), ("number_invented", "30")}
+#: Every generation fixture on disk, keyed by the user prompt that bought it.
+#: 120 first attempts plus one per quote that needed a second, and nothing else:
+#: an orphan fixture is money spent on a document the corpus does not contain.
+GENERATION_FIXTURES = CORPUS_ROOT.parent / "llm" / "generation"
 
 
 # --------------------------------------------------------------------- fixtures
@@ -114,12 +145,19 @@ def _strip_envelope(raw: str) -> str:
     alone contributes four numerals ("07:00:00", "utf-8") that the record does
     not carry, and auditing them would be auditing the mail client rather than
     the document.
+
+    **Split on the blank line, which is where RFC 5322 says the header block
+    ends** — and where ``email.parser`` ends it, so this returns the same payload
+    ingestion will. Recognising headers by shape instead, as this did, deleted
+    whatever the document itself opened with: model-written prose begins "From:
+    ... / Reference: ... / Date: ...", and on four documents the quotation
+    reference was in the region that vanished. That was never a property of the
+    stripper — the mail parser did the same thing to the same four documents,
+    because ``to_email_bytes`` emitted no blank line for either of them to stop
+    at. The fix is in the container; this is the assertion that it worked.
     """
-    lines = raw.split("\n")
-    end = 0
-    while end < len(lines) and re.match(r"^[A-Za-z][A-Za-z-]*: ", lines[end]):
-        end += 1
-    return "\n".join(lines[end:])
+    _headers, separator, payload = raw.partition("\n\n")
+    return payload if separator else raw
 
 
 def document_text(path: Path, source_type: str) -> str:
@@ -159,34 +197,30 @@ def rendered(quote: GroundTruthQuote) -> str:
 
 
 def test_the_committed_corpus_is_the_backend_this_module_says_it_is(
-    plan: tuple[GroundTruthQuote, ...], manifest: dict[str, Any]
+    plan: tuple[GroundTruthQuote, ...], committed_texts: dict[int, str]
 ) -> None:
     """``COMMITTED_BACKEND`` is a claim about bytes on disk, so check the bytes.
 
     Every committed document is compared against a fresh TemplateRenderer build.
-    Under ``COMMITTED_BACKEND == "template"`` they must all match; the moment a
-    prose pass lands, they must all differ *and* the constant must have been
-    changed to say so. Either way the corpus cannot quietly become something
-    other than what this module claims.
+    The composition has to come out exactly as :data:`TEMPLATE_RENDERED` states
+    it: 117 documents that are *not* the template rendering, and precisely quotes
+    12, 51 and 117 that are. A prose pass cannot land, and a document cannot
+    quietly slip back to the floor, without someone saying so in this file.
     """
     template = TemplateRenderer()
-    matches = 0
-    for truth, row in zip(plan, manifest["quotes"], strict=True):
-        text = document_text(CORPUS_ROOT / row["path"], row["source_type"])
-        body = " ".join(template.render_text(truth).split())
-        if body == " ".join(text.split()):
-            matches += 1
+    matches = {
+        truth.index
+        for truth in plan
+        if " ".join(template.render_text(truth).split())
+        == " ".join(committed_texts[truth.index].split())
+    }
 
-    if COMMITTED_BACKEND == "template":
-        assert matches == len(plan), (
-            f"{len(plan) - matches} committed document(s) are not the template rendering, "
-            f"but COMMITTED_BACKEND says the corpus is template-rendered"
-        )
-    else:
-        assert matches == 0, (
-            f"COMMITTED_BACKEND is {COMMITTED_BACKEND!r} but {matches} document(s) are still "
-            f"the template rendering"
-        )
+    assert COMMITTED_BACKEND == "prose"
+    assert matches == set(TEMPLATE_RENDERED), (
+        f"the template-rendered documents are {sorted(matches)}, "
+        f"but this module says {sorted(TEMPLATE_RENDERED)}"
+    )
+    assert len(plan) - len(matches) == 117
 
 
 def test_this_work_did_not_move_the_holdout(manifest: dict[str, Any]) -> None:
@@ -196,23 +230,64 @@ def test_this_work_did_not_move_the_holdout(manifest: dict[str, Any]) -> None:
     assert manifest["holdout_sha256"] == FROZEN_HOLDOUT_SHA256
 
 
-def test_no_generation_fixture_can_be_replayed_that_was_never_recorded() -> None:
+@pytest.fixture(scope="module")
+def fixtures_by_prompt() -> dict[str, str]:
+    """Every recorded generation response, keyed by the user prompt that bought it.
+
+    Read straight off disk rather than through ``ReplayLLMClient`` so this module
+    stays a statement about the committed artefacts: a fixture whose request hash
+    no longer matches the prompt would be invisible to the replay client (it would
+    simply miss) but is visible here as an orphan.
+    """
+    fixtures: dict[str, str] = {}
+    for path in sorted(GENERATION_FIXTURES.glob("*.json")):
+        document = json.loads(path.read_text(encoding="utf-8"))
+        request = document["request"]
+        assert request["purpose"] == "generation"
+        assert request["method"] == "text"
+        assert request["system"] == GENERATION_SYSTEM_PROMPT, (
+            f"{path.name} was recorded against a different system prompt; editing it "
+            f"invalidates every fixture in this directory"
+        )
+        fixtures[request["user"]] = str(document["response"]["value"])
+    return fixtures
+
+
+def test_the_generation_fixtures_match_the_corpus_document_for_document(
+    plan: tuple[GroundTruthQuote, ...], fixtures_by_prompt: dict[str, str]
+) -> None:
     """The corpus and the fixture store have to tell the same story.
 
-    A ``fixtures/llm/generation`` directory with recordings in it while
-    ``COMMITTED_BACKEND`` still says "template" means a pass was recorded and the
-    corpus never rebuilt from it — money spent for nothing, and a corpus whose
-    provenance is now ambiguous.
+    Both directions, because each has its own failure. A quote with no attempt-1
+    fixture is a document whose provenance nobody can reconstruct; an orphan
+    fixture is money spent on a prompt this corpus does not contain, and it is
+    also the shape of a prompt edit that silently invalidated the whole store.
+    An attempt-2 fixture exists for exactly the quotes the ladder re-asked — 13 of
+    them, of which 10 came back clean and 3 kept the template.
     """
-    generation = CORPUS_ROOT.parent / "llm" / "generation"
-    recorded = sorted(generation.glob("*.json")) if generation.is_dir() else []
-    if COMMITTED_BACKEND == "template":
-        assert recorded == [], (
-            f"{len(recorded)} generation fixture(s) exist but the corpus is still "
-            f"template-rendered; rebuild the corpus or delete the fixtures"
-        )
-    else:
-        assert recorded, "the corpus claims to be model-written but no fixture backs it"
+    expected: dict[str, int] = {}
+    for truth in plan:
+        expected[build_generation_prompt(truth, attempt=1)] = truth.index
+
+    re_asked = {
+        truth.index
+        for truth in plan
+        if build_generation_prompt(truth, attempt=2) in fixtures_by_prompt
+    }
+    for truth in plan:
+        if truth.index in re_asked:
+            expected[build_generation_prompt(truth, attempt=2)] = truth.index
+
+    missing = sorted(expected[prompt] for prompt in expected if prompt not in fixtures_by_prompt)
+    assert missing == [], f"quotes with no recorded fixture: {missing}"
+    orphans = [prompt for prompt in fixtures_by_prompt if prompt not in expected]
+    assert orphans == [], f"{len(orphans)} fixture(s) belong to no quote in this corpus"
+
+    assert len(fixtures_by_prompt) == len(plan) + len(re_asked) == 133
+    assert len(re_asked) == 13
+    assert set(TEMPLATE_RENDERED) <= re_asked, (
+        "a document cannot reach the template floor without having been re-asked"
+    )
 
 
 # ------------------------------------------ the audit over the committed corpus
@@ -223,40 +298,150 @@ def test_every_committed_document_states_exactly_its_ground_truth(
 ) -> None:
     """The whole point, run over the artefact rather than over a rebuild.
 
-    Checked on the *extracted* text — through pdfplumber for the 72 PDFs — because
-    the round trip through the page is where a value would silently be lost, and
-    the extracted text is the only thing an extractor ever sees.
+    Checked on the *extracted* text — through pdfplumber for the 72 PDFs, past the
+    mail envelope for the 48 emails — because the round trip through the container
+    is where a value silently goes missing, and the extracted text is the only
+    thing an extractor ever sees. There is no exemption list: every one of the 120
+    committed documents states exactly its record.
     """
-    unexpected: list[tuple[int, str, str]] = []
-    for truth in plan:
-        for finding in audit_document(truth, committed_texts[truth.index]):
-            if (finding.code, finding.detail) in TEMPLATE_VALIDITY_FINDINGS:
-                continue
-            unexpected.append((truth.index, finding.code, finding.detail))
+    unexpected = [
+        (truth.index, finding.code, finding.detail)
+        for truth in plan
+        for finding in audit_document(truth, committed_texts[truth.index])
+    ]
     assert unexpected == [], (
         f"{len(unexpected)} document(s) disagree with their ground truth: {unexpected[:8]}"
     )
 
 
-def test_the_template_validity_clause_is_the_corpus_only_stray_duration(
+@pytest.fixture(scope="module")
+def replayed_bodies(
+    plan: tuple[GroundTruthQuote, ...], fixtures_by_prompt: dict[str, str]
+) -> dict[int, tuple[str, str]]:
+    """Re-walk the escalation ladder from the fixtures alone: ``{index: (body, outcome)}``.
+
+    This is phase C of ``scripts/record_prose_corpus.py`` in miniature, and it is
+    the only way to ask what the *render-time* audit saw for a committed document
+    — the committed file is the ladder's output, not its input.
+    """
+    walked: dict[int, tuple[str, str]] = {}
+    for truth in plan:
+        walked[truth.index] = (rendered(truth), "template")
+        for attempt in range(1, MAX_PROSE_ATTEMPTS + 1):
+            prompt = build_generation_prompt(truth, attempt=attempt)
+            if prompt not in fixtures_by_prompt:
+                break
+            body = clean_prose(fixtures_by_prompt[prompt])
+            if not audit_delivered(truth, body):
+                walked[truth.index] = (body, f"llm:{attempt}")
+                break
+    return walked
+
+
+def test_the_render_time_audit_and_this_module_are_the_same_audit(
+    plan: tuple[GroundTruthQuote, ...],
+    committed_texts: dict[int, str],
+    replayed_bodies: dict[int, tuple[str, str]],
+) -> None:
+    """Nothing this module finds is something the ladder would have let through.
+
+    The defect this pins is not a document, it is a shape: for a while the
+    render-time audit read the prose the model returned and this module read the
+    bytes on disk, and the gap between the two swallowed four quotation
+    references. Anything only the later audit checks is a check no document can
+    ever be repaired against, because the ladder — retry, then fall back — is the
+    only thing that ever repairs one.
+
+    Asserted by re-walking the ladder from the committed fixtures and comparing
+    the findings on the input it judged against the findings on the artefact it
+    produced. Equal, both empty, for all 120.
+    """
+    disagreements: list[tuple[int, tuple[Any, ...], tuple[Any, ...]]] = []
+    for truth in plan:
+        body, _outcome = replayed_bodies[truth.index]
+        render_time = audit_delivered(truth, body)
+        test_time = audit_document(truth, committed_texts[truth.index])
+        if test_time != render_time:
+            disagreements.append((truth.index, render_time, test_time))
+    assert disagreements == [], (
+        f"{len(disagreements)} document(s) are judged differently at render time and "
+        f"at test time: {disagreements[:3]}"
+    )
+
+
+def test_the_corpus_rebuilds_byte_identically_from_the_fixtures(
+    plan: tuple[GroundTruthQuote, ...],
+    manifest: dict[str, Any],
+    replayed_bodies: dict[int, tuple[str, str]],
+) -> None:
+    """Pure replay reproduces the committed bytes, and the recorded mix.
+
+    A corpus that cannot be rebuilt is a corpus nobody can audit after the fact:
+    the fixtures would be 133 files with no way to check what they produced.
+    """
+    for truth, row in zip(plan, manifest["quotes"], strict=True):
+        body, _outcome = replayed_bodies[truth.index]
+        payload = (
+            to_pdf_bytes(truth, body)
+            if truth.source_type is SourceType.PDF
+            else to_email_bytes(truth, body)
+        )
+        assert hashlib.sha256(payload).hexdigest() == row["sha256"], (
+            f"quote {truth.index} does not rebuild to its committed bytes"
+        )
+
+    outcomes = Counter(outcome for _body, outcome in replayed_bodies.values())
+    assert outcomes == {"llm:1": 107, "llm:2": 10, "template": 3}
+    assert {
+        index for index, (_body, outcome) in replayed_bodies.items() if outcome == "template"
+    } == set(TEMPLATE_RENDERED)
+
+
+def test_the_three_template_documents_are_the_designed_floor(
+    plan: tuple[GroundTruthQuote, ...], fixtures_by_prompt: dict[str, str]
+) -> None:
+    """Each fell back because its *second* attempt failed too, not because of a bug.
+
+    The finding codes are named in :data:`TEMPLATE_RENDERED` so the fallback stays
+    explicable: a document reaching the floor for a new reason is a change worth
+    reading, and a document reaching it for no reason at all is the audit
+    misfiring.
+    """
+    for index, expected in TEMPLATE_RENDERED.items():
+        truth = plan[index]
+        second = build_generation_prompt(truth, attempt=2)
+        assert second in fixtures_by_prompt, f"quote {index} was never re-asked"
+        findings = audit_delivered(truth, clean_prose(fixtures_by_prompt[second]))
+        assert findings, f"quote {index} passed on attempt 2 and should not be template-rendered"
+        assert codes(findings) == set(expected), f"quote {index}: {codes(findings)}"
+        assert audit_delivered(truth, rendered(truth)) == (), (
+            f"quote {index} fell back to a template rendering that is itself unfaithful"
+        )
+
+
+def test_no_committed_document_states_how_long_the_offer_stands(
     plan: tuple[GroundTruthQuote, ...], committed_texts: dict[int, str]
 ) -> None:
-    """A real defect in the Wave 2 templates, pinned so it cannot spread.
+    """The stray duration is gone from the corpus, template and prose alike.
 
-    Removing the closing line clears every finding, which is what proves the
-    clause is the cause rather than a coincidence of the number 30.
+    Wave 2's closing line — "This quotation is valid for 30 days from the date of
+    issue" — stated a number of days no ground-truth record carries, on 34 of the
+    120 documents. An extractor reading "30 days" off one of them has no way to
+    know it is not a lead time, so every ``lead_time_days`` recall number measured
+    over that corpus carried a contaminant nobody could subtract afterwards. The
+    closing has been replaced with a numberless one and the corpus rebuilt.
+
+    Prose is checked too, and by literal string rather than by the audit: the
+    audit cannot see the case that matters, where a model writes "pricing is firm
+    for 30 days" on a document whose lead time really is 30 days. One document
+    (quote 50) did exactly that, which is why the audit grew a validity-period
+    check and why quote 50 was re-asked.
     """
-    affected = {
-        truth.index for truth in plan if audit_document(truth, committed_texts[truth.index])
-    }
-    assert affected, "the clause is gone — delete this test and the constants above it"
-    assert len(affected) == 34, f"the stray-duration clause now affects {len(affected)} documents"
-
-    for index in sorted(affected)[:5]:
-        truth = plan[index]
-        without = committed_texts[index].replace(TEMPLATE_VALIDITY_CLAUSE, "")
-        assert audit_document(truth, without) == (), (
-            f"quote {index} has a stray value the validity clause does not explain"
+    for truth in plan:
+        squeezed = " ".join(committed_texts[truth.index].split()).lower()
+        assert "valid for 30 days" not in squeezed
+        assert not re.search(r"\b(?:valid|validity|firm)\b[^.]{0,40}?\bfor \d", squeezed), (
+            f"quote {truth.index} states how long the offer stands"
         )
 
 
@@ -353,10 +538,7 @@ def _assert_field_absent(
             # Covered structurally: audit_document permits no numeral that is not
             # a fact, so a value invented for a withheld numeric field shows up
             # there. Asserted here so the category is not silently unchecked.
-            assert audit_document(truth, squeezed) == () or all(
-                (finding.code, finding.detail) in TEMPLATE_VALIDITY_FINDINGS
-                for finding in audit_document(truth, squeezed)
-            )
+            assert audit_document(truth, squeezed) == ()
         case _:
             assert line is None or getattr(line, field or "", None) is None
 
@@ -497,6 +679,105 @@ def test_a_validity_period_is_caught(plan: tuple[GroundTruthQuote, ...]) -> None
     assert "lead_time_invented" in codes(audit_document(quote, repaired))
 
 
+def test_a_validity_period_wearing_a_real_lead_time_is_caught(
+    plan: tuple[GroundTruthQuote, ...],
+) -> None:
+    """The case the closed number set cannot see, and the only one that matters.
+
+    "Valid for 30 days" on a document whose lead time is genuinely 30 days passes
+    every other check in the audit: 30 is a fact, and a duration in days equal to
+    a stated lead time is exactly what the unit-scoped check permits. It is also
+    the worst possible stray value, because an extractor reading it lands on
+    ``lead_time_days`` and is scored wrong for a reason the corpus caused. One
+    committed prose document wrote "pricing is firm for 30 days" on such a quote.
+    """
+    quote, line = next(
+        (truth, line) for truth in plan for line in truth.lines if line.lead_time_days is not None
+    )
+    assert line.lead_time_days is not None
+    days = line.lead_time_days
+    baseline = audit_document(quote, rendered(quote))
+    assert baseline == (), "pick a quote whose template rendering is already clean"
+
+    for clause in (
+        f"This quotation is valid for {days} days from the date of issue.",
+        f"Pricing is firm for {days} days from this quotation date.",
+    ):
+        findings = audit_document(quote, rendered(quote) + f"\n{clause}\n")
+        assert codes(findings) == {"validity_period_stated"}, f"{clause!r}: {findings}"
+
+
+def test_the_validity_check_does_not_flag_a_shelf_life_a_supplier_guarantees(
+    plan: tuple[GroundTruthQuote, ...],
+) -> None:
+    """A check that rejects a fact the record *does* state is worse than a gap.
+
+    The ladder would burn a retry and then a template fallback on a document that
+    was correct, so the vocabulary is three words and not every way of saying it.
+    "Guaranteed for 36 months" is how a supplier states a shelf life; a committed
+    document says it, and it is not a validity period.
+    """
+    quote, line = next(
+        (truth, line)
+        for truth in plan
+        for line in truth.lines
+        if line.shelf_life_months is not None and not audit_document(truth, rendered(truth))
+    )
+    assert line.shelf_life_months is not None
+    stated = (
+        rendered(quote) + f"\nThis product is guaranteed for {line.shelf_life_months} months.\n"
+    )
+    assert audit_document(quote, stated) == ()
+
+
+# -------------------------------------------------- the document as delivered
+
+
+def test_a_header_shaped_letterhead_survives_the_mail_envelope(
+    plan: tuple[GroundTruthQuote, ...],
+) -> None:
+    """The defect that cost four documents their quotation reference.
+
+    RFC 5322 ends a header block at a blank line and nowhere else. ``to_email_bytes``
+    emitted none, so a body opening "From: ... / Reference: ... / Date: ..." — which
+    is how a model writes a letterhead, and how none of the Wave 2 templates wrote
+    one — was read as five more headers and never reached the payload. The value
+    was in the file and absent from everything downstream, and the render-time
+    audit, which read the prose rather than the delivery, could not see it.
+    """
+    quote = next(truth for truth in plan if truth.source_type is SourceType.EMAIL)
+    letterhead = (
+        f"From: {quote.supplier_name}\n"
+        f"To: {BUYER_NAME}\n"
+        f"Reference: {quote.quote_ref}\n"
+        f"Date: {quote.issued_at.date().isoformat()}\n"
+        "\n"
+    )
+    body = letterhead + rendered(quote)
+
+    delivered = delivered_text(quote, body)
+    assert f"Reference: {quote.quote_ref}" in delivered
+    assert delivered == body, "the envelope took a bite out of the document"
+    assert parse_email(to_email_bytes(quote, body).decode("utf-8")).body.startswith("From:")
+
+
+def test_the_delivered_text_of_a_pdf_is_what_pdfplumber_reads(
+    plan: tuple[GroundTruthQuote, ...],
+) -> None:
+    """The other container, and the reason the audit pays for the round trip.
+
+    A PDF is text drawn on a page; what an extractor gets back is whatever the
+    page yields, not the string that was drawn. Auditing the string would be
+    auditing the intention.
+    """
+    quote = next(truth for truth in plan if truth.source_type is SourceType.PDF)
+    body = rendered(quote)
+    with pdfplumber.open(BytesIO(to_pdf_bytes(quote, body))) as pdf:
+        expected = "\n".join(page.extract_text() or "" for page in pdf.pages)
+    assert delivered_text(quote, body) == expected
+    assert audit_delivered(quote, body) == audit_document(quote, expected)
+
+
 def test_non_ascii_is_caught(plan: tuple[GroundTruthQuote, ...]) -> None:
     repaired = rendered(plan[0]).replace("Attn:", "Attn—")
     assert "non_ascii" in codes(audit_document(plan[0], repaired))
@@ -507,12 +788,14 @@ def test_an_empty_document_is_caught(plan: tuple[GroundTruthQuote, ...]) -> None
 
 
 def test_a_faithful_document_is_accepted(plan: tuple[GroundTruthQuote, ...]) -> None:
-    """The audit has to pass something, or every test above is trivially green."""
-    clean = [
-        truth
-        for truth in plan
-        if not audit_document(truth, rendered(truth).replace(TEMPLATE_VALIDITY_CLAUSE, ""))
-    ]
+    """The audit has to pass something, or every test above is trivially green.
+
+    The template rendering is that something, unmodified: since the closing line
+    stopped stating a validity period, every one of the 120 template renderings
+    audits clean as written. It is also the fallback the ladder drops to, so a
+    template rendering the audit rejects would be a floor with a hole in it.
+    """
+    clean = [truth for truth in plan if not audit_document(truth, rendered(truth))]
     assert len(clean) == len(plan), f"{len(plan) - len(clean)} faithful documents were rejected"
 
 
@@ -522,8 +805,6 @@ def test_a_faithful_document_is_accepted(plan: tuple[GroundTruthQuote, ...]) -> 
 def test_the_generation_prompt_is_a_typesetting_brief_not_an_authoring_one(
     plan: tuple[GroundTruthQuote, ...],
 ) -> None:
-    from titrate.simulation.rendering import GENERATION_SYSTEM_PROMPT
-
     lowered = GENERATION_SYSTEM_PROMPT.lower()
     for phrase in (
         "typesetter",
@@ -657,7 +938,7 @@ async def test_a_clean_first_attempt_is_kept_and_costs_one_call(
     plan: tuple[GroundTruthQuote, ...],
 ) -> None:
     quote = plan[0]
-    faithful = rendered(quote).replace(TEMPLATE_VALIDITY_CLAUSE, "")
+    faithful = rendered(quote)
     client = _ScriptedClient({1: faithful})
     renderer = AuditedProseRenderer(client)
 
@@ -670,7 +951,7 @@ async def test_a_clean_first_attempt_is_kept_and_costs_one_call(
 
 async def test_a_repaired_first_attempt_is_re_asked(plan: tuple[GroundTruthQuote, ...]) -> None:
     quote = plan[0]
-    faithful = rendered(quote).replace(TEMPLATE_VALIDITY_CLAUSE, "")
+    faithful = rendered(quote)
     client = _ScriptedClient({1: faithful + "\nOrder total: 999999.99\n", 2: faithful})
     renderer = AuditedProseRenderer(client)
 
@@ -708,7 +989,7 @@ async def test_the_escalation_is_deterministic(plan: tuple[GroundTruthQuote, ...
     renderer each time so no state carries over.
     """
     quote = plan[3]
-    faithful = rendered(quote).replace(TEMPLATE_VALIDITY_CLAUSE, "")
+    faithful = rendered(quote)
     scripted = {1: faithful + "\nSubtotal 4242.42\n", 2: faithful}
 
     outputs = []

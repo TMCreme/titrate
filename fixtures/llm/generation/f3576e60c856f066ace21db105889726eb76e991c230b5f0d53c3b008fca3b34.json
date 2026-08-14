@@ -1,0 +1,56 @@
+{
+  "hash": "f3576e60c856f066ace21db105889726eb76e991c230b5f0d53c3b008fca3b34",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Zhenhai Sunrise Pharmaceutical Company, China <intl@zhenhai-sunrise.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: ZSP-26-3353\nDate: 27 January 2026\nLayout: tabular\nDelivered as: email\nCurrency: USD\nIncoterm: DAP\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: ephedriine sulfate\n    strength: 30 mg/ml\n    dosage form: injection\n    pack size: 5\n    quantity: 250\n    unit price: USD 8.42\n    shelf life: 30 months\n    lead time: 14 days\n  Item 2:\n    product name as written: ppyridostigmine bromide\n    strength: 60 mg\n    dosage form: tablet\n    pack size: 10\n    quantity: 10,000\n    unit price: USD 0.4634\n    shelf life: 30 months\n    lead time: 30 days\n  Item 3:\n    product name as written: fludrocortisone acetate\n    strength: 100 mcg\n    dosage form: tablet\n    pack size: 1000\n    quantity: 500,000\n    unit price: USD 0.2337\n    shelf life: 36 months\n    lead time: 21 days\n  Item 4:\n    product name as written: Dormicum\n    strength: 5 mg/ml\n    dosage form: injection\n    pack size: 10\n    quantity: 1,000\n    unit price: USD 0.7750\n    shelf life: 36 months\n    lead time: 28 days\n  Item 5:\n    product name as written: Nurofen\n    strength: 200 mg\n    dosage form: tablet\n    pack size: 500\n    quantity: 1,250,000\n    unit price: USD 0.0109\n    shelf life: 30 months\n    lead time: 120 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 472,
+      "cost_usd": "0.003600",
+      "latency_ms": 3712,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1240,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "ZHENHAI SUNRISE PHARMACEUTICAL COMPANY\nPharmaceutical Export Division\nintl@zhenhai-sunrise.example\n\nTO: Axmed Procurement\nprocurement@axmed.example\n\nQUOTATION REFERENCE: ZSP-26-3353\nDATE: 27 January 2026\n\nDear Valued Customer,\n\nThank you for your inquiry. We are pleased to submit our quotation for the\nfollowing pharmaceutical products, available for immediate consideration.\n\nAll prices quoted below are valid on DAP incoterm basis.\n\nPRODUCT QUOTATION\n\nItem | Product Name            | Strength      | Form      | Pack | Qty\n-----|-------------------------|---------------|-----------|------|----------\n1    | ephedriine sulfate      | 30 mg/ml      | injection | 5    | 250\n2    | ppyridostigmine bromide | 60 mg         | tablet    | 10   | 10,000\n3    | fludrocortisone acetate | 100 mcg       | tablet    | 1000 | 500,000\n4    | Dormicum                | 5 mg/ml       | injection | 10   | 1,000\n5    | Nurofen                 | 200 mg        | tablet    | 500  | 1,250,000\n\nPRICING AND DELIVERY\n\nItem | Unit Price    | Shelf Life  | Lead Time\n-----|---------------|-------------|----------\n1    | USD 8.42      | 30 months   | 14 days\n2    | USD 0.4634    | 30 months   | 30 days\n3    | USD 0.2337    | 36 months   | 21 days\n4    | USD 0.7750    | 36 months   | 28 days\n5    | USD 0.0109    | 30 months   | 120 days\n\nWe trust these terms are agreeable and look forward to your prompt response.\n\nBest regards,\n\nZHENHAI SUNRISE PHARMACEUTICAL COMPANY\nInternational Sales Team",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RPNSAGPTHf32Wwt85r",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1240,
+        "output_tokens": 472,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "ZHENHAI SUNRISE PHARMACEUTICAL COMPANY\nPharmaceutical Export Division\nintl@zhenhai-sunrise.example\n\nTO: Axmed Procurement\nprocurement@axmed.example\n\nQUOTATION REFERENCE: ZSP-26-3353\nDATE: 27 January 2026\n\nDear Valued Customer,\n\nThank you for your inquiry. We are pleased to submit our quotation for the\nfollowing pharmaceutical products, available for immediate consideration.\n\nAll prices quoted below are valid on DAP incoterm basis.\n\nPRODUCT QUOTATION\n\nItem | Product Name            | Strength      | Form      | Pack | Qty\n-----|-------------------------|---------------|-----------|------|----------\n1    | ephedriine sulfate      | 30 mg/ml      | injection | 5    | 250\n2    | ppyridostigmine bromide | 60 mg         | tablet    | 10   | 10,000\n3    | fludrocortisone acetate | 100 mcg       | tablet    | 1000 | 500,000\n4    | Dormicum                | 5 mg/ml       | injection | 10   | 1,000\n5    | Nurofen                 | 200 mg        | tablet    | 500  | 1,250,000\n\nPRICING AND DELIVERY\n\nItem | Unit Price    | Shelf Life  | Lead Time\n-----|---------------|-------------|----------\n1    | USD 8.42      | 30 months   | 14 days\n2    | USD 0.4634    | 30 months   | 30 days\n3    | USD 0.2337    | 36 months   | 21 days\n4    | USD 0.7750    | 36 months   | 28 days\n5    | USD 0.0109    | 30 months   | 120 days\n\nWe trust these terms are agreeable and look forward to your prompt response.\n\nBest regards,\n\nZHENHAI SUNRISE PHARMACEUTICAL COMPANY\nInternational Sales Team"
+  }
+}

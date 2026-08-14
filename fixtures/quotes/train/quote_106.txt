@@ -3,27 +3,51 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation AIS-26-2107
 Date: Sat, 17 Jan 2026 04:00:00 +0000
 Content-Type: text/plain; charset=utf-8
-Anatolia Ilac Sanayi AS
+
+From: Anatolia Ilac Sanayi AS
+Turkiye
 ihracat@anatolia-ilac.example
 
-Our quotation reference AIS-26-2107, dated 17 January 2026.
+To: Axmed Procurement
+procurement@axmed.example
 
-Dear Colleague,
+Subject: Quotation AIS-26-2107
 
-Thank you for your enquiry. We are pleased to quote as follows.
+Date: 17 January 2026
 
-Against item spectinomycin hydrochloride 2 g injection we can offer packs of 1, a total
-requirement of 2,500 units, a unit price of USD 0.5083, 60 months remaining shelf life on
-despatch and delivery within 28 days of a firm order.
+Dear Procurement Team,
 
-As to diazeepam 5 mg/ml injection we can offer packs of 1, a total requirement of 500 units,
-a unit price of USD 0.6137, 60 months remaining shelf life on despatch and delivery within
-120 days of a firm order.
+Thank you for your interest in our pharmaceutical products. We are pleased to
+provide the following quotation for your consideration:
 
-All prices are quoted CIF. Amounts are stated in USD.
+QUOTATION DETAILS
 
-This quotation is valid for 30 days from the date of issue.
+Reference: AIS-26-2107
+Terms: CIF
+Currency: USD
 
-Kind regards,
-Export Sales Desk
+LINE ITEMS
+
+spectinomycin hydrochloride, 2 g injection
+
+Pack size 1
+Quantity: 2,500 units
+Unit price: USD 0.5083
+Shelf life: 60 months
+Lead time: 28 days
+
+diazeepam, 5 mg/ml injection
+
+Pack size 1
+Quantity: 500 units
+Unit price: USD 0.6137
+Shelf life: 60 months
+Lead time: 120 days
+
+We look forward to your confirmation and are ready to proceed with delivery
+arrangements at your earliest convenience.
+
+Best regards,
+
 Anatolia Ilac Sanayi AS
+Export Sales Division

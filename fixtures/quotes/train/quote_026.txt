@@ -3,33 +3,61 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation AFL-26-3627
 Date: Tue, 17 Feb 2026 09:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 AMAZONIA FARMACEUTICA LTDA
-Brazil | comercial@amazonia-farma.example
+comercial@amazonia-farma.example
 
-QUOTATION  Ref: AFL-26-3627
-Date: 17 February 2026
-Attn: Axmed Procurement
-Currency: GBP
-Incoterms: DDP
+17 February 2026
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   niufrtimox 120 mg tablet                           20    20,000    GBP 0.2997  36 months   45 days
-2   phenoxymethylpenicillin 250 mg tablet              20     1,000    GBP 0.0136  24 months   21 days
-3   nodansetron hydrochloride 2 mg/ml injection         1     2,500    GBP 0.6466  36 months   21 days
+Axmed Procurement
+procurement@axmed.example
 
-Further to your request for pricing, please find our offer below.
+QUOTATION REFERENCE: AFL-26-3627
 
-Additionally, for deferxamine mesylate 500 mg injection we can offer packs of 10, a total
-requirement of 50,000 units, a unit price of GBP 1.77, 24 months remaining shelf life on
-despatch and delivery within 75 days of a firm order.
+Dear Valued Client,
 
-Additionally, for hydroyxcarbamide 500 mg capsule we can offer packs of 500, a total
-requirement of 10,000 units, a unit price of GBP 0.1831, 24 months remaining shelf life on
-despatch and delivery within 30 days of a firm order.
+Thank you for your inquiry. We are pleased to present our quotation for the
+pharmaceutical items listed below. All prices are quoted DDP and in GBP.
 
-Prices are subject to confirmation at the time of order placement.
+ITEM 1: niufrtimox 120 mg tablet
+Pack size: 20
+Quantity: 20,000
+Unit price: GBP 0.2997
+Shelf life: 36 months
+Lead time: 45 days
+
+ITEM 2: phenoxymethylpenicillin 250 mg tablet
+Pack size: 20
+Quantity: 1,000
+Unit price: GBP 0.0136
+Shelf life: 24 months
+Lead time: 21 days
+
+ITEM 3: nodansetron hydrochloride 2 mg/ml injection
+Pack size: 1
+Quantity: 2,500
+Unit price: GBP 0.6466
+Shelf life: 36 months
+Lead time: 21 days
+
+ITEM 4: deferxamine mesylate 500 mg injection
+Pack size: 10
+Quantity: 50,000
+Unit price: GBP 1.77
+Shelf life: 24 months
+Lead time: 75 days
+
+ITEM 5: hydroyxcarbamide 500 mg capsule
+Pack size: 500
+Quantity: 10,000
+Unit price: GBP 0.1831
+Shelf life: 24 months
+Lead time: 30 days
+
+We look forward to your order confirmation and remain at your complete
+disposal for any further information required.
 
 Best regards,
-Export Sales Desk
+
 Amazonia Farmaceutica Ltda
+Sales Department

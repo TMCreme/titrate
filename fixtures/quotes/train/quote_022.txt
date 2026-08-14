@@ -3,43 +3,52 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation AIS-26-5066
 Date: Fri, 26 Dec 2025 09:00:00 +0000
 Content-Type: text/plain; charset=utf-8
-Anatolia Ilac Sanayi AS
+
+ANATOLIA ILAC SANAYI AS
+Istanbul, Turkey
 ihracat@anatolia-ilac.example
 
-Our quotation reference AIS-26-5066, dated 26 December 2025.
+26 December 2025
 
-Dear Colleague,
+Axmed Procurement
+procurement@axmed.example
 
-Thank you for your enquiry. We are pleased to quote as follows.
+Re: Quotation AIS-26-5066
 
-For ISON 300 mg tablet we can offer packs of 30, a total requirement of 30,000 units, a unit
-price of USD 0.4499, 30 months remaining shelf life on despatch and delivery within 75 days
-of a firm order.
+Dear Valued Customer,
 
-As to QUIN/DIH 300 mg/ml injection we can offer packs of 50, a total requirement of 5,000
-units, a unit price of USD 3.46, 42 months remaining shelf life on despatch and delivery
-within 28 days of a firm order.
+Thank you for your inquiry. We are pleased to submit our quotation for
+the pharmaceutical products detailed below, valid for your review and
+consideration.
 
-As to SURA/SOD 1 g injection we can offer packs of 50, a total requirement of 25,000 units,
-a unit price of USD 0.3133, 48 months remaining shelf life on despatch and delivery within
-45 days of a firm order.
+ISON 300 mg tablet, pack of 30 units. We offer a quantity of 30,000
+packs at USD 0.4499 per pack. Shelf life is 30 months. Lead time is
+75 days. Delivery CIP.
 
-As to METO/HYD 10 mg tablet we can offer packs of 14, a total requirement of 1,400 units, a
-unit price of USD 0.0964, 42 months remaining shelf life on despatch and delivery within 14
-days of a firm order.
+QUIN/DIH 300 mg/ml injection, pack of 50 units. Quantity available:
+5,000 packs. Unit price USD 3.46 per pack. Shelf life is 42 months.
+Lead time is 28 days. Delivery CIP.
 
-As to ethionamide 250 mg tablet we can offer packs of 500, a total requirement of 125,000
-units, a unit price of USD 0.4657, 30 months remaining shelf life on despatch and delivery
-within 30 days of a firm order.
+SURA/SOD 1 g injection, pack of 50 units. We can supply 25,000 packs
+at USD 0.3133 per pack. Shelf life is 48 months. Lead time is 45 days.
+Delivery CIP.
 
-As to VECU/BRO 10 mg injection we can offer packs of 25, a total requirement of 12,500
-units, a unit price of USD 10.59, 60 months remaining shelf life on despatch and delivery
-within 90 days of a firm order.
+METO/HYD 10 mg tablet, pack of 14 units. Quantity: 1,400 packs. Unit
+price USD 0.0964 per pack. Shelf life is 42 months. Lead time is 14
+days. Delivery CIP.
 
-All prices are quoted CIP. Amounts are stated in USD.
+ethionamide 250 mg tablet, pack of 500 units. We offer 125,000 packs
+at USD 0.4657 per pack. Shelf life is 30 months. Lead time is 30 days.
+Delivery CIP.
 
-This quotation is valid for 30 days from the date of issue.
+VECU/BRO 10 mg injection, pack of 25 units. Quantity: 12,500 packs.
+Unit price USD 10.59 per pack. Shelf life is 60 months. Lead time is
+90 days. Delivery CIP.
 
-Kind regards,
-Export Sales Desk
+We look forward to receiving your order. Please contact us should you
+require any additional information or clarification.
+
+Best regards,
+
 Anatolia Ilac Sanayi AS
+Export Sales Team

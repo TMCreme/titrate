@@ -3,43 +3,44 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation MGP-26-9504
 Date: Thu, 25 Dec 2025 01:00:00 +0000
 Content-Type: text/plain; charset=utf-8
-Meridian Generics Private Limited
+
+MERIDIAN GENERICS PRIVATE LIMITED
+Pharmaceutical Suppliers, India
 quotes@meridian-generics.example
 
-Our quotation reference MGP-26-9504, dated 25 December 2025.
+Quotation Reference: MGP-26-9504
+Date: 25 December 2025
 
-Dear Sir or Madam,
+Dear Axmed Procurement,
 
-With reference to your recent enquiry, we submit the following quotation.
+Thank you for your interest in our pharmaceutical products. We are pleased to
+submit the following quotation for your consideration. All prices are quoted
+DAP and in GBP.
 
-For TRAS 440 mg injection we can offer packs of 1, a total requirement of 1,000 units, a
-unit price of GBP 0.4177, 24 months remaining shelf life on despatch and delivery within 14
-days of a firm order.
+QUOTED ITEMS:
 
-As to NEVI 200 mg tablet we can offer packs of 100, a total requirement of 25,000 units, a
-unit price of GBP 0.5187, 60 months remaining shelf life on despatch and delivery within 90
-days of a firm order.
+1. TRAS 440 mg injection, pack size 1. Quantity: 1,000 units at GBP 0.4177 per
+unit. Shelf life: 24 months. Lead time: 14 days.
 
-As to amodiaquine hydrochloride 200 mg tablet we can offer packs of 28, a total requirement
-of 70,000 units, a unit price of GBP 0.0267, 24 months remaining shelf life on despatch and
-delivery within 275 days of a firm order.
+2. NEVI 200 mg tablet, pack size 100. Quantity: 25,000 packs at GBP 0.5187 per
+pack. Shelf life: 60 months. Lead time: 90 days.
 
-As to chloroquine phosphate 150 mg tablet we can offer packs of 100, a total requirement of
-250,000 units, a unit price of GBP 0.3461, 36 months remaining shelf life on despatch and
-delivery within 45 days of a firm order.
+3. amodiaquine hydrochloride 200 mg tablet, pack size 28. Quantity: 70,000
+packs at GBP 0.0267 per pack. Shelf life: 24 months. Lead time: 275 days.
 
-As to aspirin 75 mg tablet we can offer packs of 28, a total requirement of 28,000 units, a
-unit price of GBP 0.4095, 42 months remaining shelf life on despatch and delivery within 30
-days of a firm order.
+4. chloroquine phosphate 150 mg tablet, pack size 100. Quantity: 250,000 packs
+at GBP 0.3461 per pack. Shelf life: 36 months. Lead time: 45 days.
 
-As to miconazole nitrate 2 % cream we can offer packs of 6, a total requirement of 6,000
-units, a unit price of GBP 0.4459, 36 months remaining shelf life on despatch and delivery
-within 14 days of a firm order.
+5. aspirin 75 mg tablet, pack size 28. Quantity: 28,000 packs at GBP 0.4095
+per pack. Shelf life: 42 months. Lead time: 30 days.
 
-All prices are quoted DAP. Amounts are stated in GBP.
+6. miconazole nitrate 2 % cream, pack size 6. Quantity: 6,000 packs at
+GBP 0.4459 per pack. Shelf life: 36 months. Lead time: 14 days.
 
-Please confirm by return so that we may reserve production capacity.
+We confirm our commitment to supply quality products and look forward to
+your confirmation.
 
-With best regards,
-Export Sales Desk
+Yours sincerely,
+
 Meridian Generics Private Limited
+Pharmaceutical Procurement Division

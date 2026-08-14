@@ -55,7 +55,10 @@ if str(REPO_ROOT / "src") not in sys.path:
     # Run straight from a checkout, without an editable install.
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from pydantic import BaseModel  # noqa: E402
+
 from titrate.domain.schemas import QuoteDocument  # noqa: E402
+from titrate.enrichment.extraction.schema import RawExtraction  # noqa: E402
 from titrate.enrichment.extraction.service import ExtractionOutcome, ExtractionService  # noqa: E402
 from titrate.enrichment.ingestion.service import ingest  # noqa: E402
 from titrate.infra.config import load_settings  # noqa: E402
@@ -150,6 +153,54 @@ class ReplayOrRecord:
         raise AssertionError("extraction never calls text(); this would be a silent cost")
 
 
+class SchemaTooComplexError(RuntimeError):
+    """Raised by :func:`preflight_schema` before any call is dispatched."""
+
+
+def preflight_schema(schema: type[BaseModel] = RawExtraction) -> None:
+    """Refuse to start a pass whose schema the provider will reject.
+
+    ``claude-opus-5`` answers a schema it cannot compile with
+    ``400 invalid_request_error: Schema is too complex`` — and it answers it on
+    the *first* call, which is the best case only by luck. The check is free and
+    offline, so it runs before the split is even loaded.
+
+    Optionality is the cost driver, not size: a property absent from ``required``
+    may appear anywhere or not at all, so the constrained decoder has to admit
+    every subset of every ordering. Verified against the live API — the identical
+    schema with its descriptions kept verbatim compiles once every field is
+    required-and-nullable.
+    """
+    from anthropic.lib._parse._transform import transform_schema
+    from pydantic import TypeAdapter
+
+    offenders: list[str] = []
+
+    def walk(node: Any, path: str) -> None:
+        if isinstance(node, dict):
+            if node.get("type") == "object" and "properties" in node:
+                optional = set(node["properties"]) - set(node.get("required", ()))
+                if optional:
+                    offenders.append(f"{path or '/'}: {sorted(optional)}")
+            for key, value in node.items():
+                walk(value, f"{path}/{key}")
+        elif isinstance(node, list):
+            for index, value in enumerate(node):
+                walk(value, f"{path}/{index}")
+
+    walk(transform_schema(TypeAdapter(schema).json_schema()), "")
+
+    if offenders:
+        raise SchemaTooComplexError(
+            f"{schema.__name__} leaves properties out of `required`, which the "
+            "structured-output API rejects as too complex before generating a "
+            "token. Nothing was dispatched and nothing was spent.\n  "
+            + "\n  ".join(offenders)
+            + "\nMake each field required-and-nullable (drop the default, keep "
+            "the `| None`): absent and null already mean the same thing here."
+        )
+
+
 def load_split(split: str) -> tuple[dict[str, Any], ...]:
     """The manifest records for one split, in a stable order."""
     manifest = json.loads((CORPUS_ROOT / "manifest.json").read_text(encoding="utf-8"))
@@ -202,6 +253,15 @@ def build_parser() -> argparse.ArgumentParser:
 async def run(argv: Sequence[str] | None = None, *, stdout: TextIO | None = None) -> int:
     args = build_parser().parse_args(argv)
     out = stdout if stdout is not None else sys.stdout
+
+    # Free, offline, and first: a schema the provider refuses fails every call
+    # of the pass, and finding that out on call one is luck rather than design.
+    if not args.replay_only:
+        try:
+            preflight_schema()
+        except SchemaTooComplexError as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
 
     quotes = load_split(args.split)[args.offset :]
     if args.limit is not None:

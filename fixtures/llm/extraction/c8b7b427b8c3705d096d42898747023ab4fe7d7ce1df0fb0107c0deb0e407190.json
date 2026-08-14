@@ -1,0 +1,532 @@
+{
+  "hash": "c8b7b427b8c3705d096d42898747023ab4fe7d7ce1df0fb0107c0deb0e407190",
+  "request": {
+    "effort": "low",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "extraction",
+    "schema_name": "RawExtraction",
+    "system": "You read supplier quotations for pharmaceutical products and return their contents as structured data.\n\nExtract only what the document literally says. You are transcribing, not interpreting: if the page does not state a value, the field is null. Do not supply a value because it is typical, because another line has it, because the supplier's other products carry it, or because the field looks incomplete without it. An absent field is a fact this system acts on — it is what the buyer asks the supplier for next — and a plausible value put in its place is indistinguishable from a real one, so it is never discovered.\n\nFor every field you fill in, add a provenance entry saying how you got it:\n\n- verbatim - the value is on the page exactly as you report it.\n- normalised - the page states this value, written differently: '35,000' reported as 35000, 'Tabs' reported as 'Tabs' is verbatim but '12 weeks' reported as 84 days is normalised.\n- inferred - you worked it out from something other than a direct statement of this field.\n\nReport provenance honestly, including when it is 'inferred'. These labels are scored: they decide how much a downstream reader trusts each number, and a value labelled 'verbatim' is treated as certain.\n\nCopy the supplier's own wording. Misspelled and abbreviated product names are resolved later against a catalogue, so 'Paracetomol' stays 'Paracetomol' and 'AMOX/CLAV' stays 'AMOX/CLAV'. Do not translate a brand name into its active ingredient. Leave dosage form, incoterm and pack size in the words the document uses; code maps them afterwards.\n\nNumbers are copied digit for digit, with no rounding and no arithmetic. Prices and strengths are strings so that '0.6388' survives exactly. A price that looks too high or too low for the product is still the price the supplier quoted.\n\nReturn one entry in 'lines' per quoted line item, in the order they appear. Rows that are not line items - totals, subtotals, headers, notes - are not lines.",
+    "user": "[source: pdf, pages: 1]\n--- BEGIN DOCUMENT ---\n[[ page 1 of 1 ]]\nMERIDIAN GENERICS PRIVATE LIMITED\nIndia | quotes@meridian-generics.example\nQUOTATION Ref: MGP-26-3092\nDate: 13 January 2026\nAttn: Axmed Procurement\nCurrency: USD\nIncoterms: CFR\n# Description Pack Quantity Unit price Shelf life Lead time\n--- ---------------------------------------------- ------ --------- ------------- ---------- ---------\n1 Herceptin 440 mg 5 250 42 months 30 days\n2 metoclopramide hydrochloride 10 mg tablet 20 1,000 USD 0.0724 36 months 120 days\n3 risperidon 2 mg tablet 20 400 USD 0.3679 24 months 60 days\nThis quotation remains open until we advise otherwise.\nKind regards,\nExport Sales Desk\nMeridian Generics Private Limited\n--- END DOCUMENT ---\nExtract this quotation."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 1399,
+      "cost_usd": "0.055365",
+      "latency_ms": 13023,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 4078,
+      "purpose": "extraction"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "signature": "CAIS9QIKhwEIEBgCKkDbBsTx1/XGl4Qp4bWqj360AE74+s+Ki0MnN5wnJ+vuOV7HiJ0z8xHQqjgXqkZGZg//htRxBjOlWNWmmZb+OiEPMg1jbGF1ZGUtb3B1cy01OAFCCHRoaW5raW5nWiRhY2Q3MjY4YS01ZGJhLTRmYjgtYTAzYS01MWY1NDYzYjU2NGYSDNt6+snpRyyNUApnrBoMiSFOI4jq1uIhem4AIjA6baH1mltXNV9zhv9nOUs4JB1IIt07LH7Xm0f6f7uH5c/caKS+qWx/L9eNDZyl2PsqmgFdxj0jpkqXu0e7Ff49XncwFEYkmR0u6j9zp3yXtmh0Gt0YmVHdptLqrXeFfO+NoNg5GKP4VlL19Xn7cm2yBlR3KyhDv40PCAC+BXWtwpeISiap/2xRmoRJr9mBxt8IktHeqNXBr4ZuolyT9wRPZ9eKTI2h6GnyZRa4bnkHchMeL8lEjSa9kXQc2Daof3GvcW6p/OjyHy5ywUv4GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "parsed_output": {
+            "currency": "USD",
+            "lines": [
+              {
+                "currency": null,
+                "dosage_form": null,
+                "incoterm": "CFR",
+                "inn": null,
+                "lead_time_days": 30,
+                "line_no": 1,
+                "pack_size": "5",
+                "product_text": "Herceptin 440 mg",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "inferred",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 250,
+                "shelf_life_months": 42,
+                "strength_unit": "mg",
+                "strength_value": "440",
+                "unit_price": null
+              },
+              {
+                "currency": "USD",
+                "dosage_form": "tablet",
+                "incoterm": "CFR",
+                "inn": "metoclopramide hydrochloride",
+                "lead_time_days": 120,
+                "line_no": 2,
+                "pack_size": "20",
+                "product_text": "metoclopramide hydrochloride 10 mg tablet",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "inferred",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 1000,
+                "shelf_life_months": 36,
+                "strength_unit": "mg",
+                "strength_value": "10",
+                "unit_price": "0.0724"
+              },
+              {
+                "currency": "USD",
+                "dosage_form": "tablet",
+                "incoterm": "CFR",
+                "inn": "risperidon",
+                "lead_time_days": 60,
+                "line_no": 3,
+                "pack_size": "20",
+                "product_text": "risperidon 2 mg tablet",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "inferred",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 400,
+                "shelf_life_months": 24,
+                "strength_unit": "mg",
+                "strength_value": "2",
+                "unit_price": "0.3679"
+              }
+            ],
+            "provenance": [
+              {
+                "field": "supplier_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "quote_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "currency",
+                "provenance": "verbatim",
+                "span": null
+              }
+            ],
+            "quote_ref": "MGP-26-3092",
+            "supplier_ref": "MERIDIAN GENERICS PRIVATE LIMITED"
+          },
+          "text": "{\"supplier_ref\":\"MERIDIAN GENERICS PRIVATE LIMITED\",\"quote_ref\":\"MGP-26-3092\",\"currency\":\"USD\",\"provenance\":[{\"field\":\"supplier_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quote_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null}],\"lines\":[{\"line_no\":1,\"product_text\":\"Herceptin 440 mg\",\"inn\":null,\"strength_value\":\"440\",\"strength_unit\":\"mg\",\"dosage_form\":null,\"pack_size\":\"5\",\"quantity\":250,\"unit_price\":null,\"currency\":null,\"incoterm\":\"CFR\",\"lead_time_days\":30,\"shelf_life_months\":42,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"inferred\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":2,\"product_text\":\"metoclopramide hydrochloride 10 mg tablet\",\"inn\":\"metoclopramide hydrochloride\",\"strength_value\":\"10\",\"strength_unit\":\"mg\",\"dosage_form\":\"tablet\",\"pack_size\":\"20\",\"quantity\":1000,\"unit_price\":\"0.0724\",\"currency\":\"USD\",\"incoterm\":\"CFR\",\"lead_time_days\":120,\"shelf_life_months\":36,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"inferred\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":3,\"product_text\":\"risperidon 2 mg tablet\",\"inn\":\"risperidon\",\"strength_value\":\"2\",\"strength_unit\":\"mg\",\"dosage_form\":\"tablet\",\"pack_size\":\"20\",\"quantity\":400,\"unit_price\":\"0.3679\",\"currency\":\"USD\",\"incoterm\":\"CFR\",\"lead_time_days\":60,\"shelf_life_months\":24,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"inferred\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2jK6frz6cUC15oY5WY3",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 4078,
+        "output_tokens": 1399,
+        "output_tokens_details": {
+          "thinking_tokens": 70
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "currency": "USD",
+      "lines": [
+        {
+          "currency": null,
+          "dosage_form": null,
+          "incoterm": "CFR",
+          "inn": null,
+          "lead_time_days": 30,
+          "line_no": 1,
+          "pack_size": "5",
+          "product_text": "Herceptin 440 mg",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "inferred",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 250,
+          "shelf_life_months": 42,
+          "strength_unit": "mg",
+          "strength_value": "440",
+          "unit_price": null
+        },
+        {
+          "currency": "USD",
+          "dosage_form": "tablet",
+          "incoterm": "CFR",
+          "inn": "metoclopramide hydrochloride",
+          "lead_time_days": 120,
+          "line_no": 2,
+          "pack_size": "20",
+          "product_text": "metoclopramide hydrochloride 10 mg tablet",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "inferred",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 1000,
+          "shelf_life_months": 36,
+          "strength_unit": "mg",
+          "strength_value": "10",
+          "unit_price": "0.0724"
+        },
+        {
+          "currency": "USD",
+          "dosage_form": "tablet",
+          "incoterm": "CFR",
+          "inn": "risperidon",
+          "lead_time_days": 60,
+          "line_no": 3,
+          "pack_size": "20",
+          "product_text": "risperidon 2 mg tablet",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "inferred",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 400,
+          "shelf_life_months": 24,
+          "strength_unit": "mg",
+          "strength_value": "2",
+          "unit_price": "0.3679"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "supplier_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "quote_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "currency",
+          "provenance": "verbatim",
+          "span": null
+        }
+      ],
+      "quote_ref": "MGP-26-3092",
+      "supplier_ref": "MERIDIAN GENERICS PRIVATE LIMITED"
+    }
+  }
+}

@@ -3,27 +3,38 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation AFL-26-2357
 Date: Wed, 11 Feb 2026 09:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
+Subject: Quotation AFL-26-2357 - Pharmaceutical Supply
+
+Dear Axmed Procurement,
+
+Thank you for your inquiry. Please find our quotation below for the
+items requested, valid as presented.
+
+QUOTATION DETAILS
+
+Reference: AFL-26-2357
+Date: 11 February 2026
+Incoterm: DDP
+
+LINE ITEMS
+
+We can supply katamine hydrochloride 50 mg/ml injection in packs of
+100 units. Our price is 0.3840 per pack. We have capacity for an
+immediate order of 2,000 packs, with a lead time of 14 days and shelf
+life of 36 months.
+
+We also offer linezolid 600 mg tablet in packs of 20 units at 0.1009
+per pack. We can dispatch up to 5,000 packs with a lead time of 28
+days and shelf life of 36 months.
+
+All prices are quoted on a DDP basis. Please confirm your requirements
+at your earliest convenience so we may proceed with scheduling.
+
+We look forward to your response.
+
+Best regards,
+
 Amazonia Farmaceutica Ltda
 comercial@amazonia-farma.example
-
-Our quotation reference AFL-26-2357, dated 11 February 2026.
-
-Dear Sir or Madam,
-
-With reference to your recent enquiry, we submit the following quotation.
-
-For katamine hydrochloride 50 mg/ml injection we can offer packs of 100, a total requirement
-of 2,000 units, a unit price of 0.3840, 36 months remaining shelf life on despatch and
-delivery within 14 days of a firm order.
-
-As to linezolid 600 mg tablet we can offer packs of 20, a total requirement of 5,000 units,
-a unit price of 0.1009, 36 months remaining shelf life on despatch and delivery within 28
-days of a firm order.
-
-All prices are quoted DDP.
-
-Please confirm by return so that we may reserve production capacity.
-
-With best regards,
-Export Sales Desk
-Amazonia Farmaceutica Ltda
+Brazil

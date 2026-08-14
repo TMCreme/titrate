@@ -1,4 +1,35 @@
 {
-  "entries": {},
+  "entries": {
+    "extraction": {
+      "claude-opus-5": {
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "calls": 95,
+        "completion_tokens": 153894,
+        "cost_usd": "5.882960",
+        "prompt_tokens": 407122
+      }
+    },
+    "extraction_repair": {
+      "claude-opus-5": {
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "calls": 1,
+        "completion_tokens": 933,
+        "cost_usd": "0.050100",
+        "prompt_tokens": 5355
+      }
+    },
+    "generation": {
+      "claude-haiku-4-5": {
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "calls": 133,
+        "completion_tokens": 49973,
+        "cost_usd": "0.401055",
+        "prompt_tokens": 151190
+      }
+    }
+  },
   "version": 1
 }

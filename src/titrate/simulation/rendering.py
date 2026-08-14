@@ -49,9 +49,11 @@ from enum import StrEnum
 from io import BytesIO
 from typing import TYPE_CHECKING, Final, Protocol
 
+import pdfplumber
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
+from titrate.domain.enums import SourceType
 from titrate.infra.llm.base import Effort, LLMClient, ModelCall
 
 if TYPE_CHECKING:  # pragma: no cover - import cycle broken on purpose
@@ -73,9 +75,11 @@ __all__ = [
     "QuoteRenderer",
     "RenderedDocument",
     "TemplateRenderer",
+    "audit_delivered",
     "audit_document",
     "build_generation_prompt",
     "clean_prose",
+    "delivered_text",
     "to_email_bytes",
     "to_pdf_bytes",
 ]
@@ -278,8 +282,16 @@ _INTROS: tuple[str, ...] = (
     "With reference to your recent enquiry, we submit the following quotation.",
 )
 
+# No closing states a duration. The Wave 2 wording — "valid for 30 days from the
+# date of issue" — stated a number of days no ground-truth record carries, so an
+# extractor reading "30 days" off such a document had no way to know it was not a
+# lead time, and any `lead_time_days` recall number measured over the corpus
+# carried that contamination. The replacement says the same commercial thing with
+# no numeral in it. Kept at three entries because the wording is selected by
+# ``truth.style % len(_CLOSINGS)``: dropping one would reshuffle the closing of
+# every document rather than fix the one that was wrong.
 _CLOSINGS: tuple[str, ...] = (
-    "This quotation is valid for 30 days from the date of issue.",
+    "This quotation remains open until we advise otherwise.",
     "Prices are subject to confirmation at the time of order placement.",
     "Please confirm by return so that we may reserve production capacity.",
 )
@@ -528,6 +540,25 @@ _NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _MONTHS = re.compile(r"(\d[\d,]*)\s*months?\b", re.IGNORECASE)
 _DAYS = re.compile(r"(\d[\d,]*)\s*days?\b", re.IGNORECASE)
 
+# How long the *offer* stands — "valid for 30 days", "pricing is firm for 30
+# days". No ground-truth record carries such a field, and the closed-set check
+# below cannot see one whose number happens to equal some line's lead time, which
+# is precisely the case that does the damage: an extractor has no way to tell that
+# duration from a delivery time, so it lands in `lead_time_days` and the recall
+# number for that field becomes a figure nobody can explain. The system prompt
+# already forbids a validity period; this is the check that enforces it.
+# ``[^.]`` bounds the window at the sentence, so "delivery within 90 days of a
+# firm order." cannot pull the next sentence's duration in behind "firm". The
+# vocabulary is deliberately three words rather than every way of saying it:
+# "guaranteed for 36 months" is how a supplier states a shelf life it really does
+# carry, and a check that flags a fact the record does state is worse than one
+# that misses a wording, because the ladder would burn a retry and then a
+# fallback on a document that was correct.
+_VALIDITY_PERIOD = re.compile(
+    r"\b(?:valid(?:ity)?|firm)\b[^.]{0,40}?\bfor\s+(\d[\d,]*)\s*(?:day|week|month|year)s?\b",
+    re.IGNORECASE,
+)
+
 
 @dataclass(frozen=True)
 class AuditFinding:
@@ -748,7 +779,46 @@ def audit_document(truth: GroundTruthQuote, text: str) -> tuple[AuditFinding, ..
             if value is not None and value not in stated:
                 findings.append(AuditFinding(code, token))
 
+    for match in _VALIDITY_PERIOD.finditer(squeezed):
+        findings.append(AuditFinding("validity_period_stated", match.group(0)))
+
     return tuple(findings)
+
+
+def delivered_text(truth: GroundTruthQuote, body: str) -> str:
+    """Exactly the characters an extractor receives, container round trip included.
+
+    The audit is only worth what its input is worth. A document is not delivered
+    as the prose the model returned; it is delivered as a PDF or as an email, and
+    both containers can lose text on the way — a PDF through the page, an email
+    through the RFC 5322 envelope, whose boundary swallows a letterhead line
+    shaped like a header. Auditing the prose rather than the delivery is how a
+    fact can be present at render time, absent for the extractor, and invisible to
+    the escalation ladder that is supposed to repair exactly that.
+
+    The email split is the same one :mod:`titrate.enrichment.ingestion.email`
+    makes — the first blank line — so this function returns what ingestion will
+    hand the extractor rather than an approximation of it.
+    """
+    if truth.source_type is SourceType.PDF:
+        with pdfplumber.open(BytesIO(to_pdf_bytes(truth, body))) as pdf:
+            return "\n".join(page.extract_text() or "" for page in pdf.pages)
+    raw = to_email_bytes(truth, body).decode("utf-8")
+    _headers, separator, payload = raw.partition("\n\n")
+    return payload if separator else raw
+
+
+def audit_delivered(truth: GroundTruthQuote, body: str) -> tuple[AuditFinding, ...]:
+    """:func:`audit_document` over :func:`delivered_text`. The only audit there is.
+
+    Two audits of different strictness is a defect in itself: the render-time
+    ladder is what decides whether a document is re-asked or falls back to the
+    template, so a check only some later audit makes is a check no document can
+    ever be repaired against. This function is that single ladder-facing entry
+    point, and ``tests/simulation/test_prose_corpus.py`` asserts it agrees with
+    the audit run over the committed bytes, document for document.
+    """
+    return audit_document(truth, delivered_text(truth, body))
 
 
 # ------------------------------------------------------------- the LLM backend
@@ -784,10 +854,12 @@ class LLMRenderer:
 class AuditedProseRenderer:
     """:class:`LLMRenderer` with the audit in the loop and the template as the floor.
 
-    A document that fails :func:`audit_document` is re-asked once with a fixed
-    corrective notice — a different prompt, therefore a different request hash and
-    a genuinely separate fixture rather than a second charge for the same one. A
-    document that fails twice keeps its :class:`TemplateRenderer` rendering.
+    A document that fails :func:`audit_delivered` — the audit over the bytes an
+    extractor will actually read, not over the prose the model returned — is
+    re-asked once with a fixed corrective notice — a different prompt, therefore a
+    different request hash and a genuinely separate fixture rather than a second
+    charge for the same one. A document that fails twice keeps its
+    :class:`TemplateRenderer` rendering.
 
     Every branch is a pure function of the ground-truth record and the recorded
     responses, so replaying the fixtures re-walks the same escalation and lands on
@@ -813,7 +885,8 @@ class AuditedProseRenderer:
         for attempt in range(1, self._attempts + 1):
             document = await self._llm.render_attempt(truth, attempt=attempt)
             calls.extend(document.calls)
-            findings = audit_document(truth, document.text)
+            # The delivered form, not the prose: see `delivered_text`.
+            findings = audit_delivered(truth, document.text)
             self.findings[truth.index] = findings
             if not findings:
                 self.outcomes[truth.index] = f"llm:{attempt}"
@@ -831,6 +904,15 @@ def to_email_bytes(truth: GroundTruthQuote, body: str) -> bytes:
     ``email.utils.format_datetime`` renders the RFC 5322 date from the record's
     own ``issued_at``; nothing here reads a wall clock, because a corpus whose
     bytes depend on when it was generated cannot be regenerated and diffed.
+
+    **The blank line between the headers and the body is load-bearing.** RFC 5322
+    ends a header block at an empty line and nowhere else, so without one every
+    ``Key: value`` line the document opens with is read as another header and
+    disappears from the payload. A template letterhead starts "SUPPLIER NAME" and
+    never noticed; model-written prose opens "From: ... / Reference: ... / Date:
+    ...", and on four documents the quotation reference was the line that
+    vanished — present in the file, absent from everything downstream of
+    :func:`titrate.enrichment.ingestion.email.parse_email`.
     """
     headers = [
         f"From: {truth.supplier_name} <{truth.supplier_email}>",
@@ -838,6 +920,7 @@ def to_email_bytes(truth: GroundTruthQuote, body: str) -> bytes:
         f"Subject: Quotation {truth.quote_ref}",
         f"Date: {format_datetime(truth.issued_at)}",
         "Content-Type: text/plain; charset=utf-8",
+        "",
         "",
     ]
     return ("\n".join(headers) + body).encode("utf-8")

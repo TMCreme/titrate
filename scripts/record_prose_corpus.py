@@ -10,9 +10,12 @@ and after — only the wording of the documents changes.
 Three phases, in order:
 
 * **A — attempt 1** for every quote, concurrently. Each rendering is audited by
-  :func:`~titrate.simulation.rendering.audit_document`, which checks in both
+  :func:`~titrate.simulation.rendering.audit_delivered`, which checks in both
   directions: every fact the record states must appear verbatim, and no number,
-  currency or incoterm that is *not* a fact may appear at all.
+  currency or incoterm that is *not* a fact may appear at all. It audits the
+  document *as delivered* — through the PDF page or past the mail envelope —
+  because that is the only text an extractor ever sees, and it is the same
+  function phase C's ladder uses, so phase A cannot approve what phase C rejects.
 * **B — attempt 2** for whatever failed the audit. A different prompt, so a
   genuinely separate fixture rather than a second charge for the same one.
 * **C — rebuild** the corpus in pure replay through
@@ -64,13 +67,17 @@ from titrate.infra.llm.factory import build_llm_client  # noqa: E402
 from titrate.infra.llm.hashing import request_hash  # noqa: E402
 from titrate.infra.llm.recording import fixture_path  # noqa: E402
 from titrate.infra.llm.replay import ReplayLLMClient  # noqa: E402
-from titrate.simulation.generator import build_corpus, plan_corpus, write_corpus  # noqa: E402
+from titrate.simulation.generator import (  # noqa: E402
+    GroundTruthQuote,
+    build_corpus,
+    plan_corpus,
+    write_corpus,
+)
 from titrate.simulation.rendering import (  # noqa: E402
     AuditedProseRenderer,
     AuditFinding,
-    GroundTruthQuote,
     LLMRenderer,
-    audit_document,
+    audit_delivered,
 )
 
 CONFIG_FILE = REPO_ROOT / "config" / "default.yaml"
@@ -144,6 +151,16 @@ def build_parser() -> argparse.ArgumentParser:
         description=__doc__, formatter_class=argparse.RawTextHelpFormatter
     )
     parser.add_argument("--limit", type=int, default=0, help="only the first N quotes")
+    parser.add_argument(
+        "--only",
+        default="",
+        help=(
+            "comma-separated corpus indices, e.g. --only 50. Phases A and B then "
+            "touch nothing else: a fixture already paid for is never re-bought, and "
+            "re-rendering the other 119 quotes would buy a second copy of a corpus "
+            "that is already on disk."
+        ),
+    )
     parser.add_argument("--concurrency", type=int, default=6)
     parser.add_argument(
         "--write",
@@ -167,6 +184,12 @@ async def run(argv: Sequence[str] | None = None, *, stdout: TextIO | None = None
     renderer = LLMRenderer(client)
 
     quotes = plan_corpus()
+    if args.only:
+        wanted = {int(token) for token in args.only.split(",") if token.strip()}
+        quotes = tuple(quote for quote in quotes if quote.index in wanted)
+        if len(quotes) != len(wanted):
+            print(f"error: no such corpus index in {sorted(wanted)}", file=out)
+            return 2
     if args.limit:
         quotes = quotes[: args.limit]
     semaphore = asyncio.Semaphore(max(1, args.concurrency))
@@ -176,7 +199,10 @@ async def run(argv: Sequence[str] | None = None, *, stdout: TextIO | None = None
     ) -> tuple[GroundTruthQuote, tuple[AuditFinding, ...]]:
         async with semaphore:
             document = await renderer.render_attempt(truth, attempt=number)
-        return truth, audit_document(truth, document.text)
+        # `audit_delivered`, not `audit_document`: the ladder in phase C decides
+        # on the delivered bytes, and a phase A that judged the prose instead
+        # would record a fixture phase C then rejects.
+        return truth, audit_delivered(truth, document.text)
 
     print(f"phase A: attempt 1 over {len(quotes)} quotes", file=out)
     first = await asyncio.gather(*(attempt(quote, 1) for quote in quotes))

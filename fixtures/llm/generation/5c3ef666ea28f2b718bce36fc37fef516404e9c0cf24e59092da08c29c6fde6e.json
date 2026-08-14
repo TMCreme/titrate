@@ -1,0 +1,56 @@
+{
+  "hash": "5c3ef666ea28f2b718bce36fc37fef516404e9c0cf24e59092da08c29c6fde6e",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Meridian Generics Private Limited, India <quotes@meridian-generics.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: MGP-26-2227\nDate: 24 February 2026\nLayout: mixed\nDelivered as: pdf\nCurrency: USD\nIncoterm: CFR\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: ONDA/HYD\n    strength: 2 mg/ml\n    dosage form: injection\n    pack size: 100\n    quantity: 500,000\n    unit price: USD 0.5762\n    shelf life: 30 months\n    lead time: 21 days\n  Item 2:\n    product name as written: spectinomycin hydrochloride\n    strength: 2 g\n    dosage form: injection\n    pack size: 100\n    quantity: 500,000\n    unit price: USD 0.4673\n    shelf life: 48 months\n    lead time: 14 days\n  Item 3:\n    product name as written: testosterone enanthate\n    strength: 200 mg/ml\n    dosage form: injection\n    pack size: 25\n    quantity: 62,500\n    unit price: USD 13.24\n    shelf life: 30 months\n    lead time: 75 days\n  Item 4:\n    product name as written: enalapril maleate\n    strength: 10 mg\n    dosage form: tablet\n    pack size: 1000\n    quantity: 500,000\n    unit price: USD 0.0159\n    shelf life: 42 months\n    lead time: 14 days\n  Item 5:\n    product name as written: fluphenzaine decanoate\n    strength: 25 mg/ml\n    dosage form: injection\n    pack size: 25\n    quantity: 62,500\n    unit price: USD 0.4831\n    shelf life: 36 months\n    lead time: 21 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 457,
+      "cost_usd": "0.003527",
+      "latency_ms": 3210,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1242,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "MERIDIAN GENERICS PRIVATE LIMITED\nquotes@meridian-generics.example\nIndia\n\nQuotation Reference: MGP-26-2227\nDate: 24 February 2026\n\nDear Axmed Procurement,\n\nThank you for your enquiry. We are pleased to submit our quotation for the\npharmaceutical items listed below, all prices in USD and delivered CFR.\n\nPRODUCT SPECIFICATIONS AND PRICING\n\nItem 1: ONDA/HYD, 2 mg/ml injection\nPack size: 100 units\nQuantity: 500,000 packs\nUnit price: USD 0.5762\nShelf life: 30 months\nLead time: 21 days\n\nItem 2: spectinomycin hydrochloride, 2 g injection\nPack size: 100 units\nQuantity: 500,000 packs\nUnit price: USD 0.4673\nShelf life: 48 months\nLead time: 14 days\n\nItem 3: testosterone enanthate, 200 mg/ml injection\nPack size: 25 units\nQuantity: 62,500 packs\nUnit price: USD 13.24\nShelf life: 30 months\nLead time: 75 days\n\nItem 4: enalapril maleate, 10 mg tablet\nPack size: 1000 units\nQuantity: 500,000 packs\nUnit price: USD 0.0159\nShelf life: 42 months\nLead time: 14 days\n\nItem 5: fluphenzaine decanoate, 25 mg/ml injection\nPack size: 25 units\nQuantity: 62,500 packs\nUnit price: USD 0.4831\nShelf life: 36 months\nLead time: 21 days\n\nWe look forward to your confirmation. Please contact us for any further\ndetails.\n\nYours sincerely,\n\nMeridian Generics Private Limited\nSales Department",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RSPcC1p3r2JqV2N6zE",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1242,
+        "output_tokens": 457,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "MERIDIAN GENERICS PRIVATE LIMITED\nquotes@meridian-generics.example\nIndia\n\nQuotation Reference: MGP-26-2227\nDate: 24 February 2026\n\nDear Axmed Procurement,\n\nThank you for your enquiry. We are pleased to submit our quotation for the\npharmaceutical items listed below, all prices in USD and delivered CFR.\n\nPRODUCT SPECIFICATIONS AND PRICING\n\nItem 1: ONDA/HYD, 2 mg/ml injection\nPack size: 100 units\nQuantity: 500,000 packs\nUnit price: USD 0.5762\nShelf life: 30 months\nLead time: 21 days\n\nItem 2: spectinomycin hydrochloride, 2 g injection\nPack size: 100 units\nQuantity: 500,000 packs\nUnit price: USD 0.4673\nShelf life: 48 months\nLead time: 14 days\n\nItem 3: testosterone enanthate, 200 mg/ml injection\nPack size: 25 units\nQuantity: 62,500 packs\nUnit price: USD 13.24\nShelf life: 30 months\nLead time: 75 days\n\nItem 4: enalapril maleate, 10 mg tablet\nPack size: 1000 units\nQuantity: 500,000 packs\nUnit price: USD 0.0159\nShelf life: 42 months\nLead time: 14 days\n\nItem 5: fluphenzaine decanoate, 25 mg/ml injection\nPack size: 25 units\nQuantity: 62,500 packs\nUnit price: USD 0.4831\nShelf life: 36 months\nLead time: 21 days\n\nWe look forward to your confirmation. Please contact us for any further\ndetails.\n\nYours sincerely,\n\nMeridian Generics Private Limited\nSales Department"
+  }
+}

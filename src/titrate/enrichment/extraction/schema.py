@@ -29,6 +29,23 @@ only ``additionalProperties: false``. Provenance is therefore a *list* of typed
 entries whose ``field`` is a closed ``Literal``, which is both accepted and
 self-validating: a name outside the set fails at parse time rather than being
 silently dropped.
+
+**No field carries a default**, and that too is the API rather than taste. A
+field declared ``x: str | None = None`` is omitted from the schema's ``required``
+list, and a property absent from ``required`` may appear anywhere in the object
+or not at all — so the constrained decoder has to admit every subset of every
+ordering. Fourteen such properties on :class:`RawLine`, nested inside an array,
+overflow the provider's grammar budget and ``claude-opus-5`` answers with
+``400 invalid_request_error: Schema is too complex`` before generating a token.
+Dropping the defaults makes every field *required-and-nullable*, which collapses
+that to one fixed sequence and compiles — measured against the live API, with
+these descriptions kept verbatim, so the fix is about ``required`` and not about
+trimming prose. Nothing is lost semantically: absent and ``null`` already both
+meant "the document does not state it", which is what the system prompt asks
+for. The cost is that the model now emits every key on every line, which is
+output tokens; the alternative was a schema no call can use.
+``tests/enrichment/test_extraction.py`` pins this offline, so a future field
+added with a default fails there rather than on the first call of a paid pass.
 """
 
 from __future__ import annotations
@@ -114,7 +131,6 @@ class FieldProvenance(BaseModel):
         )
     )
     span: CharSpan | None = Field(
-        default=None,
         description=(
             "Character offsets of the value in the document, if and only if you "
             "are certain of them. Leave null otherwise — a guessed span is worse "
@@ -129,15 +145,12 @@ class RawLine(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     line_no: int | None = Field(
-        default=None,
         description="The line's number as printed on the document, if it is numbered.",
     )
     product_text: str | None = Field(
-        default=None,
         description="The product description exactly as written, including any misspelling.",
     )
     inn: str | None = Field(
-        default=None,
         description=(
             "The active ingredient name, if the document states one. Do not "
             "translate a brand name into its ingredient — that is a lookup this "
@@ -145,50 +158,39 @@ class RawLine(BaseModel):
         ),
     )
     strength_value: str | None = Field(
-        default=None,
         description="The strength's numeric part, digits as printed, e.g. '500' or '0.5'.",
     )
     strength_unit: str | None = Field(
-        default=None,
         description="The strength's unit as printed, e.g. 'mg', 'mg/5ml', '%', 'IU'.",
     )
     dosage_form: str | None = Field(
-        default=None,
         description="The dosage form in the document's own words, e.g. 'Tabs', 'inj', 'cream'.",
     )
     pack_size: str | None = Field(
-        default=None,
         description=(
             "Units per pack as printed, e.g. '30', '10 x 10', '100s'. Copy the "
             "text; do not multiply it out."
         ),
     )
     quantity: int | None = Field(
-        default=None,
         description="The quantity ordered or offered, as an integer without separators.",
     )
     unit_price: str | None = Field(
-        default=None,
         description="The price per unit, digits as printed, e.g. '0.6388'. No currency symbol.",
     )
     currency: str | None = Field(
-        default=None,
         description="ISO-4217 code for this line's price, if the line or its column states one.",
     )
     incoterm: str | None = Field(
-        default=None,
         description="The delivery term as printed, e.g. 'FOB', 'C&F', 'cost and freight'.",
     )
     lead_time_days: int | None = Field(
-        default=None,
         description="Lead time in days. Convert weeks or months only if the document is explicit.",
     )
     shelf_life_months: int | None = Field(
-        default=None,
         description="Remaining shelf life in months, or the stated shelf life if that is all there is.",  # noqa: E501
     )
     provenance: list[FieldProvenance] = Field(
-        default_factory=list,
         description=(
             "One entry for every field above that you filled in, and no entry for "
             "a field you left null."
@@ -202,24 +204,18 @@ class RawExtraction(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     supplier_ref: str | None = Field(
-        default=None,
         description="The supplier's own name or reference for itself, if the document states it.",
     )
-    quote_ref: str | None = Field(
-        default=None, description="The quotation reference/number, e.g. 'CPP-26-9791'."
-    )
+    quote_ref: str | None = Field(description="The quotation reference/number, e.g. 'CPP-26-9791'.")
     currency: str | None = Field(
-        default=None,
         description="Document-level ISO-4217 currency code, if one is stated for the whole quote.",
     )
     provenance: list[FieldProvenance] = Field(
-        default_factory=list,
         description=(
             "Provenance for the three document-level fields above, one entry each "
             "for those you filled in."
         ),
     )
     lines: list[RawLine] = Field(
-        default_factory=list,
         description="One entry per quoted line item, in the order they appear.",
     )

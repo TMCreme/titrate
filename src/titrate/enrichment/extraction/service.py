@@ -107,6 +107,18 @@ class IngestedDocument(Protocol):
 _MAX_SPAN_CHARS: Final = 200
 
 
+def _nothing_extracted() -> RawExtraction:
+    """An empty ``RawExtraction``, spelled out field by field.
+
+    ``RawExtraction()`` is a validation error: nothing on the extraction schema
+    carries a default, because an optional property is left out of the JSON
+    schema's ``required`` list and enough of those make the schema one the
+    structured-output API refuses to compile (see that module's docstring). The
+    nulls therefore have to be written rather than inferred.
+    """
+    return RawExtraction(supplier_ref=None, quote_ref=None, currency=None, provenance=[], lines=[])
+
+
 @dataclass(frozen=True, slots=True)
 class ExtractionOutcome:
     """Everything one extraction produced, including what it cost and what it doubted."""
@@ -135,7 +147,7 @@ class ExtractionOutcome:
     #: ``(line index or None, field)``. Reported rather than defaulted.
     provenance_gaps: tuple[tuple[int | None, str], ...] = ()
     #: The model output that was kept, for the trace.
-    raw: RawExtraction = field(default_factory=RawExtraction)
+    raw: RawExtraction = field(default_factory=_nothing_extracted)
 
     @property
     def repaired(self) -> bool:

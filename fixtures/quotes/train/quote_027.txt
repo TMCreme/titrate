@@ -3,22 +3,39 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation MGP-26-6676
 Date: Mon, 16 Feb 2026 07:00:00 +0000
 Content-Type: text/plain; charset=utf-8
-MERIDIAN GENERICS PRIVATE LIMITED
-India | quotes@meridian-generics.example
 
-QUOTATION  Ref: MGP-26-6676
+From: Meridian Generics Private Limited
+      India
+      quotes@meridian-generics.example
+
+To:   Axmed Procurement
+      procurement@axmed.example
+
 Date: 16 February 2026
-Attn: Axmed Procurement
-Currency: USD
-Incoterms: DDP
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   fentanyl citrate 50 mcg/ml injection                5       100      USD 2.86  24 months   75 days
-2   amphotericin b 50 mg injection                     25    25,000     USD 13.24  30 months   45 days
+Re:   Quotation MGP-26-6676
 
-Prices are subject to confirmation at the time of order placement.
+Dear Procurement Team,
+
+Thank you for your inquiry. We are pleased to submit our quotation for
+the pharmaceutical items detailed below, all prices DDP to your
+destination.
+
+QUOTATION SUMMARY
+
+Product                  Strength   Form       Pack   Quantity  Unit Price  Shelf Life  Lead
+Time
+fentanyl citrate         50 mcg/ml  injection  5      100       USD 2.86    24 months   75 days
+amphotericin b           50 mg      injection  25     25,000    USD 13.24   30 months   45 days
+
+All items are manufactured under strict cGMP compliance and are ready
+for shipment upon receipt of your purchase order and confirmation of
+payment terms.
+
+We look forward to serving your procurement needs.
 
 Best regards,
-Export Sales Desk
+
 Meridian Generics Private Limited
+Export Sales Desk
+quotes@meridian-generics.example

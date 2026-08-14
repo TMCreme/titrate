@@ -3,26 +3,43 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation ZSP-26-4364
 Date: Tue, 13 Jan 2026 03:00:00 +0000
 Content-Type: text/plain; charset=utf-8
-ZHENHAI SUNRISE PHARMACEUTICAL COMPANY
-China | intl@zhenhai-sunrise.example
 
-QUOTATION  Ref: ZSP-26-4364
+From: Zhenhai Sunrise Pharmaceutical Company
+To: Axmed Procurement
 Date: 13 January 2026
-Attn: Axmed Procurement
-Currency: USD
-Incoterms: CFR
+Reference: ZSP-26-4364
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   niclosamide 500 mg tablet                          28   140,000    USD 0.0088  24 months   14 days
-2   artemether 80 mg/ml injection                       5       250      USD 4.98  24 months   45 days
-3   nifurtimox 120 mg tablet                           60     6,000    USD 0.2269  30 months   28 days
-4   PENT/ISE 300 mg injection                           1     5,000      USD 9.78  24 months   28 days
-5   magnesium sulfaate 500 mg/ml injection              1     5,000    USD 0.7950  42 months   28 days
-6   ceftriaxone sodiom 1 g injection                  100    10,000     USD 10.13  48 months   21 days
+Dear Procurement Team,
 
-Please confirm by return so that we may reserve production capacity.
+Thank you for your inquiry. We are pleased to submit our quotation for the
+following pharmaceutical products, available on CFR terms.
 
-With best regards,
-Export Sales Desk
+QUOTATION SUMMARY
+
+Product                  Strength      Form       Pack  Quantity  Unit Price
+                                                  Size           (USD)
+niclosamide             500 mg        tablet     28    140,000   0.0088
+artemether              80 mg/ml      injection  5     250       4.98
+nifurtimox              120 mg        tablet     60    6,000     0.2269
+PENT/ISE                300 mg        injection  1     5,000     9.78
+magnesium sulfaate      500 mg/ml     injection  1     5,000     0.7950
+ceftriaxone sodiom      1 g           injection  100   10,000    10.13
+
+DELIVERY TERMS
+
+niclosamide: 14 days lead time, 24 months shelf life
+artemether: 45 days lead time, 24 months shelf life
+nifurtimox: 28 days lead time, 30 months shelf life
+PENT/ISE: 28 days lead time, 24 months shelf life
+magnesium sulfaate: 28 days lead time, 42 months shelf life
+ceftriaxone sodiom: 21 days lead time, 48 months shelf life
+
+All prices are quoted in USD and include CFR (Cost and Freight) to your
+designated port. Payment terms and detailed specifications are available upon
+request.
+
+We look forward to your response.
+
+Best regards,
 Zhenhai Sunrise Pharmaceutical Company
+intl@zhenhai-sunrise.example

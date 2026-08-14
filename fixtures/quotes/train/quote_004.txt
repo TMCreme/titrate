@@ -3,39 +3,52 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation ZSP-26-1245
 Date: Tue, 13 Jan 2026 07:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
+From: Zhenhai Sunrise Pharmaceutical Company
+      intl@zhenhai-sunrise.example
+
+To: Axmed Procurement
+    procurement@axmed.example
+
+Date: 13 January 2026
+Reference: ZSP-26-1245
+
+Dear Procurement Team,
+
+Thank you for your inquiry. We are pleased to provide the following
+quotation for pharmaceutical supply, delivered on CPT terms.
+
+QUOTATION DETAILS
+
+We offer the products listed below at the unit prices shown. All items
+are quoted in GBP and subject to the shelf life and delivery schedule
+stated.
+
+Item 1: prednislone 5 mg tablet, pack size 60. Order quantity: 60,000
+packs. Unit price GBP 0.0745 per pack. Shelf life 24 months. Lead time
+30 days.
+
+Item 2: niclosamide 500 mg tablet, pack size 60. Order quantity:
+300,000 packs. Unit price GBP 0.0103 per pack. Shelf life 24 months.
+Lead time 28 days.
+
+Item 3: PROP 10 mg/ml injection, pack size 10. Order quantity: 25,000
+packs. Unit price GBP 1.42 per pack. Shelf life 60 months. Lead time
+14 days.
+
+Item 4: amikacin sulphate 250 mg/ml injection, pack size 100. Order
+quantity: 25,000 packs. Unit price GBP 0.4770 per pack. Shelf life 48
+months. Lead time 90 days.
+
+Item 5: letanoprost 50 mcg/ml drops, pack size 6. Order quantity: 3,000
+packs. Unit price GBP 5.42 per pack. Shelf life 24 months. Lead time
+90 days.
+
+All shipments will be arranged under CPT incoterm. We welcome your
+purchase order and stand ready to proceed with delivery upon receipt of
+your confirmation.
+
+Best regards,
+
 Zhenhai Sunrise Pharmaceutical Company
-intl@zhenhai-sunrise.example
-
-Our quotation reference ZSP-26-1245, dated 13 January 2026.
-
-Dear Colleague,
-
-Thank you for your enquiry. We are pleased to quote as follows.
-
-Regarding prednislone 5 mg tablet we can offer packs of 60, a total requirement of 60,000
-units, a unit price of GBP 0.0745, 24 months remaining shelf life on despatch and delivery
-within 30 days of a firm order.
-
-As to niclosamide 500 mg tablet we can offer packs of 60, a total requirement of 300,000
-units, a unit price of GBP 0.0103, 24 months remaining shelf life on despatch and delivery
-within 28 days of a firm order.
-
-As to PROP 10 mg/ml injection we can offer packs of 10, a total requirement of 25,000 units,
-a unit price of GBP 1.42, 60 months remaining shelf life on despatch and delivery within 14
-days of a firm order.
-
-As to amikacin sulphate 250 mg/ml injection we can offer packs of 100, a total requirement
-of 25,000 units, a unit price of GBP 0.4770, 48 months remaining shelf life on despatch and
-delivery within 90 days of a firm order.
-
-As to letanoprost 50 mcg/ml drops we can offer packs of 6, a total requirement of 3,000
-units, a unit price of GBP 5.42, 24 months remaining shelf life on despatch and delivery
-within 90 days of a firm order.
-
-All prices are quoted CPT. Amounts are stated in GBP.
-
-This quotation is valid for 30 days from the date of issue.
-
-Kind regards,
-Export Sales Desk
-Zhenhai Sunrise Pharmaceutical Company
+International Sales Division

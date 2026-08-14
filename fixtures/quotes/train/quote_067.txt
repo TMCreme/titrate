@@ -3,39 +3,46 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation MGP-26-7143
 Date: Sun, 04 Jan 2026 06:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 Meridian Generics Private Limited
 quotes@meridian-generics.example
 
-Our quotation reference MGP-26-7143, dated 4 January 2026.
+4 January 2026
+
+Axmed Procurement
+procurement@axmed.example
 
 Dear Sir or Madam,
 
-With reference to your recent enquiry, we submit the following quotation.
+Thank you for your enquiry. We are pleased to submit our quotation
+for the following pharmaceutical products, available on an EXW basis.
 
-Regarding FURO 10 mg/ml injection we can offer packs of 1, a total requirement of 250 units,
-a unit price of USD 12.45, 60 months remaining shelf life on despatch and delivery within 90
-days of a firm order.
+Quote Reference: MGP-26-7143
 
-As to hydroyxcarbamide 500 mg capsule we can offer packs of 60, a total requirement of
-30,000 units, a unit price of USD 0.1355, 7 months remaining shelf life on despatch and
-delivery within 90 days of a firm order.
+FURO 10 mg/ml injection is offered in packs of 1 unit. We can supply
+250 packs at USD 12.45 per pack, with a shelf life of 60 months and
+a lead time of 90 days.
 
-As to chlorphenamine maleata 4 mg tablet we can offer packs of 14, a total requirement of
-70,000 units, a unit price of USD 0.1652, 42 months remaining shelf life on despatch and
-delivery within 21 days of a firm order.
+hydroyxcarbamide 500 mg capsules are supplied in packs of 60 units.
+Our price is USD 0.1355 per pack for a total quantity of 30,000 packs,
+with a shelf life of 7 months and a lead time of 90 days.
 
-As to vincristine sulfate 1 mg/ml injection we can offer packs of 10, a total requirement of
-2,500 units, a unit price of USD 1.01, 24 months remaining shelf life on despatch and
-delivery within 30 days of a firm order.
+chlorphenamine maleata 4 mg tablets come in packs of 14 units. We
+quote USD 0.1652 per pack for 70,000 packs, with a shelf life of
+42 months and a lead time of 21 days.
 
-As to hydroocobalamin 1 mg/ml injection we can offer packs of 25, a total requirement of
-62,500 units, a unit price of USD 3.51, 42 months remaining shelf life on despatch and
-delivery within 14 days of a firm order.
+vincristine sulfate 1 mg/ml injection is presented in packs of 10 units.
+We offer 2,500 packs at USD 1.01 per pack, with a shelf life of
+24 months and a lead time of 30 days.
 
-All prices are quoted EXW. Amounts are stated in USD.
+hydroocobalamin 1 mg/ml injection is available in packs of 25 units.
+For a quantity of 62,500 packs, we quote USD 3.51 per pack, with a
+shelf life of 42 months and a lead time of 14 days.
 
-Please confirm by return so that we may reserve production capacity.
+All prices are in USD on an EXW basis from our facility in India. We
+look forward to receiving your purchase order.
 
-With best regards,
-Export Sales Desk
+Yours faithfully,
+
 Meridian Generics Private Limited
+India

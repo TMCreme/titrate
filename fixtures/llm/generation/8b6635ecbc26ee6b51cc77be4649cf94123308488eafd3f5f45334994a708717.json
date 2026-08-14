@@ -1,0 +1,56 @@
+{
+  "hash": "8b6635ecbc26ee6b51cc77be4649cf94123308488eafd3f5f45334994a708717",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Anatolia Ilac Sanayi AS, Turkiye <ihracat@anatolia-ilac.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: AIS-26-7022\nDate: 2 March 2026\nLayout: prose\nDelivered as: pdf\nCurrency: USD\nIncoterm: CFR\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: cephazolin sodium\n    strength: 1 g\n    dosage form: injection\n    pack size: 25\n    quantity: 125,000\n    unit price: USD 1.20\n    shelf life: 24 months\n    lead time: 30 days\n  Item 2:\n    product name as written: lactulose\n    strength: 3.35 g/5ml\n    dosage form: oral_solution\n    pack size: 6\n    quantity: 15,000\n    unit price: USD 2.81\n    shelf life: 30 months\n    lead time: 21 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 286,
+      "cost_usd": "0.002436",
+      "latency_ms": 2829,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1006,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "ANATOLIA ILAC SANAYI AS\nExport Sales Division\nAnkara, Turkiye\nihracat@anatolia-ilac.example\n\n2 March 2026\n\nAxmed Procurement\nprocurement@axmed.example\n\nDear Valued Customer,\n\nThank you for your inquiry. We are pleased to present our quotation\nfor pharmaceutical products as follows:\n\nQUOTATION REFERENCE: AIS-26-7022\n\nWe can supply the following items on CFR terms:\n\ncephazolin sodium 1 g injection. Pack size 25 units. We offer 125,000\nunits at USD 1.20 per unit. Shelf life 24 months. Lead time 30 days.\n\nlactulose 3.35 g/5ml oral solution. Pack size 6 units. We offer 15,000\nunits at USD 2.81 per unit. Shelf life 30 months. Lead time 21 days.\n\nThese prices are firm and reflect current market conditions. Delivery\nwill be arranged in accordance with the incoterm stated above.\n\nWe look forward to receiving your order and assure you of our best\nservice.\n\nYours faithfully,\n\nExport Sales Team\nAnatolia Ilac Sanayi AS",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RS9KTR8iig4zV8GXeV",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1006,
+        "output_tokens": 286,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "ANATOLIA ILAC SANAYI AS\nExport Sales Division\nAnkara, Turkiye\nihracat@anatolia-ilac.example\n\n2 March 2026\n\nAxmed Procurement\nprocurement@axmed.example\n\nDear Valued Customer,\n\nThank you for your inquiry. We are pleased to present our quotation\nfor pharmaceutical products as follows:\n\nQUOTATION REFERENCE: AIS-26-7022\n\nWe can supply the following items on CFR terms:\n\ncephazolin sodium 1 g injection. Pack size 25 units. We offer 125,000\nunits at USD 1.20 per unit. Shelf life 24 months. Lead time 30 days.\n\nlactulose 3.35 g/5ml oral solution. Pack size 6 units. We offer 15,000\nunits at USD 2.81 per unit. Shelf life 30 months. Lead time 21 days.\n\nThese prices are firm and reflect current market conditions. Delivery\nwill be arranged in accordance with the incoterm stated above.\n\nWe look forward to receiving your order and assure you of our best\nservice.\n\nYours faithfully,\n\nExport Sales Team\nAnatolia Ilac Sanayi AS"
+  }
+}

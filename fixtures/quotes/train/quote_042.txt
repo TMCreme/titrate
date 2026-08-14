@@ -3,24 +3,33 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation CPP-26-6762
 Date: Sun, 21 Dec 2025 05:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 CAPE POINT PHARMACEUTICALS PTY LIMITED
-South Africa | quotes@capepoint-pharma.example
+South Africa
+quotes@capepoint-pharma.example
 
-QUOTATION  Ref: CPP-26-6762
+QUOTATION
+
+Reference: CPP-26-6762
 Date: 21 December 2025
-Attn: Axmed Procurement
-Currency: USD
-Incoterms: CIF
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   fosfomycin trometamol 3 g powder                    1       500      USD 3.05  36 months  120 days
-2   gentamicin sulfate 0.3 % drops                     12     1,200      USD 1.98  36 months   21 days
-3   Epanutin 100 mg capsule                            28    70,000    USD 0.1833   7 months  120 days
-4   timolol meleate 0.5 % drops                         6       300    USD 0.8949  36 months   45 days
+Dear Axmed Procurement,
 
-Prices are subject to confirmation at the time of order placement.
+Thank you for your inquiry. We are pleased to offer the following
+pharmaceutical products for your consideration:
+
+Product                    Strength  Form    Pack  Qty    Unit Price  Shelf Life  Lead Time
+fosfomycin trometamol     3 g       powder  1     500    USD 3.05    36 months   120 days
+gentamicin sulfate        0.3 %     drops   12    1,200  USD 1.98    36 months   21 days
+Epanutin                  100 mg    capsule 28    70,000 USD 0.1833   7 months    120 days
+timolol meleate           0.5 %     drops   6     300    USD 0.8949  36 months   45 days
+
+All prices are CIF and quoted in USD. Delivery will be arranged according
+to these lead times from order confirmation.
+
+We look forward to your response.
 
 Best regards,
-Export Sales Desk
+
 Cape Point Pharmaceuticals Pty Limited
+South Africa

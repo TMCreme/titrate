@@ -1,0 +1,56 @@
+{
+  "hash": "b893d9a4519b66291972ff62525c37172f75ca2b4d90f1cc6104379ef763546e",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Blue Nile Pharmaceutical Industries, Egypt <sales@bluenile-pharma.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: BNP-26-9390\nDate: 26 December 2025\nLayout: tabular\nDelivered as: email\nCurrency: USD\nIncoterm: CIP\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: heparin sodium\n    strength: 5000 IU/ml\n    dosage form: injection\n    pack size: 50\n    quantity: 25,000\n    unit price: USD 0.6874\n    shelf life: 36 months\n    lead time: 60 days\n  Item 2:\n    product name as written: nifurtimox\n    strength: 120 mg\n    dosage form: tablet\n    pack size: 20\n    quantity: 400\n    unit price: USD 0.2428\n    shelf life: 24 months\n    lead time: 30 days\n  Item 3:\n    product name as written: diethylcarbamazine citrate\n    strength: 50 mg\n    dosage form: tablet\n    pack size: 30\n    quantity: 75,000\n    unit price: USD 0.0109\n    shelf life: 24 months\n    lead time: 45 days\n  Item 4:\n    product name as written: TIOT/BRO\n    strength: 18 mcg\n    dosage form: inhaler\n    pack size: 3\n    quantity: 15,000\n    unit price: USD 0.1671\n    shelf life: 60 months\n    lead time: 28 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 378,
+      "cost_usd": "0.003051",
+      "latency_ms": 3333,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1161,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "From: Blue Nile Pharmaceutical Industries\nEmail: sales@bluenile-pharma.example\nTo: Axmed Procurement <procurement@axmed.example>\n\n26 December 2025\n\nDear Procurement Team,\n\nThank you for your inquiry. We are pleased to submit our quotation for the\npharmaceutical items listed below. All prices are quoted CIP and valid for your\nreview.\n\nReference: BNP-26-9390\n\nQUOTATION DETAILS\n\nProduct                          Strength    Form      Pack  Qty     Unit Price\n-----------------------------    ----------  -------   ----  ------  ----------\nheparin sodium                   5000 IU/ml  injection 50    25,000  USD 0.6874\nnifurtimox                       120 mg      tablet    20    400     USD 0.2428\ndiethylcarbamazine citrate       50 mg       tablet    30    75,000  USD 0.0109\nTIOT/BRO                         18 mcg      inhaler   3     15,000  USD 0.1671\n\n\nDELIVERY INFORMATION\n\nProduct                          Shelf Life  Lead Time\n-----------------------------    ----------  ----------\nheparin sodium                   36 months   60 days\nnifurtimox                       24 months   30 days\ndiethylcarbamazine citrate       24 months   45 days\nTIOT/BRO                         60 months   28 days\n\n\nWe confirm availability for all items and look forward to your order.\n\nBest regards,\n\nBlue Nile Pharmaceutical Industries\nExport Sales Division\nsales@bluenile-pharma.example",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RPVFRraQUdY762315x",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1161,
+        "output_tokens": 378,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "From: Blue Nile Pharmaceutical Industries\nEmail: sales@bluenile-pharma.example\nTo: Axmed Procurement <procurement@axmed.example>\n\n26 December 2025\n\nDear Procurement Team,\n\nThank you for your inquiry. We are pleased to submit our quotation for the\npharmaceutical items listed below. All prices are quoted CIP and valid for your\nreview.\n\nReference: BNP-26-9390\n\nQUOTATION DETAILS\n\nProduct                          Strength    Form      Pack  Qty     Unit Price\n-----------------------------    ----------  -------   ----  ------  ----------\nheparin sodium                   5000 IU/ml  injection 50    25,000  USD 0.6874\nnifurtimox                       120 mg      tablet    20    400     USD 0.2428\ndiethylcarbamazine citrate       50 mg       tablet    30    75,000  USD 0.0109\nTIOT/BRO                         18 mcg      inhaler   3     15,000  USD 0.1671\n\n\nDELIVERY INFORMATION\n\nProduct                          Shelf Life  Lead Time\n-----------------------------    ----------  ----------\nheparin sodium                   36 months   60 days\nnifurtimox                       24 months   30 days\ndiethylcarbamazine citrate       24 months   45 days\nTIOT/BRO                         60 months   28 days\n\n\nWe confirm availability for all items and look forward to your order.\n\nBest regards,\n\nBlue Nile Pharmaceutical Industries\nExport Sales Division\nsales@bluenile-pharma.example"
+  }
+}

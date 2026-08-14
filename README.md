@@ -19,15 +19,27 @@ no-text-layer boundary, structured extraction with exactly one repair, and the
 extraction accuracy scorer. `docs/WAVE_0_REPORT.md` through
 `docs/WAVE_3_REPORT.md` record exactly what landed in each.
 
-**There is no accuracy baseline yet, and the reason is money, not code.** The
-extraction fixtures were never recorded: the API key authenticates but its
-organisation has a zero credit balance, so every inference call returns HTTP 400
-`Your credit balance is too low`. `fixtures/llm/` therefore holds only the ledger
-and a `.gitkeep`, the five replay tests in `tests/enrichment/test_extraction.py`
-skip rather than lie, and `eval/baselines/extraction.json` does not exist. The
-pipeline, the scorer and the recording driver are all built and green offline;
-`make record-extraction && make score-commit` is the whole of what a funded
-account still owes. See `docs/WAVE_3_REPORT.md` §Money.
+**There is still no extraction accuracy baseline, and the two things that blocked
+it are both gone.** The account is funded, and the schema the structured-output
+API refused to compile has been fixed. `claude-opus-5` answered every extraction
+call with `400 invalid_request_error: Schema is too complex` before generating a
+token, because every field on `RawExtraction` was optional-with-a-default and so
+absent from the schema's `required` list — a property the decoder may find
+anywhere or not at all, which for 14 of them nested in an array overflows the
+grammar budget. Every field is now required-and-nullable, which changes no type
+and loses no meaning (absent and `null` already both meant "not stated"), and an
+offline test walks the SDK-transformed schema so this cannot regress into a paid
+pass again.
+
+What remains is the recording itself. `eval/baselines/extraction.json` does not
+exist and was not fabricated; the replay tests in
+`tests/enrichment/test_extraction.py` skip rather than lie, and become live
+assertions the moment the fixtures land, with no edit. `make record-extraction &&
+make score-commit` is the whole of what is owed — budget for **$3.50–$5.50**
+rather than the contract's original $2.39, because `claude-opus-5` thinks by
+default and the schema is itself a 2–3k-token prompt on every call. Lifetime
+spend so far is **$0.47** of the $10.00 ceiling. See `docs/WAVE_3_REPORT.md`
+§Money.
 
 ## Running it
 
@@ -82,18 +94,43 @@ distribution says the trade stopped paying. `catalogue_embedding` stores
 `model_id` alongside every vector, so switching adapters invalidates the cache
 rather than silently mixing two vector spaces.
 
-### The corpus and the price history are synthetic, and no model wrote either
+### The ground truth is synthetic and written first; a model wrote only the prose
 
-The 120 supplier quotations in `fixtures/quotes/` were **rendered by a
-deterministic template renderer, not by a language model.** `LLMRenderer` exists
-beside it, is prompted and tested, and is what `llm.models.generation` in the
-config refers to — but it has never been run for real, and the ledger is still at
-$0.00. The ground truth is written first and the document is rendered from it, so
-prose is the only thing a model would contribute; the manifest, the planted
-anomalies and the 90/30 split are keyed to the ground truth and would survive a
-later re-prose unchanged. A pass over all 120 quotes at the configured
-`claude-haiku-4-5` is projected at **$0.24** (about $1.18 if `generation` moved
-to Opus), measured from the prompts the renderer actually builds.
+**117 of the 120 supplier quotations in `fixtures/quotes/` are model-written
+prose. The other 3 — quotes 12, 51 and 117 — are the deterministic
+`TemplateRenderer` output**, and those three are the designed floor rather than a
+gap: each was rendered by the model, failed the post-render audit, was re-asked
+with a corrective notice, and failed again, so each kept the rendering that
+cannot invent. `MAX_PROSE_ATTEMPTS` is 2. A partly-template corpus that is honest
+beats a fully model-written one that has been quietly repaired.
+
+The audit is why that matters. A model asked to write a supplier quotation is
+helpful by disposition, and the three helpful things it does are exactly the
+three that destroy the eval: it fills in a field the record deliberately withheld,
+it rounds an outlier price back to something sensible, and it corrects a
+misspelled product name — deleting a planted `missing_required_field`, a planted
+`price_outside_band`, and the case the matcher's misspelling tier is scored on.
+None of the three leaves a trace, so `audit_document` checks every rendered
+document against its ground truth before it is accepted, and the ladder above is
+what happens when it does not pass.
+
+**The ground truth is still written first and the document rendered from it**, so
+prose is the only thing the model contributed. The claim that the manifest, the
+planted anomalies and the 90/30 split survive a re-prose unchanged used to be a
+promise; the pass has now been run and it is a **demonstrated fact** — the frozen
+holdout digest is byte-identical either side of it, still
+`5d8a9773…1b6f186`, and the manifest's quote ids, paths, splits, anomalies and
+ground-truth records are unchanged.
+
+The pass cost **$0.40**, not $0.00: 133 `generation` calls at the configured
+`claude-haiku-4-5` (120 first attempts plus 13 second ones), and **all 133
+fixtures are committed** under `fixtures/llm/generation/`. Lifetime spend across
+the whole project is $0.47 — the extra $0.07 is two extraction schema probes.
+That is what makes the
+corpus auditable after the fact — `make test` replays every one of them and
+re-derives all 120 documents' hashes without opening a socket, so "these bytes
+came from those calls" is a checked statement rather than a claim. `make cost`
+prints the running total against the $10.00 ceiling.
 
 The **price history is synthetic too**: 36 lognormal observations per product
 around a per-product mean, standing in for the procurement records this project

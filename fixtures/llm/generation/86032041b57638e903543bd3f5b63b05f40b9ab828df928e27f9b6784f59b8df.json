@@ -1,0 +1,56 @@
+{
+  "hash": "86032041b57638e903543bd3f5b63b05f40b9ab828df928e27f9b6784f59b8df",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Amazonia Farmaceutica Ltda, Brazil <comercial@amazonia-farma.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: AFL-26-4234\nDate: 4 January 2026\nLayout: tabular\nDelivered as: email\nCurrency: GBP\nIncoterm: FOB\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: COAL/TAR\n    strength: 5 %\n    dosage form: ointment\n    pack size: 6\n    quantity: 120\n    unit price: GBP 2.66\n    shelf life: 24 months\n    lead time: 21 days\n  Item 2:\n    product name as written: empagliflozin\n    strength: 10 mg\n    dosage form: tablet\n    pack size: 30\n    quantity: 7,500\n    unit price: GBP 0.3945\n    shelf life: 24 months\n    lead time: 21 days\n  Item 3:\n    product name as written: vecuronium bromide\n    strength: 10 mg\n    dosage form: injection\n    pack size: 5\n    quantity: 1,250\n    unit price: GBP 13.32\n    shelf life: 60 months\n    lead time: 28 days\n  Item 4:\n    product name as written: ethosuximide\n    strength: 250 mg\n    dosage form: capsule\n    pack size: 14\n    quantity: 35,000\n    unit price: GBP 0.1754\n    shelf life: 42 months\n    lead time: 30 days\n  Item 5:\n    product name as written: SALB/SUL\n    strength: 5 mg/ml\n    dosage form: inhaler\n    pack size: 6\n    quantity: 6,000\n    unit price: GBP 0.6550\n    shelf life: 24 months\n    lead time: 75 days\n  Item 6:\n    product name as written: nystatin\n    strength: 100000 IU\n    dosage form: tablet\n    pack size: 1000\n    quantity: 5,000,000\n    unit price: GBP 0.0234\n    shelf life: 24 months\n    lead time: 120 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 510,
+      "cost_usd": "0.003879",
+      "latency_ms": 4957,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1329,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "AMAZONIA FARMACEUTICA LTDA\nSao Paulo, Brazil\ncomercial@amazonia-farma.example\n\n4 January 2026\n\nAxmed Procurement\nprocurement@axmed.example\n\nQUOTATION REFERENCE: AFL-26-4234\n\nDear Procurement Team,\n\nThank you for your enquiry. We are pleased to offer the following\npharmaceutical products for your consideration, all available ex works\nour facility in Brazil and shipped FOB to your port of destination.\n\nPRODUCT QUOTATION\n\nProduct                Strength    Form       Pack   Quantity  Unit Price\n                                                Size\n-----------------------------------------------------------------------\nCOAL/TAR              5 %         ointment   6      120       GBP 2.66\nempagliflozin         10 mg       tablet     30     7,500     GBP 0.3945\nvecuronium bromide    10 mg       injection  5      1,250     GBP 13.32\nethosuximide          250 mg      capsule    14     35,000    GBP 0.1754\nSALB/SUL              5 mg/ml     inhaler    6      6,000     GBP 0.6550\nnystatin              100000 IU   tablet     1000   5,000,000 GBP 0.0234\n\nDELIVERY SCHEDULE\n\nAll items are subject to the following lead times and shelf life\nguarantees from date of shipment:\n\nCOAL/TAR: 21 days lead time, 24 months shelf life\nempagliflozin: 21 days lead time, 24 months shelf life\nvecuronium bromide: 28 days lead time, 60 months shelf life\nethosuximide: 30 days lead time, 42 months shelf life\nSALB/SUL: 75 days lead time, 24 months shelf life\nnystatin: 120 days lead time, 24 months shelf life\n\nWe look forward to receiving your purchase order and confirmation\nof your delivery requirements. Should you require any clarification,\nplease do not hesitate to contact us.\n\nBest regards,\n\nAmazonia Farmaceutica Ltda\nCommercial Division",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RP7dfsq2oAdvSwUGYr",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1329,
+        "output_tokens": 510,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "AMAZONIA FARMACEUTICA LTDA\nSao Paulo, Brazil\ncomercial@amazonia-farma.example\n\n4 January 2026\n\nAxmed Procurement\nprocurement@axmed.example\n\nQUOTATION REFERENCE: AFL-26-4234\n\nDear Procurement Team,\n\nThank you for your enquiry. We are pleased to offer the following\npharmaceutical products for your consideration, all available ex works\nour facility in Brazil and shipped FOB to your port of destination.\n\nPRODUCT QUOTATION\n\nProduct                Strength    Form       Pack   Quantity  Unit Price\n                                                Size\n-----------------------------------------------------------------------\nCOAL/TAR              5 %         ointment   6      120       GBP 2.66\nempagliflozin         10 mg       tablet     30     7,500     GBP 0.3945\nvecuronium bromide    10 mg       injection  5      1,250     GBP 13.32\nethosuximide          250 mg      capsule    14     35,000    GBP 0.1754\nSALB/SUL              5 mg/ml     inhaler    6      6,000     GBP 0.6550\nnystatin              100000 IU   tablet     1000   5,000,000 GBP 0.0234\n\nDELIVERY SCHEDULE\n\nAll items are subject to the following lead times and shelf life\nguarantees from date of shipment:\n\nCOAL/TAR: 21 days lead time, 24 months shelf life\nempagliflozin: 21 days lead time, 24 months shelf life\nvecuronium bromide: 28 days lead time, 60 months shelf life\nethosuximide: 30 days lead time, 42 months shelf life\nSALB/SUL: 75 days lead time, 24 months shelf life\nnystatin: 120 days lead time, 24 months shelf life\n\nWe look forward to receiving your purchase order and confirmation\nof your delivery requirements. Should you require any clarification,\nplease do not hesitate to contact us.\n\nBest regards,\n\nAmazonia Farmaceutica Ltda\nCommercial Division"
+  }
+}

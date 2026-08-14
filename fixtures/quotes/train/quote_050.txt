@@ -3,28 +3,51 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation NAG-26-9341
 Date: Mon, 22 Dec 2025 01:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 NORDWIND ARZNEIMITTEL GMBH
-Germany | export@nordwind-arzneimittel.example
+Pharmaceutical Export Division
+export@nordwind-arzneimittel.example
 
-QUOTATION  Ref: NAG-26-9341
+QUOTATION
+
+Reference: NAG-26-9341
 Date: 22 December 2025
-Attn: Axmed Procurement
-Currency: EUR
-Incoterms: DAP
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   tamoxiefn citrate 20 mg tablet                    100     5,000    EUR 0.1579  30 months   90 days
-2   TRAN/ACI 100 mg/ml injection                      100   500,000      EUR 2.84  36 months   30 days
+Dear Axmed Procurement,
 
-With reference to your recent enquiry, we submit the following quotation.
+Thank you for your inquiry. We are pleased to submit our quotation for the
+following pharmaceutical products, valid for your consideration:
 
-Additionally, for Controloc 40 mg tablet we can offer packs of 20, a total requirement of
-1,000 units, a unit price of EUR 0.0071, 30 months remaining shelf life on despatch and
-delivery within 28 days of a firm order.
+ITEM 1
+Product: tamoxiefn citrate 20 mg tablet
+Pack size: 100 tablets per pack
+Quantity: 5,000 packs
+Unit price: EUR 0.1579 per pack
+Shelf life: 30 months
+Lead time: 90 days
 
-Please confirm by return so that we may reserve production capacity.
+ITEM 2
+Product: TRAN/ACI 100 mg/ml injection
+Pack size: 100 vials per pack
+Quantity: 500,000 packs
+Unit price: EUR 2.84 per pack
+Shelf life: 36 months
+Lead time: 30 days
 
-With best regards,
-Export Sales Desk
+ITEM 3
+Product: Controloc 40 mg tablet
+Pack size: 20 tablets per pack
+Quantity: 1,000 packs
+Unit price: EUR 0.0071 per pack
+Shelf life: 30 months
+Lead time: 28 days
+
+All prices are DAP (Delivered at Place). Payment terms and detailed
+specifications can be discussed upon your confirmation of interest.
+
+We look forward to your favorable response.
+
+Best regards,
+
 Nordwind Arzneimittel GmbH
+Export Sales Team

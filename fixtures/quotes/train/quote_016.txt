@@ -3,23 +3,41 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation ZSP-26-3601
 Date: Wed, 21 Jan 2026 01:00:00 +0000
 Content-Type: text/plain; charset=utf-8
-Zhenhai Sunrise Pharmaceutical Company
+
+Subject: Quotation ZSP-26-3601
+
+Dear Axmed Procurement Team,
+
+Thank you for your inquiry. We are pleased to submit our quotation for
+your pharmaceutical requirements as follows:
+
+ZHENHAI SUNRISE PHARMACEUTICAL COMPANY
+International Sales Department
 intl@zhenhai-sunrise.example
 
-Our quotation reference ZSP-26-3601, dated 21 January 2026.
+Reference: ZSP-26-3601
+Date: 21 January 2026
 
-Dear Procurement Team,
+---
 
-Further to your request for pricing, please find our offer below.
+Product: accetylsalicylic acid tablet
+Pack size: 28 tablets per pack
+Quantity: 560 packs
+Unit price: USD 0.3755 per pack
+Shelf life: 36 months
+Lead time: 30 days
+Incoterm: CFR
 
-For accetylsalicylic acid tablet we can offer packs of 28, a total requirement of 560 units,
-a unit price of USD 0.3755, 36 months remaining shelf life on despatch and delivery within
-30 days of a firm order.
+---
 
-All prices are quoted CFR. Amounts are stated in USD.
+This quotation is valid for your immediate consideration. We are committed
+to delivering quality products that meet all pharmaceutical standards.
 
-Prices are subject to confirmation at the time of order placement.
+Should you require any clarification or wish to place an order based on
+these terms, please do not hesitate to contact us.
 
 Best regards,
-Export Sales Desk
+
 Zhenhai Sunrise Pharmaceutical Company
+International Sales Desk
+intl@zhenhai-sunrise.example

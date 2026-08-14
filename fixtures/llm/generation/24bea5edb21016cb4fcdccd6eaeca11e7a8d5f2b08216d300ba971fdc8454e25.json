@@ -1,0 +1,56 @@
+{
+  "hash": "24bea5edb21016cb4fcdccd6eaeca11e7a8d5f2b08216d300ba971fdc8454e25",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Padma Laboratories Limited, Bangladesh <export@padma-labs.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: PLL-26-9445\nDate: 20 December 2025\nLayout: prose\nDelivered as: email\nCurrency: USD\nIncoterm: FOB\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: dexamethasone\n    strength: 500 mcg\n    dosage form: tablet\n    pack size: 100\n    quantity: 100,000\n    unit price: USD 0.0566\n    shelf life: 60 months\n    lead time: 21 days\n  Item 2:\n    product name as written: ergotamine tartrate\n    strength: 1 mg\n    dosage form: tablet\n    pack size: 30\n    quantity: 30,000\n    unit price: USD 0.2864\n    shelf life: 36 months\n    lead time: 120 days\n  Item 3:\n    product name as written: benzathine benzylpenicillin\n    strength: 1.44 g\n    dosage form: injection\n    pack size: 1\n    quantity: 500\n    unit price: USD 0.4856\n    shelf life: 36 months\n    lead time: 14 days\n  Item 4:\n    product name as written: lignocaine\n    strength: 20 mg/ml\n    dosage form: injection\n    pack size: 25\n    quantity: 125,000\n    unit price: USD 3.82\n    shelf life: 36 months\n    lead time: 28 days\n  Item 5:\n    product name as written: Avastin\n    strength: 25 mg/ml\n    dosage form: injection\n    pack size: 100\n    unit price: USD 4.18\n    shelf life: 36 months\n    lead time: 60 days\n  Item 6:\n    product name as written: PARA\n    strength: 100 mg\n    dosage form: suppository\n    pack size: 10\n    quantity: 2,500\n    unit price: USD 0.3427\n    shelf life: 36 months\n    lead time: 28 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 489,
+      "cost_usd": "0.003740",
+      "latency_ms": 3619,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1295,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "PADMA LABORATORIES LIMITED\nBangladesh\nexport@padma-labs.example\n\nTO: Axmed Procurement\nprocurement@axmed.example\n\nQUOTATION REFERENCE: PLL-26-9445\nDATE: 20 December 2025\n\nDear Valued Customer,\n\nThank you for your inquiry. We are pleased to present our quotation for\nthe following pharmaceutical products, available on FOB terms.\n\nQUOTATION\n\nItem 1: dexamethasone 500 mcg tablet, pack size 100\nQuantity: 100,000 packs\nUnit Price: USD 0.0566 per pack\nShelf life: 60 months\nLead time: 21 days\n\nItem 2: ergotamine tartrate 1 mg tablet, pack size 30\nQuantity: 30,000 packs\nUnit Price: USD 0.2864 per pack\nShelf life: 36 months\nLead time: 120 days\n\nItem 3: benzathine benzylpenicillin 1.44 g injection, pack size 1\nQuantity: 500 packs\nUnit Price: USD 0.4856 per pack\nShelf life: 36 months\nLead time: 14 days\n\nItem 4: lignocaine 20 mg/ml injection, pack size 25\nQuantity: 125,000 packs\nUnit Price: USD 3.82 per pack\nShelf life: 36 months\nLead time: 28 days\n\nItem 5: Avastin 25 mg/ml injection, pack size 100\nUnit Price: USD 4.18 per pack\nShelf life: 36 months\nLead time: 60 days\n\nItem 6: PARA 100 mg suppository, pack size 10\nQuantity: 2,500 packs\nUnit Price: USD 0.3427 per pack\nShelf life: 36 months\nLead time: 28 days\n\nWe look forward to receiving your order and assure you of our best\nservice and competitive pricing.\n\nBest regards,\n\nPadma Laboratories Limited\nExport Division",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RSSQrfh9ihwZZWGJqJ",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1295,
+        "output_tokens": 489,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "PADMA LABORATORIES LIMITED\nBangladesh\nexport@padma-labs.example\n\nTO: Axmed Procurement\nprocurement@axmed.example\n\nQUOTATION REFERENCE: PLL-26-9445\nDATE: 20 December 2025\n\nDear Valued Customer,\n\nThank you for your inquiry. We are pleased to present our quotation for\nthe following pharmaceutical products, available on FOB terms.\n\nQUOTATION\n\nItem 1: dexamethasone 500 mcg tablet, pack size 100\nQuantity: 100,000 packs\nUnit Price: USD 0.0566 per pack\nShelf life: 60 months\nLead time: 21 days\n\nItem 2: ergotamine tartrate 1 mg tablet, pack size 30\nQuantity: 30,000 packs\nUnit Price: USD 0.2864 per pack\nShelf life: 36 months\nLead time: 120 days\n\nItem 3: benzathine benzylpenicillin 1.44 g injection, pack size 1\nQuantity: 500 packs\nUnit Price: USD 0.4856 per pack\nShelf life: 36 months\nLead time: 14 days\n\nItem 4: lignocaine 20 mg/ml injection, pack size 25\nQuantity: 125,000 packs\nUnit Price: USD 3.82 per pack\nShelf life: 36 months\nLead time: 28 days\n\nItem 5: Avastin 25 mg/ml injection, pack size 100\nUnit Price: USD 4.18 per pack\nShelf life: 36 months\nLead time: 60 days\n\nItem 6: PARA 100 mg suppository, pack size 10\nQuantity: 2,500 packs\nUnit Price: USD 0.3427 per pack\nShelf life: 36 months\nLead time: 28 days\n\nWe look forward to receiving your order and assure you of our best\nservice and competitive pricing.\n\nBest regards,\n\nPadma Laboratories Limited\nExport Division"
+  }
+}

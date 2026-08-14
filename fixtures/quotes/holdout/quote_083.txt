@@ -3,37 +3,76 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation PLL-26-5600
 Date: Tue, 20 Jan 2026 03:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 PADMA LABORATORIES LIMITED
-Bangladesh | export@padma-labs.example
+Export Sales Division
+Dhaka, Bangladesh
+export@padma-labs.example
 
-QUOTATION  Ref: PLL-26-5600
-Date: 20 January 2026
-Attn: Axmed Procurement
-Currency: USD
-Incoterms: EXW
+20 January 2026
 
-#   Description                                      Pack  Quantity    Unit price Shelf life Lead time
---- ---------------------------------------------- ------ --------- ------------- ---------- ---------
-1   ceftriaxone sodium 1 g injection                  100   500,000      USD 8.21  36 months   30 days
-2   DICL/SOD 50 mg tablet                              14    70,000    USD 0.0774  42 months  120 days
-3   MELA 36 mg/ml injection                             5       100    USD 0.4711  42 months   14 days
+Axmed Procurement
+procurement@axmed.example
 
-Thank you for your enquiry. We are pleased to quote as follows.
+QUOTATION REFERENCE: PLL-26-5600
 
-Additionally, for SUXA/CHL 50 mg/ml injection we can offer packs of 100, a total requirement
-of 500,000 units, a unit price of USD 1.93, 60 months remaining shelf life on despatch and
-delivery within 30 days of a firm order.
+Dear Sir or Madam,
 
-Additionally, for ccolchicine 500 mcg tablet we can offer packs of 500, a total requirement
-of 125,000 units, a unit price of USD 0.2420, 60 months remaining shelf life on despatch and
-delivery within 60 days of a firm order.
+Thank you for your interest in our pharmaceutical products. We are pleased to
+submit the following quotation on an EXW basis.
 
-Additionally, for PHEN 30 mg tablet we can offer packs of 1000, a total requirement of
-250,000 units, a unit price of USD 0.1017, 36 months remaining shelf life on despatch and
-delivery within 30 days of a firm order.
+ITEM 1
+Product: ceftriaxone sodium 1 g injection
+Pack size: 100
+Quantity: 500,000
+Unit Price: USD 8.21
+Shelf life: 36 months
+Lead time: 30 days
 
-This quotation is valid for 30 days from the date of issue.
+ITEM 2
+Product: DICL/SOD 50 mg tablet
+Pack size: 14
+Quantity: 70,000
+Unit Price: USD 0.0774
+Shelf life: 42 months
+Lead time: 120 days
 
-Kind regards,
-Export Sales Desk
+ITEM 3
+Product: MELA 36 mg/ml injection
+Pack size: 5
+Quantity: 100
+Unit Price: USD 0.4711
+Shelf life: 42 months
+Lead time: 14 days
+
+ITEM 4
+Product: SUXA/CHL 50 mg/ml injection
+Pack size: 100
+Quantity: 500,000
+Unit Price: USD 1.93
+Shelf life: 60 months
+Lead time: 30 days
+
+ITEM 5
+Product: ccolchicine 500 mcg tablet
+Pack size: 500
+Quantity: 125,000
+Unit Price: USD 0.2420
+Shelf life: 60 months
+Lead time: 60 days
+
+ITEM 6
+Product: PHEN 30 mg tablet
+Pack size: 1000
+Quantity: 250,000
+Unit Price: USD 0.1017
+Shelf life: 36 months
+Lead time: 30 days
+
+We look forward to receiving your confirmation order at your earliest
+convenience.
+
+Yours faithfully,
+
 Padma Laboratories Limited
+Export Sales Team

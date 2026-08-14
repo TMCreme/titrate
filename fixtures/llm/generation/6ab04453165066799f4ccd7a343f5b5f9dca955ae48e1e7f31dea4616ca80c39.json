@@ -1,0 +1,56 @@
+{
+  "hash": "6ab04453165066799f4ccd7a343f5b5f9dca955ae48e1e7f31dea4616ca80c39",
+  "request": {
+    "effort": "medium",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "generation",
+    "schema_name": null,
+    "system": "You are a TYPESETTER for a pharmaceutical procurement test corpus. You are not an author.\n\nEvery fact in the document has already been decided and is given to you below. Your only job is to set those facts in naturalistic supplier prose. You never decide what the document says; you decide only how it is worded.\n\nTHE THREE RULES. They matter more than anything else about the document.\n\n1. NEVER ADD A FIELD THAT IS NOT LISTED. A field missing from the facts was deliberately withheld and is a test case. If no shelf life is given, the document states no shelf life anywhere, in any wording. If no unit price is given, the document quotes no price for that item. If no currency is given, amounts are bare numbers and no currency code (USD, EUR, GBP) appears anywhere. If no incoterm is given, no incoterm code appears anywhere. Do not write \"not specified\", \"to be confirmed\", \"TBC\" or \"N/A\" either: say nothing at all about that field. Inventing a plausible value destroys the label the document is measured against.\n\n2. NEVER ALTER A NUMBER. Reproduce every digit exactly as given, including trailing zeros and comma separators: a price given as 0.0430 is written 0.0430, never 0.043; a quantity given as 250,000 is written 250,000. Some values look wrong — a price far above the market, a shelf life of eight months, a lead time of nearly a year. They are deliberate. Reproduce them unchanged. Do not round, do not convert units, do not \"correct\" an implausible figure.\n\n3. NEVER CORRECT A SPELLING. Product names are given exactly as the supplier wrote them. Some are misspelled, some are trade names, some are trade-desk abbreviations such as AMOX/CLA. Write each product name character for character as given. Do not expand an abbreviation, do not substitute the generic name, do not fix a typo.\n\nINVENT NO NUMBER OF ANY KIND. Every numeral in the document must be one you were given. No line totals, no order totals, no VAT, no discounts, no percentages, no validity period, no page numbers, no telephone numbers, no VAT or registration numbers, no street address, no date other than the one given.\n\nFORM. Plain ASCII only — no accents, no typographic quotes or dashes, no symbols outside the plain keyboard set. No markdown, no code fences, no headings with #. Keep every line under 90 characters. Write amounts as the currency code followed by the number (USD 12.50), never a currency symbol. Write shelf life as \"N months\" and lead time as \"N days\", using those exact words. State the strength as given, e.g. \"500 mg\".\n\nOtherwise write as a real export sales desk would: a letterhead, a reference, a date, an opening line, the line items in the requested layout, a short closing and a signature. Vary the wording between documents. Output the document only — no commentary, no explanation of what you produced.",
+    "user": "Supplier: Rift Valley Medical Supplies Limited, Kenya <tenders@riftvalley-medical.example>\nBuyer: Axmed Procurement <procurement@axmed.example>\nQuotation reference: RVM-26-5767\nDate: 21 February 2026\nLayout: mixed\nDelivered as: pdf\nCurrency: USD\nIncoterm: DDP\n\nLine items (state only the fields listed):\n  Item 1:\n    product name as written: flucytosinee\n    strength: 250 mg\n    dosage form: capsule\n    pack size: 60\n    quantity: 6,000\n    unit price: USD 0.0752\n    shelf life: 30 months\n    lead time: 21 days\n  Item 2:\n    product name as written: metformin hydrochloride\n    strength: 500 mg\n    dosage form: tablet\n    pack size: 500\n    quantity: 10,000\n    unit price: USD 0.2350\n    shelf life: 60 months\n    lead time: 45 days\n  Item 3:\n    product name as written: RABI/IMM\n    strength: 150 IU/ml\n    dosage form: injection\n    pack size: 1\n    quantity: 250\n    unit price: USD 1.86\n    shelf life: 24 months\n    lead time: 120 days\n  Item 4:\n    product name as written: Sovaldi\n    strength: 400 mg\n    dosage form: tablet\n    pack size: 20\n    quantity: 20,000\n    unit price: USD 0.0107\n    shelf life: 24 months\n    lead time: 45 days\n  Item 5:\n    product name as written: pyridostigmine bromide\n    strength: 60 mg\n    dosage form: tablet\n    pack size: 28\n    quantity: 14,000\n    unit price: USD 0.4103\n    shelf life: 36 months\n    lead time: 45 days\n\nSet exactly these facts. Every number above appears in the document character for character; no number that is not above appears in it at all; every product name is written exactly as given, misspellings included."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 532,
+      "cost_usd": "0.003894",
+      "latency_ms": 3720,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 1234,
+      "purpose": "generation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "RIFT VALLEY MEDICAL SUPPLIES LIMITED\nNairobi, Kenya\ntenders@riftvalley-medical.example\n\nQUOTATION\n\nReference: RVM-26-5767\nDate: 21 February 2026\nTo: Axmed Procurement\nprocurement@axmed.example\n\nDear Valued Client,\n\nThank you for your inquiry. We are pleased to quote the following\npharmaceutical products for immediate supply, all items delivered DDP\nto your destination.\n\nPRODUCT SCHEDULE\n\nItem 1 - flucytosinee\nStrength: 250 mg, Capsule\nPack size: 60 capsules per pack\nQuantity required: 6,000 packs\nUnit price: USD 0.0752 per pack\nShelf life: 30 months\nLead time: 21 days\n\nItem 2 - metformin hydrochloride\nStrength: 500 mg, Tablet\nPack size: 500 tablets per pack\nQuantity required: 10,000 packs\nUnit price: USD 0.2350 per pack\nShelf life: 60 months\nLead time: 45 days\n\nItem 3 - RABI/IMM\nStrength: 150 IU/ml, Injection\nPack size: 1 vial per pack\nQuantity required: 250 packs\nUnit price: USD 1.86 per pack\nShelf life: 24 months\nLead time: 120 days\n\nItem 4 - Sovaldi\nStrength: 400 mg, Tablet\nPack size: 20 tablets per pack\nQuantity required: 20,000 packs\nUnit price: USD 0.0107 per pack\nShelf life: 24 months\nLead time: 45 days\n\nItem 5 - pyridostigmine bromide\nStrength: 60 mg, Tablet\nPack size: 28 tablets per pack\nQuantity required: 14,000 packs\nUnit price: USD 0.4103 per pack\nShelf life: 36 months\nLead time: 45 days\n\nAll products are fully licensed and subject to our standard terms of\ntrade. Please confirm your order at your earliest convenience.\n\nBest regards,\n\nRift Valley Medical Supplies Limited\nProcurement Team",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce2RPQRxzG9YDWQY95AFz",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 1234,
+        "output_tokens": 532,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "RIFT VALLEY MEDICAL SUPPLIES LIMITED\nNairobi, Kenya\ntenders@riftvalley-medical.example\n\nQUOTATION\n\nReference: RVM-26-5767\nDate: 21 February 2026\nTo: Axmed Procurement\nprocurement@axmed.example\n\nDear Valued Client,\n\nThank you for your inquiry. We are pleased to quote the following\npharmaceutical products for immediate supply, all items delivered DDP\nto your destination.\n\nPRODUCT SCHEDULE\n\nItem 1 - flucytosinee\nStrength: 250 mg, Capsule\nPack size: 60 capsules per pack\nQuantity required: 6,000 packs\nUnit price: USD 0.0752 per pack\nShelf life: 30 months\nLead time: 21 days\n\nItem 2 - metformin hydrochloride\nStrength: 500 mg, Tablet\nPack size: 500 tablets per pack\nQuantity required: 10,000 packs\nUnit price: USD 0.2350 per pack\nShelf life: 60 months\nLead time: 45 days\n\nItem 3 - RABI/IMM\nStrength: 150 IU/ml, Injection\nPack size: 1 vial per pack\nQuantity required: 250 packs\nUnit price: USD 1.86 per pack\nShelf life: 24 months\nLead time: 120 days\n\nItem 4 - Sovaldi\nStrength: 400 mg, Tablet\nPack size: 20 tablets per pack\nQuantity required: 20,000 packs\nUnit price: USD 0.0107 per pack\nShelf life: 24 months\nLead time: 45 days\n\nItem 5 - pyridostigmine bromide\nStrength: 60 mg, Tablet\nPack size: 28 tablets per pack\nQuantity required: 14,000 packs\nUnit price: USD 0.4103 per pack\nShelf life: 36 months\nLead time: 45 days\n\nAll products are fully licensed and subject to our standard terms of\ntrade. Please confirm your order at your earliest convenience.\n\nBest regards,\n\nRift Valley Medical Supplies Limited\nProcurement Team"
+  }
+}

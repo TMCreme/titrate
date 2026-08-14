@@ -3,35 +3,38 @@ To: Axmed Procurement <procurement@axmed.example>
 Subject: Quotation ZSP-26-3989
 Date: Fri, 16 Jan 2026 06:00:00 +0000
 Content-Type: text/plain; charset=utf-8
+
 Zhenhai Sunrise Pharmaceutical Company
+International Sales Division
 intl@zhenhai-sunrise.example
 
-Our quotation reference ZSP-26-3989, dated 16 January 2026.
+Reference: ZSP-26-3989
+Date: 16 January 2026
 
-Dear Colleague,
+Dear Axmed Procurement,
 
-Thank you for your enquiry. We are pleased to quote as follows.
+Thank you for your inquiry. We are pleased to submit our quotation for the
+following pharmaceutical items, all prices stated in USD and on CIF terms.
 
-In respect of timolol maleate 0.5 % drops we can offer packs of 6, a total requirement of
-300 units, a unit price of USD 1.07, 36 months remaining shelf life on despatch and delivery
-within 90 days of a firm order.
+QUOTATION
 
-As to Renitec 10 mg tablet we can offer packs of 14, a total requirement of 700 units, a
-unit price of USD 0.0165, 60 months remaining shelf life on despatch and delivery within 21
-days of a firm order.
+Item 1: timolol maleate drops, 0.5 %, pack of 6 units. Quantity required:
+300 packs at USD 1.07 per pack. Shelf life 36 months. Lead time 90 days.
 
-As to Senokot 7.5 mg tablet we can offer packs of 10, a total requirement of 2,500 units, a
-unit price of USD 0.3346, 24 months remaining shelf life on despatch and delivery within 60
-days of a firm order.
+Item 2: Renitec tablets, 10 mg, pack of 14 units. Quantity required: 700
+packs at USD 0.0165 per pack. Shelf life 60 months. Lead time 21 days.
 
-As to aciclovir 250 mg injection we can offer packs of 10, a total requirement of 200 units,
-a unit price of USD 9.37, 24 months remaining shelf life on despatch and delivery within 90
-days of a firm order.
+Item 3: Senokot tablets, 7.5 mg, pack of 10 units. Quantity required: 2,500
+packs at USD 0.3346 per pack. Shelf life 24 months. Lead time 60 days.
 
-All prices are quoted CIF. Amounts are stated in USD.
+Item 4: aciclovir injection, 250 mg, pack of 10 units. Quantity required:
+200 packs at USD 9.37 per pack. Shelf life 24 months. Lead time 90 days.
 
-This quotation is valid for 30 days from the date of issue.
+These quotations are valid subject to confirmation of your order. We look
+forward to receiving your purchase order and to establishing a strong
+partnership with Axmed Procurement.
 
-Kind regards,
-Export Sales Desk
+Best regards,
+
 Zhenhai Sunrise Pharmaceutical Company
+International Sales Team
