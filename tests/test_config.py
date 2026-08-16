@@ -176,7 +176,7 @@ def test_repo_default_yaml_matches_the_contract_defaults() -> None:
     assert settings.llm.model_for("extraction_repair") == "claude-opus-5"
     assert settings.llm.model_for("adjudication") == "claude-opus-5"
     assert settings.llm.model_for("consensus") == "claude-opus-5"
-    assert settings.llm.model_for("drafting") == "claude-opus-5"
+    assert settings.llm.model_for("drafting") == "claude-sonnet-5"
     assert settings.llm.model_for("simulation") == "claude-haiku-4-5"
     assert settings.llm.model_for("generation") == "claude-haiku-4-5"
     assert settings.embedding.provider == "hashing"
@@ -203,7 +203,7 @@ def test_partial_purpose_override_keeps_the_other_defaults(yaml_file: Path) -> N
     settings = load(yaml_file, llm={"models": {"extraction": "claude-haiku-4-5"}})
 
     assert settings.llm.model_for("extraction") == "claude-haiku-4-5"
-    assert settings.llm.model_for("drafting") == "claude-opus-5"
+    assert settings.llm.model_for("drafting") == "claude-sonnet-5"
 
 
 def test_unknown_purpose_key_is_rejected(yaml_file: Path) -> None:

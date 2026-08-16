@@ -200,7 +200,10 @@ async def test_recording_never_overwrites_an_existing_fixture(
     recorder = RecordingLLMClient(stub, settings=llm_settings.llm, fixtures_dir=fixtures_dir)
     await recorder.text(system="s", user="u", purpose="drafting")
 
-    digest = request_hash("text", "s", "u", None, "low", "claude-opus-5")
+    # Resolve the model from settings rather than naming it: the model is part
+    # of the request hash, so a literal here breaks the moment a purpose is
+    # re-pointed at a different model for budget reasons.
+    digest = request_hash("text", "s", "u", None, "low", llm_settings.llm.model_for("drafting"))
     path = fixture_path(fixtures_dir, "drafting", digest)
     first = path.read_text(encoding="utf-8")
 

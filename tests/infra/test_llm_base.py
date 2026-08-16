@@ -336,11 +336,14 @@ async def test_adapter_omits_effort_for_a_model_that_rejects_it() -> None:
 
     # ...and the same call to an effort-capable model still carries it, so the
     # test above is about the model rather than about the parameter being dropped.
-    opus, opus_messages = _adapter(_StubResponse(content=[_StubTextBlock("draft")]))
-    await opus.text(system="sys", user="usr", purpose="drafting")
-    (opus_kwargs,) = opus_messages.create_kwargs
-    assert opus_kwargs["model"] == "claude-opus-5"
-    assert opus_kwargs["output_config"] == {"effort": "low"}
+    capable, capable_messages = _adapter(_StubResponse(content=[_StubTextBlock("draft")]))
+    await capable.text(system="sys", user="usr", purpose="drafting")
+    (capable_kwargs,) = capable_messages.create_kwargs
+    # Assert the property, not the name: which model serves `drafting` is a
+    # budget decision that has already moved once (Opus -> Sonnet). What must
+    # hold is that an effort-capable model still receives the parameter.
+    assert capable_kwargs["model"] not in EFFORT_UNSUPPORTED_MODELS
+    assert capable_kwargs["output_config"] == {"effort": "low"}
 
 
 async def test_adapter_checks_stop_reason_before_reading_content() -> None:

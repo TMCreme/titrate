@@ -80,7 +80,10 @@ DEFAULT_MODELS: dict[str, str] = {
     "extraction_repair": "claude-opus-5",
     "adjudication": "claude-opus-5",
     "consensus": "claude-opus-5",
-    "drafting": "claude-opus-5",
+    # Sonnet, not Opus: the draft is prose, and the expensive failure — an
+    # invented price — is caught by a deterministic guard and a human approval
+    # step rather than by model judgement. See AGENT_CONTRACT section 3.1.
+    "drafting": "claude-sonnet-5",
     "simulation": "claude-haiku-4-5",
     "generation": "claude-haiku-4-5",
 }
