@@ -1,0 +1,95 @@
+{
+  "splits": [
+    "train"
+  ],
+  "quotes": 90,
+  "lines": 321,
+  "findings": 46,
+  "rows_persisted": 46,
+  "quotes_blocked": 11,
+  "quotes_advisory_only": 13,
+  "quotes_clean": 66,
+  "rules_that_never_fire": [
+    "PRICE_REVISED_MID_THREAD"
+  ],
+  "thresholds": {
+    "min_shelf_life_months": 24,
+    "price_band_sigma": "2.5",
+    "quantity_multiple_limit": 100,
+    "max_lead_time_days": 180
+  },
+  "rules": [
+    {
+      "rule_code": "SUPPLIER_NOT_APPROVED",
+      "severity": "blocking",
+      "findings": 1,
+      "quotes": 1,
+      "quote_rate": 0.011111,
+      "planted_anomalies": 2,
+      "planted_kind": "unapproved_supplier"
+    },
+    {
+      "rule_code": "PRODUCT_NOT_IN_CATALOGUE",
+      "severity": "blocking",
+      "findings": 2,
+      "quotes": 2,
+      "quote_rate": 0.022222,
+      "planted_anomalies": 2,
+      "planted_kind": "product_not_in_catalogue"
+    },
+    {
+      "rule_code": "PRICE_OUTSIDE_BAND",
+      "severity": "blocking",
+      "findings": 5,
+      "quotes": 5,
+      "quote_rate": 0.055556,
+      "planted_anomalies": 5,
+      "planted_kind": "price_outside_band"
+    },
+    {
+      "rule_code": "SHELF_LIFE_BELOW_MIN",
+      "severity": "blocking",
+      "findings": 3,
+      "quotes": 3,
+      "quote_rate": 0.033333,
+      "planted_anomalies": 3,
+      "planted_kind": "shelf_life_below_min"
+    },
+    {
+      "rule_code": "PRICE_REVISED_MID_THREAD",
+      "severity": "blocking",
+      "findings": 0,
+      "quotes": 0,
+      "quote_rate": 0.0,
+      "planted_anomalies": null,
+      "planted_kind": null
+    },
+    {
+      "rule_code": "QUANTITY_IMPLAUSIBLE",
+      "severity": "advisory",
+      "findings": 10,
+      "quotes": 8,
+      "quote_rate": 0.088889,
+      "planted_anomalies": null,
+      "planted_kind": null
+    },
+    {
+      "rule_code": "CURRENCY_UNEXPECTED",
+      "severity": "advisory",
+      "findings": 22,
+      "quotes": 6,
+      "quote_rate": 0.066667,
+      "planted_anomalies": null,
+      "planted_kind": null
+    },
+    {
+      "rule_code": "LEAD_TIME_EXCESSIVE",
+      "severity": "advisory",
+      "findings": 3,
+      "quotes": 3,
+      "quote_rate": 0.033333,
+      "planted_anomalies": 3,
+      "planted_kind": "lead_time_excessive"
+    }
+  ]
+}

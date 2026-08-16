@@ -1,5 +1,15 @@
 {
   "entries": {
+    "adjudication": {
+      "claude-opus-5": {
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "calls": 116,
+        "completion_tokens": 6377,
+        "cost_usd": "0.745005",
+        "prompt_tokens": 117116
+      }
+    },
     "extraction": {
       "claude-opus-5": {
         "cache_creation_tokens": 0,

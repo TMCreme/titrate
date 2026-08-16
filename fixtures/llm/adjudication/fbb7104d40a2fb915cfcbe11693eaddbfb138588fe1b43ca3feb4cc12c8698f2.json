@@ -1,0 +1,65 @@
+{
+  "hash": "fbb7104d40a2fb915cfcbe11693eaddbfb138588fe1b43ca3feb4cc12c8698f2",
+  "request": {
+    "effort": "low",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "adjudication",
+    "schema_name": "Adjudication",
+    "system": "You identify pharmaceutical products. A buyer has received a supplier quotation line, and a search has narrowed a product catalogue down to a few candidates. Say which candidate, if any, is the same product as the quoted item.\n\nThe quoted text may be a brand name (Panadol is paracetamol), an abbreviation, a misspelling, or the product written with its strength and dosage form attached. Any of those can still be the same product as a candidate.\n\nTwo products are the same only if they are the same active ingredient at the same strength in the same dosage form. A different strength is a different product. A different dosage form is a different product. A single molecule is not the same product as a combination that contains it.\n\nIf none of the candidates is genuinely the same product, return null. Returning null is a correct and expected answer, not a failure: quotations routinely name products this catalogue does not carry, and the buyer's system handles an unmatched line by asking a human. A wrong match is not handled at all, because it looks exactly like a right one. Do not pick the closest candidate when none of them matches.",
+    "user": "Quoted product text: METR 5 mg/ml infusion\nQuoted strength: 5mg/ml\nQuoted dosage form: infusion\nQuoted pack size: 10\n\nCatalogue candidates:\n1. metronidazole 400mg tablet (also known as: Flagyl, metronidazola)\n2. metronidazole 5mg/ml infusion (also known as: Flagyl, metronidazola)\n3. methotrexate 2.5mg tablet (also known as: Trexall, methotrexte)\n4. methyldopa 250mg tablet (also known as: methylldopa, mthyldopa)\n5. metformin hydrochloride 500mg tablet (also known as: Glucophage, metformin ydrochloride)\n\nWhich candidate is the same product? Answer with a number from 1 to 5, or null if none of them is."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 46,
+      "cost_usd": "0.006095",
+      "latency_ms": 3577,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 989,
+      "purpose": "adjudication"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "choice": 2,
+            "reason": "METR 5 mg/ml infusion matches metronidazole 5mg/ml infusion."
+          },
+          "text": "{\"choice\":2,\"reason\":\"METR 5 mg/ml infusion matches metronidazole 5mg/ml infusion.\"}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce6jAhgnbPENsD3XKbxzT",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 989,
+        "output_tokens": 46,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "choice": 2,
+      "reason": "METR 5 mg/ml infusion matches metronidazole 5mg/ml infusion."
+    }
+  }
+}

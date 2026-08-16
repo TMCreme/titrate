@@ -7,38 +7,53 @@ See `docs/spec.md` for the specification, `docs/plan.md` for the build plan, and
 engineering write-up is deliberately deferred to the end of the build (plan
 Chunk L) so it can report measured results rather than intentions.
 
-**Status: Wave 3 — ingestion, extraction, and the scorer.** On top of Wave 0's
+**Status: Wave 4 — catalogue matching, risk, and confidence.** On top of Wave 0's
 foundations (configuration, the injected clock, the LLM and embedding seams with
 record/replay, the database and migration layer), Wave 1's domain (the four core
 tables, the pure `QuoteDocument` schemas and normalisers, the `AgentState` and
-`Action` seams, the recording budget guard) and Wave 2's data (the seeded WHO EML
+`Action` seams, the recording budget guard), Wave 2's data (the seeded WHO EML
 catalogue with its price history, the repository layer and the guarded status
 transition, the 120-quote synthetic corpus with its frozen holdout, and
-`select_action`), this wave adds PDF and email ingestion with an explicit
-no-text-layer boundary, structured extraction with exactly one repair, and the
-extraction accuracy scorer. `docs/WAVE_0_REPORT.md` through
-`docs/WAVE_3_REPORT.md` record exactly what landed in each.
+`select_action`) and Wave 3's reading (PDF and email ingestion, structured
+extraction with exactly one repair, and the committed extraction accuracy
+baseline), this wave adds the four-tier matching cascade, the eight deterministic
+risk rules, provenance-based confidence scoring, and selective consensus.
+`docs/WAVE_0_REPORT.md` through `docs/WAVE_4_REPORT.md` record exactly what
+landed in each.
 
-**There is still no extraction accuracy baseline, and the two things that blocked
-it are both gone.** The account is funded, and the schema the structured-output
-API refused to compile has been fixed. `claude-opus-5` answered every extraction
-call with `400 invalid_request_error: Schema is too complex` before generating a
-token, because every field on `RawExtraction` was optional-with-a-default and so
-absent from the schema's `required` list — a property the decoder may find
-anywhere or not at all, which for 14 of them nested in an array overflows the
-grammar budget. Every field is now required-and-nullable, which changes no type
-and loses no meaning (absent and `null` already both meant "not stated"), and an
-offline test walks the SDK-transformed schema so this cannot regress into a paid
-pass again.
+**Three measurements are committed, and each was produced by a command rather
+than written.** `eval/baselines/extraction.json` (90 training quotes: nine of
+twelve fields at 100.00% exact match), `eval/baselines/matching.json`, and
+`eval/baselines/risk.json`.
 
-What remains is the recording itself. `eval/baselines/extraction.json` does not
-exist and was not fabricated; the replay tests in
-`tests/enrichment/test_extraction.py` skip rather than lie, and become live
-assertions the moment the fixtures land, with no edit. `make record-extraction &&
-make score-commit` is the whole of what is owed — budget for **$3.50–$5.50**
-rather than the contract's original $2.39, because `claude-opus-5` thinks by
-default and the schema is itself a 2–3k-token prompt on every call. Lifetime
-spend so far is **$0.47** of the $10.00 ceiling. See `docs/WAVE_3_REPORT.md`
+The matching one is the cost argument of the whole design, so it belongs here:
+
+| tier | lines | share | accuracy |
+|---|---:|---:|---:|
+| exact | 214 | 66.67% | 100.00% |
+| fuzzy | 8 | 2.49% | 100.00% |
+| embedding | 1 | 0.31% | 100.00% |
+| llm | 79 | 24.61% | 98.73% |
+| none | 19 | 5.92% | — abstentions, see below |
+
+**222 of 321 line items — 69.16% — resolve with no model call at all**, which is
+the property `tests/test_cascade_economics.py` asserts and the reason the cascade
+is a cascade. The 19 `none` rows are mostly brand names the catalogue carries no
+synonym for (Glivec, Herceptin, Norvasc); the model was shown a shortlist that
+did not contain the right answer and correctly declined to invent one.
+
+**The embedding tier is effectively switched off by its own configured
+threshold, and that is written down rather than quietly tuned away.**
+`confidence.embedding_threshold` is 0.82 — a number calibrated for a semantic
+embedder — and the default lexical vectoriser's top-1 cosine clears it exactly
+once in 321 lines, which is why 24.61% of lines reach a paid model instead of a
+free one. The measurement and the three ways out are in
+`docs/WAVE_4_REPORT.md` §5. It was left alone because a baseline tuned before it
+was first recorded is not a baseline.
+
+Lifetime spend is **$7.08** of the $10.00 ceiling; **$2.92 remains, of which
+$1.89 is reserved and non-negotiable** for the Wave 8 holdout run — the one
+honest end-to-end measurement the project gets. See `docs/WAVE_4_REPORT.md`
 §Money.
 
 ## Running it
@@ -50,6 +65,9 @@ make seed                 # WHO EML catalogue, price history, 12 suppliers (idem
 make corpus               # regenerate fixtures/quotes/ from the master seed
 make extract              # extract the train split from fixtures only (free, offline)
 make score                # score eval/predictions/train.json against ground truth
+make match                # run cascade tiers 1-3 over the train split (free)
+make score-matching       # score the full cascade from committed fixtures (free)
+make score-risk           # per-rule risk trigger rates over the train split (free)
 make test                 # pytest
 make lint                 # ruff + the two architectural lint rules
 make typecheck            # mypy
@@ -93,6 +111,19 @@ automatically when `VOYAGE_API_KEY` is present) and `LocalEmbeddingClient`
 distribution says the trade stopped paying. `catalogue_embedding` stores
 `model_id` alongside every vector, so switching adapters invalidates the cache
 rather than silently mixing two vector spaces.
+
+**Wave 4 measured the trade, and the first half of it paid while the second half
+did not.** The tiers above tier 3 resolve 69.16% of line items for free, which is
+what the paragraph above predicted. But tier 3 itself resolves **1 line in 321**,
+because `confidence.embedding_threshold` is 0.82 and this vectoriser's top-1
+cosine over the escalating lines runs p50 0.475 / p90 0.726. 0.82 is a number for
+a semantic embedder; on a lexical one it is a wall. The consequence is that the
+residual tier 3 exists for goes to a paid model instead: 94 adjudication calls,
+$0.0067 each. Three ways out — pay it, move `llm.models.adjudication` to Haiku
+(≈5× cheaper, unmeasured accuracy), or switch `embedding.provider` to
+`voyage`/`local` where 0.82 means something — are costed in
+`docs/WAVE_4_REPORT.md` §5. All three need the adjudication fixtures re-recorded,
+which is why none was taken inside this wave's remaining budget.
 
 ### The ground truth is synthetic and written first; a model wrote only the prose
 
@@ -174,6 +205,18 @@ rather than collapsing into the primary extraction's. Agreement multiplies
 confidence by 1.0; disagreement clamps the field to 0.40, which is below
 `auto_accept_min` and therefore forces review.
 
+The implementation adds a third outcome the spec does not name: `UNAVAILABLE`,
+for a consensus call that was skipped, refused or returned null for a field. It
+is treated exactly like not checking. A call that did not happen corroborates
+nothing and contradicts nothing, and routing clean lines to a human because a
+provider had an outage is a failure mode worth naming in the type.
+
+**`enrichment/extraction/consensus.py` is implemented and tested but has never
+been recorded, and it is not wired into the pipeline.** A 90-quote consensus pass
+is $1.80–$3.60 against $2.92 remaining, of which $1.89 is reserved for the Wave 8
+holdout run. It was stopped rather than started; `fixtures/llm/consensus/` is
+empty, and every test drives a scripted client. See `docs/WAVE_4_REPORT.md` §7.
+
 ## Determinism and cost
 
 Every model call goes through `LLMClient` (`infra/llm/base.py`), and every
@@ -207,3 +250,13 @@ file-locked ledger at `fixtures/llm/.ledger.json` and raises `BudgetExceeded`
 **before** a call is dispatched whenever `spent + estimated > ceiling`, so a
 breach can never be discovered after the money is gone. Replay never touches the
 ledger. `make cost` prints the burn-down by purpose and model.
+
+**Position after Wave 4:** 345 calls, **$7.079120 spent, $2.920880 remaining**.
+The $10.00 estimate that produced it was wrong in one place by 2.4× —
+`extraction` cost $5.88 against a budgeted $2.39, because a required-everywhere
+structured-output schema is itself a 2–3k-token prompt on every call. The
+consequence is that **there is no headroom for a re-record of anything**, and
+$1.89 of what is left is reserved for the Wave 8 holdout run and may not be spent
+on anything else. Probe on three items and read the real number off the ledger
+before committing to a pass; that discipline is the only reason Waves 3 and 4
+both landed inside the ceiling.

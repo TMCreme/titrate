@@ -94,6 +94,48 @@ def test_decision_layer_may_import_pure_domain_and_stdlib(tmp_path: Path, source
     assert run_check(package).returncode == 0
 
 
+class TestTheNamedImpurityExemption:
+    """``DECISION_IMPURE_MODULES`` is a closed list, not a widened rule.
+
+    plan.md Prompt 20 designs ``decision/risk/`` with exactly two impure modules.
+    These three tests are what stop that exception from becoming a habit: it
+    covers only the named files, and an entry that stops needing it is a failure
+    rather than a comment nobody reads.
+    """
+
+    def test_a_named_module_may_reach_downward(self, tmp_path: Path) -> None:
+        package = make_package(
+            tmp_path,
+            {"decision/risk/context.py": "from titrate.domain.models import Quote\n"},
+        )
+
+        assert run_check(package).returncode == 0
+
+    def test_a_module_not_on_the_list_still_may_not(self, tmp_path: Path) -> None:
+        package = make_package(
+            tmp_path,
+            {"decision/risk/engine.py": "from titrate.domain.models import Quote\n"},
+        )
+
+        result = run_check(package)
+
+        assert result.returncode == 1
+        assert "decision/risk/engine.py:1" in result.stdout
+
+    def test_an_exemption_nothing_uses_is_itself_a_violation(self, tmp_path: Path) -> None:
+        """Otherwise the list rots: the import goes, the exemption stays forever."""
+        package = make_package(
+            tmp_path,
+            {"decision/risk/context.py": "from titrate.domain.schemas import QuoteDocument\n"},
+        )
+
+        result = run_check(package)
+
+        assert result.returncode == 1
+        assert "DECISION_IMPURE_MODULES" in result.stdout
+        assert "remove the entry" in result.stdout
+
+
 def test_relative_imports_are_resolved(tmp_path: Path) -> None:
     package = make_package(
         tmp_path,

@@ -192,6 +192,27 @@ class ConfidenceSettings(BaseModel):
     consensus_fields: list[str] = Field(
         default_factory=lambda: ["unit_price", "quantity", "strength_value"]
     )
+    #: spec §3.5's required set, which that section opens by calling
+    #: "configurable". ``decision/confidence.py`` may not read settings (it is
+    #: the pure layer), so it mirrors this list as ``DEFAULT_REQUIRED_FIELDS``
+    #: and takes ``required_fields`` as a keyword; the composition root passes
+    #: this value. A test pins the two lists against each other, so a change
+    #: here that the pure default does not follow fails the suite rather than
+    #: producing two definitions of "actionable".
+    required_fields: list[str] = Field(
+        default_factory=lambda: [
+            "inn",
+            "strength_value",
+            "strength_unit",
+            "dosage_form",
+            "pack_size",
+            "quantity",
+            "unit_price",
+            "currency",
+            "incoterm",
+            "shelf_life_months",
+        ]
+    )
 
 
 class RiskSettings(BaseModel):

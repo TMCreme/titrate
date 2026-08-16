@@ -14,7 +14,8 @@ PY ?= $(VENV_PY)
 endif
 
 .PHONY: help up down test lint typecheck migrate revision seed corpus shell cost \
-        extract score score-commit record-extraction record-prose
+        extract score score-commit record-extraction record-prose \
+        match score-matching record-matching score-risk score-risk-commit
 
 help:  ## List targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -97,3 +98,39 @@ score:  ## Score eval/predictions/train.json against the corpus ground truth
 # change is judged against, so it may only ever describe a complete pass.
 score-commit:  ## Score the train split and commit the baseline
 	$(PY) -m eval.score_extraction --split train --commit
+
+# --- matching: the cascade, and where its lines resolve --------------------
+#
+# All four of these need a database migrated to head (`make migrate`) and a
+# seeded catalogue (`make seed`); the scorer seeds one itself if the table is
+# empty and rolls everything back.
+#
+# `match` is free by construction rather than by configuration: --stop-after
+# embedding builds a cascade that does not contain the adjudication tier, so no
+# model call is possible, and it reports exactly how many lines WOULD escalate.
+# Run it before record-matching and multiply by the per-call cost in
+# eval/baselines/matching.json — AGENT_CONTRACT §3.1's probe-first rule.
+match:  ## Run tiers 1-3 over the train split (free, no model call possible)
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) -m eval.score_matching \
+		--split train --stop-after embedding
+
+record-matching:  ## SPENDS MONEY: record tier-4 adjudication fixtures for the train split
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" LLM__MODE=record $(PY) -m eval.score_matching \
+		--split train --stop-after llm
+
+# Replay-only and therefore free: every adjudication call is served from
+# fixtures/llm/adjudication/. Add --commit to rewrite eval/baselines/matching.json.
+score-matching:  ## Score the cascade over the train split from committed fixtures
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" LLM__MODE=replay $(PY) -m eval.score_matching \
+		--split train
+
+# --- risk: per-rule trigger rates ------------------------------------------
+#
+# Free, always: decision/risk/ contains no model client. The driver builds its
+# quotations from the committed manifest, evaluates all eight rules, and rolls
+# the whole transaction back.
+score-risk:  ## Per-rule risk trigger rates over the train split
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) -m eval.score_risk --split train
+
+score-risk-commit:  ## Score risk over the train split and commit the baseline
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) -m eval.score_risk --split train --commit

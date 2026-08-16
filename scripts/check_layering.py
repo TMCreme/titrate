@@ -17,6 +17,21 @@ Two rules are enforced:
     ``infra`` and nothing from ``domain`` beyond ``schemas`` and ``normalise``.
     This is what keeps ``select_action`` testable with hand-built objects.
 
+Rule 2 has a closed, named exception list, ``DECISION_IMPURE_MODULES``. plan.md
+Prompt 20 designs ``decision/risk/`` with exactly two impure modules —
+``context.py``, which assembles a ``RiskContext`` from persisted state, and
+``finding_model.py``, whose table has to be declared in the same
+``Base.metadata`` autogenerate reads — and moving either one out would separate
+the ``CHECK`` constraint from the ``RuleCode`` enum it is rendered from, or the
+context builder from the rules whose inputs it exists to produce.
+
+The exception is deliberately narrow rather than a widened rule, and it does not
+rot silently: an entry that no longer needs its exemption is reported as a
+violation in its own right, so removing the last downward import from a listed
+module forces the entry out. Rule 1 is never exempted — the listed modules
+import *downward*, which is legal for any other layer and is only a violation
+because ``decision/`` claims purity.
+
 Usage::
 
     python scripts/check_layering.py [PACKAGE_ROOT]
@@ -53,6 +68,14 @@ TOP_LEVEL_LAYER = 6
 # The pure core's allowlist: fully-qualified modules it may import from below.
 DECISION_ALLOWED_DOMAIN_MODULES = frozenset(
     {f"{PACKAGE}.domain.schemas", f"{PACKAGE}.domain.normalise"}
+)
+
+# The two modules of decision/ exempt from rule 2, and only from rule 2. See the
+# module docstring for why each one is here. Adding a third is a design decision,
+# not a lint fix: everything else in decision/ — policy, agent_types, confidence,
+# risk/{types,codes,rules,engine} — must stay importable with no database.
+DECISION_IMPURE_MODULES = frozenset(
+    {f"{PACKAGE}.decision.risk.context", f"{PACKAGE}.decision.risk.finding_model"}
 )
 
 
@@ -115,7 +138,14 @@ def imported_modules(tree: ast.AST, importer_package: str) -> list[tuple[int, st
     return found
 
 
-def check_file(path: Path, package_root: Path) -> list[Violation]:
+def check_file(
+    path: Path, package_root: Path, *, exemptions_used: set[str] | None = None
+) -> list[Violation]:
+    """Violations in one file. ``exemptions_used`` collects the exemptions it relied on.
+
+    The caller passes a set so that :func:`scan` can afterwards report an entry in
+    ``DECISION_IMPURE_MODULES`` that no longer earns its place.
+    """
     importer = module_name_for(path, package_root)
     importer_package = importer if path.name == "__init__.py" else importer.rsplit(".", 1)[0]
     own_layer = layer_of(importer)
@@ -141,7 +171,13 @@ def check_file(path: Path, package_root: Path) -> list[Violation]:
                 )
             )
         if importer.startswith(f"{PACKAGE}.decision"):
-            violations.extend(_check_decision_purity(path, line_no, importer, imported))
+            impure = _check_decision_purity(path, line_no, importer, imported)
+            if impure and importer in DECISION_IMPURE_MODULES:
+                # Named exception (plan.md Prompt 20). Recorded, not silent.
+                if exemptions_used is not None:
+                    exemptions_used.add(importer)
+                continue
+            violations.extend(impure)
     return violations
 
 
@@ -168,10 +204,41 @@ def _check_decision_purity(
     return []
 
 
+def _path_of(module: str, package_root: Path) -> Path:
+    return package_root.joinpath(*module.split(".")[1:]).with_suffix(".py")
+
+
+def stale_exemptions(package_root: Path, used: set[str]) -> list[Violation]:
+    """Entries in ``DECISION_IMPURE_MODULES`` that no longer need to be there.
+
+    Only modules that exist under ``package_root`` are judged, so scanning a
+    fixture package that has no ``decision/risk/`` at all is not an error — the
+    question "is this exemption still earned" is only meaningful about a file
+    that is present.
+    """
+    stale: list[Violation] = []
+    for module in sorted(DECISION_IMPURE_MODULES - used):
+        path = _path_of(module, package_root)
+        if not path.is_file():
+            continue
+        stale.append(
+            Violation(
+                path,
+                1,
+                f"{module} is listed in DECISION_IMPURE_MODULES but imports nothing "
+                "it needs the exemption for; remove the entry rather than leaving the "
+                "purity rule weakened for a module that is already pure",
+            )
+        )
+    return stale
+
+
 def scan(package_root: Path) -> list[Violation]:
     violations: list[Violation] = []
+    used: set[str] = set()
     for path in sorted(package_root.rglob("*.py")):
-        violations.extend(check_file(path, package_root))
+        violations.extend(check_file(path, package_root, exemptions_used=used))
+    violations.extend(stale_exemptions(package_root, used))
     return violations
 
 
@@ -193,7 +260,12 @@ def main(argv: list[str] | None = None) -> int:
 
     violations = scan(package_root)
     if not violations:
+        present = sorted(m for m in DECISION_IMPURE_MODULES if _path_of(m, package_root).is_file())
         print(f"check_layering: OK ({package_root})")
+        if present:
+            # Printed on success so the exception list is visible in CI output
+            # rather than only to whoever opens this file.
+            print("  decision/ purity exemptions in force: " + ", ".join(present))
         return 0
 
     print("check_layering: layer violations found")

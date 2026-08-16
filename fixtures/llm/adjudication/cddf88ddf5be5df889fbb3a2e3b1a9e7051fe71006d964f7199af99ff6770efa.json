@@ -1,0 +1,70 @@
+{
+  "hash": "cddf88ddf5be5df889fbb3a2e3b1a9e7051fe71006d964f7199af99ff6770efa",
+  "request": {
+    "effort": "low",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "adjudication",
+    "schema_name": "Adjudication",
+    "system": "You identify pharmaceutical products. A buyer has received a supplier quotation line, and a search has narrowed a product catalogue down to a few candidates. Say which candidate, if any, is the same product as the quoted item.\n\nThe quoted text may be a brand name (Panadol is paracetamol), an abbreviation, a misspelling, or the product written with its strength and dosage form attached. Any of those can still be the same product as a candidate.\n\nTwo products are the same only if they are the same active ingredient at the same strength in the same dosage form. A different strength is a different product. A different dosage form is a different product. A single molecule is not the same product as a combination that contains it.\n\nIf none of the candidates is genuinely the same product, return null. Returning null is a correct and expected answer, not a failure: quotations routinely name products this catalogue does not carry, and the buyer's system handles an unmatched line by asking a human. A wrong match is not handled at all, because it looks exactly like a right one. Do not pick the closest candidate when none of them matches.",
+    "user": "Quoted product text: PROP 10 mg/ml injection\nQuoted strength: 10mg/ml\nQuoted dosage form: injection\nQuoted pack size: 10\n\nCatalogue candidates:\n1. propofol 10mg/ml injection (also known as: Diprivan, propfool)\n2. propylthiouracil 50mg tablet (also known as: proplthiouracil, propilthiouracil)\n3. propranolol hydrochloride 40mg tablet (also known as: Inderal, propranlol hydrochloride)\n4. proguanil hydrochloride 100mg tablet (also known as: pruguanil hydrochloride, proguaniil hydrochloride)\n5. protamine sulfate 10mg/ml injection (also known as: protamine sulphate, portamine sulfate)\n\nWhich candidate is the same product? Answer with a number from 1 to 5, or null if none of them is."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 151,
+      "cost_usd": "0.008840",
+      "latency_ms": 4073,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 1013,
+      "purpose": "adjudication"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "signature": "CAISqgMKhwEIEBgCKkBfDrj3N1cGd/JQXHBpC0aBLV4PBNiWnyFwmwe1Ud1xvUgU9TNjAMFtk+vflU9OPmJppC0tn16jqtX/MWTNkWYNMg1jbGF1ZGUtb3B1cy01OAFCCHRoaW5raW5nWiRhY2Q3MjY4YS01ZGJhLTRmYjgtYTAzYS01MWY1NDYzYjU2NGYSDI9ioUT7LXu0Sga4NBoMzqMgis85asme2LvlIjAcHF2V9CFQYH27y0mAIdNx4oxBE+5ZMc46xD38txbXyRihSCjxwvboJcMM9eZVkTIqzwE2MfXqtHRSQatFIQs0oykgTxb7RIoPcabA2URB/WT/ZrzcKrJQ/cqzLXdDKB5N/7mvnsowYAEojzJjzYNI0V60ka1dlmWoDhcuOg2CN3bkj+YU2mq0SdXKuYIeWWdIxPg483y3YkVHJJrUDBznTgf/IxAD1Klr+LT39XPiwwRHq+c76C32Duug4qhpiHdw8NQqE6gol+nWYok0o4yS+XBg6SUUQ6rZkCI8+49vx1RMnkVIlNvR0+V5Yw4q1SkyrIX2qqWSTBhsjOo4oI7KIR8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "parsed_output": {
+            "choice": null,
+            "reason": "\"PROP\" abbreviation fits both propofol and protamine 10 mg/ml injections, so it is ambiguous."
+          },
+          "text": "{\"choice\":null,\"reason\":\"\\\"PROP\\\" abbreviation fits both propofol and protamine 10 mg/ml injections, so it is ambiguous.\"}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce6hkGnYh83H648hJb8nm",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 1013,
+        "output_tokens": 151,
+        "output_tokens_details": {
+          "thinking_tokens": 94
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "choice": null,
+      "reason": "\"PROP\" abbreviation fits both propofol and protamine 10 mg/ml injections, so it is ambiguous."
+    }
+  }
+}

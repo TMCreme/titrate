@@ -1,0 +1,65 @@
+{
+  "hash": "d4ef2a19f3e5028570e0c96c568795604222c8dfe4daf3eac326b70d1e46af08",
+  "request": {
+    "effort": "low",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "adjudication",
+    "schema_name": "Adjudication",
+    "system": "You identify pharmaceutical products. A buyer has received a supplier quotation line, and a search has narrowed a product catalogue down to a few candidates. Say which candidate, if any, is the same product as the quoted item.\n\nThe quoted text may be a brand name (Panadol is paracetamol), an abbreviation, a misspelling, or the product written with its strength and dosage form attached. Any of those can still be the same product as a candidate.\n\nTwo products are the same only if they are the same active ingredient at the same strength in the same dosage form. A different strength is a different product. A different dosage form is a different product. A single molecule is not the same product as a combination that contains it.\n\nIf none of the candidates is genuinely the same product, return null. Returning null is a correct and expected answer, not a failure: quotations routinely name products this catalogue does not carry, and the buyer's system handles an unmatched line by asking a human. A wrong match is not handled at all, because it looks exactly like a right one. Do not pick the closest candidate when none of them matches.",
+    "user": "Quoted product text: PRED/ACE drops, 1 %\nQuoted strength: 1%\nQuoted dosage form: drops\nQuoted pack size: 12\n\nCatalogue candidates:\n1. prednisolone acetate 1% drops (also known as: prednisolone acetete, prednsolone acetate)\n2. prednisolone 5mg tablet (also known as: prednisoone, prednislone)\n3. acetylcysteine 200mg/ml injection (also known as: acetylcisteine, acteylcysteine)\n4. desmopressin acetate 4mcg/ml injection (also known as: desmopressin acatate, desmopressin acetata)\n5. acetic acid 2% (also known as: accetic acid, aceic acid)\n\nWhich candidate is the same product? Answer with a number from 1 to 5, or null if none of them is."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 56,
+      "cost_usd": "0.006370",
+      "latency_ms": 3751,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 994,
+      "purpose": "adjudication"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "choice": 1,
+            "reason": "\"PRED/ACE drops 1%\" abbreviates prednisolone acetate 1% ophthalmic drops."
+          },
+          "text": "{\"choice\":1,\"reason\":\"\\\"PRED/ACE drops 1%\\\" abbreviates prednisolone acetate 1% ophthalmic drops.\"}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce6iHhvWGi34xpEusHXrk",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 994,
+        "output_tokens": 56,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "choice": 1,
+      "reason": "\"PRED/ACE drops 1%\" abbreviates prednisolone acetate 1% ophthalmic drops."
+    }
+  }
+}

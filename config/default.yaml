@@ -77,12 +77,44 @@ agent:
 confidence:
   auto_accept_min: 0.85
   fuzzy_threshold: 0.88
+  # MEASURED IN WAVE 4 AND LEFT ALONE ON PURPOSE. 0.82 is a threshold calibrated
+  # for a semantic embedder. The default adapter is HashingEmbeddingClient, the
+  # lexical char-n-gram vectoriser AGENT_CONTRACT §4 chose so that tier 3 costs
+  # nothing and needs no extra key, and its top-1 cosine over the 99 training
+  # lines the cheap tiers do not resolve runs p50 0.475 / p90 0.726: exactly ONE
+  # line of 321 clears 0.82, so tier 3 resolves 1 line and tier 4 pays for 94.
+  #
+  # It is NOT lowered here, for two reasons. eval/baselines/matching.json has to
+  # describe the committed configuration — a baseline tuned before it was first
+  # recorded is not a baseline — and lowering it trades cost for accuracy at a
+  # measured rate: at 0.50 the shortlist's recall@1 is 40/97, so tier 3 would
+  # resolve ~40 lines at ~59% where tier 4 resolves 79 at 98.73%. The three
+  # honest ways out, all of which need a re-record of fixtures/llm/adjudication,
+  # are in docs/WAVE_4_REPORT.md §5.
   embedding_threshold: 0.82
   ambiguity_delta: 0.03
   consensus_fields:
     - unit_price
     - quantity
     - strength_value
+  # spec §3.5, which opens by calling this set configurable. decision/ is the
+  # pure layer and may not read settings, so decision/confidence.py mirrors this
+  # list as DEFAULT_REQUIRED_FIELDS and takes required_fields as a keyword; the
+  # composition root passes this value. tests/test_wave4_integration.py pins the
+  # two against each other so they cannot drift into two definitions of
+  # "actionable". lead_time_days is absent because §3.5 names it optional
+  # outright; product_text is absent because §3.5 omits it.
+  required_fields:
+    - inn
+    - strength_value
+    - strength_unit
+    - dosage_form
+    - pack_size
+    - quantity
+    - unit_price
+    - currency
+    - incoterm
+    - shelf_life_months
 
 risk:
   min_shelf_life_months: 24

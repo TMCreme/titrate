@@ -1,0 +1,977 @@
+{
+  "split": "train",
+  "quotes": 90,
+  "lines": 321,
+  "distribution": [
+    {
+      "tier": "exact",
+      "lines": 214,
+      "share": 0.6666666666666666,
+      "scored": 213,
+      "correct": 213,
+      "accuracy": 1.0,
+      "unaligned": 1
+    },
+    {
+      "tier": "fuzzy",
+      "lines": 8,
+      "share": 0.024922118380062305,
+      "scored": 8,
+      "correct": 8,
+      "accuracy": 1.0,
+      "unaligned": 0
+    },
+    {
+      "tier": "embedding",
+      "lines": 1,
+      "share": 0.003115264797507788,
+      "scored": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "unaligned": 0
+    },
+    {
+      "tier": "llm",
+      "lines": 79,
+      "share": 0.24610591900311526,
+      "scored": 79,
+      "correct": 78,
+      "accuracy": 0.9873417721518988,
+      "unaligned": 0
+    },
+    {
+      "tier": "none",
+      "lines": 19,
+      "share": 0.059190031152647975,
+      "scored": 19,
+      "correct": 1,
+      "accuracy": 0.05263157894736842,
+      "unaligned": 0
+    }
+  ],
+  "accuracy": {
+    "scored_lines": 320,
+    "correct_lines": 301,
+    "accuracy": 0.940625,
+    "unaligned_lines": 1
+  },
+  "economics": {
+    "model_free_lines": 222,
+    "model_free_share": 0.6915887850467289,
+    "lines_with_a_model_call": 94,
+    "model_calls": 94,
+    "model_calls_per_quote": 1.0444444444444445,
+    "cost_usd": "0.603910",
+    "cost_per_quote_usd": "0.006710",
+    "by_purpose": [
+      {
+        "purpose": "adjudication",
+        "calls": 94,
+        "calls_per_quote": 1.0444444444444445,
+        "cost_usd": "0.603910",
+        "cost_per_quote_usd": "0.006710"
+      }
+    ]
+  },
+  "latency_ms": {
+    "note": "cascade wall clock per line, excluding the provider round trip (the model call is replayed from a fixture)",
+    "p50": 1,
+    "p95": 10,
+    "max": 58
+  },
+  "model_latency_ms": {
+    "note": "provider latency as recorded at call time, per model call",
+    "calls": 94,
+    "p50": 3698,
+    "p95": 4874,
+    "max": 5157
+  },
+  "per_quote": [
+    {
+      "quote_id": "1ac5bf3b-ab4c-522d-8475-e1172959c3fe",
+      "lines": 5,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 4,
+        "fuzzy": 1
+      }
+    },
+    {
+      "quote_id": "a62b0946-c985-50b8-b07f-dceaf7ebcb2d",
+      "lines": 3,
+      "model_calls": 1,
+      "cost_usd": "0.006520",
+      "tiers": {
+        "exact": 2,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "3829b03f-8815-51d2-be8f-d05a7c316eda",
+      "lines": 5,
+      "model_calls": 1,
+      "cost_usd": "0.008840",
+      "tiers": {
+        "exact": 4,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "748a281f-fab7-5f8c-a192-36a58b2616fd",
+      "lines": 4,
+      "model_calls": 2,
+      "cost_usd": "0.012895",
+      "tiers": {
+        "exact": 2,
+        "llm": 1,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "84bee7d6-2673-5d26-a451-c03d7c876934",
+      "lines": 4,
+      "model_calls": 1,
+      "cost_usd": "0.006070",
+      "tiers": {
+        "exact": 3,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "8ef173f0-46be-54c4-9038-b318a2091902",
+      "lines": 2,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 2
+      }
+    },
+    {
+      "quote_id": "86d958cf-2987-507a-968f-026abbd5ed47",
+      "lines": 3,
+      "model_calls": 3,
+      "cost_usd": "0.019495",
+      "tiers": {
+        "llm": 3
+      }
+    },
+    {
+      "quote_id": "e9fdc704-8c68-5f68-94c7-0304e5d57e7d",
+      "lines": 3,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 3
+      }
+    },
+    {
+      "quote_id": "99db8777-cfa5-512e-93d3-7f328b18d8ed",
+      "lines": 4,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 3,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "2bff2c38-b16d-5452-bc43-2dfa89fc4471",
+      "lines": 3,
+      "model_calls": 1,
+      "cost_usd": "0.006340",
+      "tiers": {
+        "exact": 2,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "1b3fc0eb-e862-53e9-9a0c-d71398e59ae4",
+      "lines": 5,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 5
+      }
+    },
+    {
+      "quote_id": "e0a430b9-28d5-5730-b5fd-2b76f8d4a210",
+      "lines": 1,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "fuzzy": 1
+      }
+    },
+    {
+      "quote_id": "cec5eac3-fd86-501b-a5ad-3db25b9665a1",
+      "lines": 5,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 4,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "fc275ab3-35d3-5846-8b93-af7af041817b",
+      "lines": 4,
+      "model_calls": 1,
+      "cost_usd": "0.006435",
+      "tiers": {
+        "exact": 3,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "0893c50a-7848-5332-a43a-d7ef508b57d7",
+      "lines": 5,
+      "model_calls": 2,
+      "cost_usd": "0.011980",
+      "tiers": {
+        "exact": 3,
+        "llm": 1,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "dc70f01d-0bb7-5c5a-80fe-7c66e162a19f",
+      "lines": 6,
+      "model_calls": 1,
+      "cost_usd": "0.008445",
+      "tiers": {
+        "exact": 5,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "607ef9a6-e4ea-54b7-9a37-695f9dc5bd15",
+      "lines": 6,
+      "model_calls": 5,
+      "cost_usd": "0.035115",
+      "tiers": {
+        "exact": 1,
+        "llm": 5
+      }
+    },
+    {
+      "quote_id": "348fb271-a1bf-50de-abe3-adc1b51790d5",
+      "lines": 4,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 4
+      }
+    },
+    {
+      "quote_id": "ee4a3167-5299-51ac-9b49-ecee70ae4e92",
+      "lines": 2,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 2
+      }
+    },
+    {
+      "quote_id": "b647909c-3de6-536f-89a1-8d9db1af8ab0",
+      "lines": 3,
+      "model_calls": 1,
+      "cost_usd": "0.006040",
+      "tiers": {
+        "exact": 2,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "f9ac6b50-efe3-5d81-90bc-24645c08f1a4",
+      "lines": 5,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 5
+      }
+    },
+    {
+      "quote_id": "ea9b9038-8ae4-5123-b2a6-518fcba33036",
+      "lines": 2,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 2
+      }
+    },
+    {
+      "quote_id": "a9cc3702-e476-572d-b545-98b9bc949d56",
+      "lines": 5,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 5
+      }
+    },
+    {
+      "quote_id": "b5fb247e-1bdd-5b02-b688-73b944e2b8c6",
+      "lines": 3,
+      "model_calls": 1,
+      "cost_usd": "0.006055",
+      "tiers": {
+        "exact": 2,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "ab699a3d-5292-5cf5-8f3a-c0d5cda215fe",
+      "lines": 2,
+      "model_calls": 1,
+      "cost_usd": "0.006215",
+      "tiers": {
+        "exact": 1,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "44e056db-5d78-5e3c-9038-9f439b8c6c9c",
+      "lines": 3,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 3
+      }
+    },
+    {
+      "quote_id": "b09b7e9a-6cf1-523b-a1a5-7c6a16bdb985",
+      "lines": 2,
+      "model_calls": 1,
+      "cost_usd": "0.005980",
+      "tiers": {
+        "exact": 1,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "7b30f102-6a98-54a8-9054-7e1bf8ac5115",
+      "lines": 6,
+      "model_calls": 2,
+      "cost_usd": "0.012270",
+      "tiers": {
+        "exact": 4,
+        "llm": 1,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "7c4b4b13-5e19-5d26-86e6-a08865a64dc0",
+      "lines": 3,
+      "model_calls": 1,
+      "cost_usd": "0.006315",
+      "tiers": {
+        "exact": 2,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "e80b56c0-b366-5b7d-99e3-0c2738121d3e",
+      "lines": 5,
+      "model_calls": 2,
+      "cost_usd": "0.012570",
+      "tiers": {
+        "exact": 2,
+        "llm": 2,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "6b1fe738-4321-5a70-ae9c-8df20b796b28",
+      "lines": 4,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 4
+      }
+    },
+    {
+      "quote_id": "579eab34-f7c0-5c26-9878-7d3872f8db3f",
+      "lines": 1,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 1
+      }
+    },
+    {
+      "quote_id": "c7439aed-b2c3-5c03-910b-4b0e4c3dc1d4",
+      "lines": 2,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 2
+      }
+    },
+    {
+      "quote_id": "ad56871b-d906-5c50-8882-711d54d7ec02",
+      "lines": 3,
+      "model_calls": 2,
+      "cost_usd": "0.012110",
+      "tiers": {
+        "exact": 1,
+        "llm": 2
+      }
+    },
+    {
+      "quote_id": "e6706baa-232f-5da7-a65f-ed9572a73d6f",
+      "lines": 3,
+      "model_calls": 1,
+      "cost_usd": "0.006440",
+      "tiers": {
+        "exact": 1,
+        "fuzzy": 1,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "b19884b7-787a-57a0-911e-537b3434e851",
+      "lines": 6,
+      "model_calls": 2,
+      "cost_usd": "0.012530",
+      "tiers": {
+        "exact": 4,
+        "llm": 1,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "02ca0b6b-d497-57c1-b700-816d06320dfc",
+      "lines": 1,
+      "model_calls": 1,
+      "cost_usd": "0.006375",
+      "tiers": {
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "9d65a45b-c3bf-5ba3-aaf2-527d136b044b",
+      "lines": 6,
+      "model_calls": 3,
+      "cost_usd": "0.019020",
+      "tiers": {
+        "exact": 3,
+        "llm": 3
+      }
+    },
+    {
+      "quote_id": "440d5fca-577c-5378-a11c-9160d92bd6e7",
+      "lines": 1,
+      "model_calls": 1,
+      "cost_usd": "0.006590",
+      "tiers": {
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "f2f65e44-21af-5307-b7c0-79fca1aa4748",
+      "lines": 5,
+      "model_calls": 1,
+      "cost_usd": "0.008815",
+      "tiers": {
+        "exact": 4,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "6bd5bfcd-9ceb-5d39-a605-2cece381c522",
+      "lines": 4,
+      "model_calls": 1,
+      "cost_usd": "0.006230",
+      "tiers": {
+        "exact": 3,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "95ecbf92-c636-5d4b-9813-085e8519a033",
+      "lines": 3,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 3
+      }
+    },
+    {
+      "quote_id": "eb892a9b-37e6-50a4-b900-4bcf2b6686a2",
+      "lines": 2,
+      "model_calls": 1,
+      "cost_usd": "0.006095",
+      "tiers": {
+        "exact": 1,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "81fca821-49f9-56fa-8efa-98a4a526fdfd",
+      "lines": 5,
+      "model_calls": 3,
+      "cost_usd": "0.018740",
+      "tiers": {
+        "exact": 2,
+        "llm": 3
+      }
+    },
+    {
+      "quote_id": "27bdb6df-cb30-525c-9921-68471ca35322",
+      "lines": 2,
+      "model_calls": 1,
+      "cost_usd": "0.006015",
+      "tiers": {
+        "exact": 1,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "28de1581-dc63-5ef6-b461-ac5d3684bf38",
+      "lines": 6,
+      "model_calls": 3,
+      "cost_usd": "0.018630",
+      "tiers": {
+        "exact": 3,
+        "llm": 3
+      }
+    },
+    {
+      "quote_id": "1ef6780d-bc01-5e4b-88cd-cf364879a83d",
+      "lines": 3,
+      "model_calls": 1,
+      "cost_usd": "0.005985",
+      "tiers": {
+        "exact": 2,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "7e01d9f1-220b-559d-975b-61cff0e10e45",
+      "lines": 2,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 2
+      }
+    },
+    {
+      "quote_id": "a3aff090-ee90-5bdd-93b4-c98bac9f3ed9",
+      "lines": 5,
+      "model_calls": 1,
+      "cost_usd": "0.006280",
+      "tiers": {
+        "exact": 4,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "4e9614fc-36d7-52d8-a726-bf38e461be60",
+      "lines": 2,
+      "model_calls": 1,
+      "cost_usd": "0.005910",
+      "tiers": {
+        "exact": 1,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "452285fb-a306-53fc-9de4-f295b0a1c654",
+      "lines": 3,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 3
+      }
+    },
+    {
+      "quote_id": "baf631f9-61fa-527c-ac47-869c024d2081",
+      "lines": 3,
+      "model_calls": 1,
+      "cost_usd": "0.006330",
+      "tiers": {
+        "exact": 2,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "afd84229-052b-5533-8605-61ab18571616",
+      "lines": 1,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 1
+      }
+    },
+    {
+      "quote_id": "6ff05dd1-be43-503e-9f56-f1ec06837736",
+      "lines": 4,
+      "model_calls": 1,
+      "cost_usd": "0.006210",
+      "tiers": {
+        "exact": 3,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "6a1cf6f3-8801-5c71-9d82-5c1427320227",
+      "lines": 6,
+      "model_calls": 3,
+      "cost_usd": "0.018640",
+      "tiers": {
+        "exact": 3,
+        "llm": 3
+      }
+    },
+    {
+      "quote_id": "d32c03c3-6dae-5f25-b3bf-b2b6b687ab71",
+      "lines": 1,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "fuzzy": 1
+      }
+    },
+    {
+      "quote_id": "27fac6cd-62e5-5968-b016-29cce6448217",
+      "lines": 1,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "fuzzy": 1
+      }
+    },
+    {
+      "quote_id": "2a53fd8f-0bae-5593-b642-f53b387ae39a",
+      "lines": 1,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 1
+      }
+    },
+    {
+      "quote_id": "e6ef091b-bf16-568b-8a01-1aa39abdb808",
+      "lines": 2,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 2
+      }
+    },
+    {
+      "quote_id": "088a350b-8fb2-5933-bef7-9fc84d9dde86",
+      "lines": 6,
+      "model_calls": 2,
+      "cost_usd": "0.012325",
+      "tiers": {
+        "exact": 4,
+        "llm": 2
+      }
+    },
+    {
+      "quote_id": "65b0443d-18d7-5ec4-b228-11c3cfc19138",
+      "lines": 2,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 2
+      }
+    },
+    {
+      "quote_id": "538db522-14ce-584f-82cc-5e046adc700b",
+      "lines": 2,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 2
+      }
+    },
+    {
+      "quote_id": "84ee3ced-e690-5701-a6f3-cbab89bf33b7",
+      "lines": 1,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 1
+      }
+    },
+    {
+      "quote_id": "5fbc7b88-f151-5e55-ad0b-ca76f3d0258d",
+      "lines": 4,
+      "model_calls": 1,
+      "cost_usd": "0.006400",
+      "tiers": {
+        "exact": 3,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "8455dcc8-0ead-5de4-8490-7fadf9b480fe",
+      "lines": 5,
+      "model_calls": 1,
+      "cost_usd": "0.006660",
+      "tiers": {
+        "exact": 4,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "86ef3c7a-c90a-571d-82db-fd27e838e1d8",
+      "lines": 6,
+      "model_calls": 2,
+      "cost_usd": "0.016860",
+      "tiers": {
+        "exact": 4,
+        "llm": 2
+      }
+    },
+    {
+      "quote_id": "1e130272-2d5d-5374-a4f0-a2fe3446edcf",
+      "lines": 6,
+      "model_calls": 2,
+      "cost_usd": "0.012180",
+      "tiers": {
+        "exact": 4,
+        "llm": 2
+      }
+    },
+    {
+      "quote_id": "bf680f35-e702-5048-aa4c-956851f654a2",
+      "lines": 5,
+      "model_calls": 2,
+      "cost_usd": "0.012140",
+      "tiers": {
+        "exact": 2,
+        "fuzzy": 1,
+        "llm": 2
+      }
+    },
+    {
+      "quote_id": "62b4c45b-62a9-57b1-9f83-52f109f07598",
+      "lines": 6,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 6
+      }
+    },
+    {
+      "quote_id": "b602d898-cf65-5da2-9afe-f9e48d27ffbf",
+      "lines": 4,
+      "model_calls": 1,
+      "cost_usd": "0.006000",
+      "tiers": {
+        "exact": 2,
+        "embedding": 1,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "f8e3feb4-6e73-5ea6-8553-8fb8b01ce867",
+      "lines": 4,
+      "model_calls": 2,
+      "cost_usd": "0.012095",
+      "tiers": {
+        "exact": 2,
+        "llm": 2
+      }
+    },
+    {
+      "quote_id": "1dddf433-2e61-50fe-8761-b6265331ffe2",
+      "lines": 6,
+      "model_calls": 3,
+      "cost_usd": "0.018750",
+      "tiers": {
+        "exact": 2,
+        "fuzzy": 1,
+        "llm": 3
+      }
+    },
+    {
+      "quote_id": "91f44f80-2194-56ce-a25e-3a4b5f8c1c09",
+      "lines": 2,
+      "model_calls": 2,
+      "cost_usd": "0.012005",
+      "tiers": {
+        "llm": 1,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "8826f575-7131-5813-a8fb-fcab415bfa6b",
+      "lines": 5,
+      "model_calls": 2,
+      "cost_usd": "0.016290",
+      "tiers": {
+        "exact": 3,
+        "llm": 2
+      }
+    },
+    {
+      "quote_id": "05048bac-876d-5ce3-8708-c253d6922164",
+      "lines": 5,
+      "model_calls": 4,
+      "cost_usd": "0.024510",
+      "tiers": {
+        "exact": 1,
+        "llm": 4
+      }
+    },
+    {
+      "quote_id": "a74caf8d-a012-5d52-bfe7-0d566b564cf8",
+      "lines": 6,
+      "model_calls": 4,
+      "cost_usd": "0.024620",
+      "tiers": {
+        "exact": 2,
+        "llm": 3,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "fd157e90-563b-586f-9fe0-bdfd40a0c163",
+      "lines": 4,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 3,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "790c5dcf-656f-5c3b-90d5-789a06cc7431",
+      "lines": 3,
+      "model_calls": 1,
+      "cost_usd": "0.006180",
+      "tiers": {
+        "exact": 2,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "9c0c8f2a-d3d4-50e8-980d-675f6533ffd9",
+      "lines": 5,
+      "model_calls": 2,
+      "cost_usd": "0.013030",
+      "tiers": {
+        "exact": 3,
+        "llm": 2
+      }
+    },
+    {
+      "quote_id": "9e98686c-5dfa-5923-9ec0-08fdcbe856f9",
+      "lines": 2,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 2
+      }
+    },
+    {
+      "quote_id": "6c263a8e-af52-5180-92cc-3ab8b5c69af0",
+      "lines": 2,
+      "model_calls": 2,
+      "cost_usd": "0.011845",
+      "tiers": {
+        "llm": 2
+      }
+    },
+    {
+      "quote_id": "f9985e38-0a0c-5018-b17d-9276bae31e63",
+      "lines": 2,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 2
+      }
+    },
+    {
+      "quote_id": "4980be97-fa33-5721-9bf2-e50bd401b7d1",
+      "lines": 1,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 1
+      }
+    },
+    {
+      "quote_id": "ea00b74d-9b00-5b3a-8018-d04e696175c7",
+      "lines": 2,
+      "model_calls": 1,
+      "cost_usd": "0.006570",
+      "tiers": {
+        "exact": 1,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "374cb4ba-a47d-5985-8e61-01f528dbc480",
+      "lines": 5,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 5
+      }
+    },
+    {
+      "quote_id": "9a0a05ee-bdad-5246-81b0-743867951833",
+      "lines": 2,
+      "model_calls": 1,
+      "cost_usd": "0.006080",
+      "tiers": {
+        "fuzzy": 1,
+        "llm": 1
+      }
+    },
+    {
+      "quote_id": "28d4083c-f1ca-5ae5-847d-88ba565ef909",
+      "lines": 6,
+      "model_calls": 2,
+      "cost_usd": "0.012500",
+      "tiers": {
+        "exact": 4,
+        "llm": 2
+      }
+    },
+    {
+      "quote_id": "2f765731-86fb-5c60-8bd4-615371e91ea7",
+      "lines": 2,
+      "model_calls": 0,
+      "cost_usd": "0",
+      "tiers": {
+        "exact": 2
+      }
+    },
+    {
+      "quote_id": "2fe1a35c-96d1-5273-9fc8-4c2079711c54",
+      "lines": 3,
+      "model_calls": 1,
+      "cost_usd": "0.005880",
+      "tiers": {
+        "exact": 2,
+        "none": 1
+      }
+    },
+    {
+      "quote_id": "a1155f0b-721c-5d55-81a7-d10002614900",
+      "lines": 6,
+      "model_calls": 1,
+      "cost_usd": "0.006465",
+      "tiers": {
+        "exact": 5,
+        "llm": 1
+      }
+    }
+  ],
+  "configuration": {
+    "stop_after": "llm",
+    "fuzzy_threshold": "0.88",
+    "embedding_threshold": "0.82",
+    "ambiguity_delta": "0.03",
+    "embedding_provider": "hashing",
+    "embedding_model_id": "hashing-char-tfidf-v1",
+    "adjudication_model": "claude-opus-5",
+    "adjudication_effort": "low"
+  }
+}

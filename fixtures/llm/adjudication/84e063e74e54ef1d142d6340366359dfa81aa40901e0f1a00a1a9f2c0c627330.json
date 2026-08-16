@@ -1,0 +1,65 @@
+{
+  "hash": "84e063e74e54ef1d142d6340366359dfa81aa40901e0f1a00a1a9f2c0c627330",
+  "request": {
+    "effort": "low",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "adjudication",
+    "schema_name": "Adjudication",
+    "system": "You identify pharmaceutical products. A buyer has received a supplier quotation line, and a search has narrowed a product catalogue down to a few candidates. Say which candidate, if any, is the same product as the quoted item.\n\nThe quoted text may be a brand name (Panadol is paracetamol), an abbreviation, a misspelling, or the product written with its strength and dosage form attached. Any of those can still be the same product as a candidate.\n\nTwo products are the same only if they are the same active ingredient at the same strength in the same dosage form. A different strength is a different product. A different dosage form is a different product. A single molecule is not the same product as a combination that contains it.\n\nIf none of the candidates is genuinely the same product, return null. Returning null is a correct and expected answer, not a failure: quotations routinely name products this catalogue does not carry, and the buyer's system handles an unmatched line by asking a human. A wrong match is not handled at all, because it looks exactly like a right one. Do not pick the closest candidate when none of them matches.",
+    "user": "Quoted product text: HALO/DEC\nQuoted strength: 50mg/ml\nQuoted dosage form: injection\nQuoted pack size: 100\n\nCatalogue candidates:\n1. delamanid 50mg tablet (also known as: dellamanid, ddelamanid)\n2. haloperidol decanoate 50mg/ml injection (also known as: Haldol, haloperidol decanuate)\n3. dexamethasone 4mg/ml injection (also known as: dexametahsone, dexamehasone)\n4. dexamethasone 500mcg tablet (also known as: dexametahsone, dexamehasone)\n5. deferoxamine mesylate 500mg injection (also known as: deferxamine mesylate, defroxamine mesylate)\n\nWhich candidate is the same product? Answer with a number from 1 to 5, or null if none of them is."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 43,
+      "cost_usd": "0.006070",
+      "latency_ms": 5157,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 999,
+      "purpose": "adjudication"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "choice": 2,
+            "reason": "HALO/DEC at 50mg/ml injection is haloperidol decanoate."
+          },
+          "text": "{\"choice\":2,\"reason\":\"HALO/DEC at 50mg/ml injection is haloperidol decanoate.\"}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce6hxq1cuFfJ5SrB12LWv",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 999,
+        "output_tokens": 43,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "choice": 2,
+      "reason": "HALO/DEC at 50mg/ml injection is haloperidol decanoate."
+    }
+  }
+}
