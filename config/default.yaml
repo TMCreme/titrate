@@ -35,7 +35,10 @@ llm:
     extraction_repair: claude-opus-5
     adjudication: claude-opus-5
     consensus: claude-opus-5
-    drafting: claude-opus-5
+    # Sonnet rather than Opus: the draft is prose, and the commercially
+    # dangerous part — inventing a price — is caught by a deterministic guard,
+    # not by model judgement. A budget decision, reversible in this line.
+    drafting: claude-sonnet-5
     simulation: claude-haiku-4-5
     generation: claude-haiku-4-5
 

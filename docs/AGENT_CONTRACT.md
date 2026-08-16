@@ -146,7 +146,7 @@ Provider is Anthropic; SDK is `anthropic` (Python). No provider SDK import outsi
 | `extraction_repair` | `claude-opus-5` | `medium` | It already failed once at low |
 | `adjudication` | `claude-opus-5` | `low` | Pick-one-of-five from a shortlist; fires on a minority of lines |
 | `consensus` | `claude-opus-5` | `medium` | Independent second look on the three expensive fields — see §5 |
-| `drafting` | `claude-opus-5` | `low` | Outbound text in the buyer's name; the autonomy boundary sits here (spec §4.5) |
+| `drafting` | `claude-sonnet-5` | `low` | Outbound prose. The autonomy boundary sits here (spec §4.5), but it is held by a deterministic price-invention guard and a human approval step, not by model judgement — so this is where budget is recovered |
 | `simulation` | `claude-haiku-4-5` | `low` | Persona *structure* is seeded RNG (§I7); only wording comes from the model |
 | `generation` | `claude-haiku-4-5` | `medium` | Synthetic corpus. The bar is "messy and varied", not "correct" — ground truth is written first, so the model cannot get the data wrong |
 
@@ -158,19 +158,31 @@ The two Haiku defaults are a **budget decision, not a quality judgement**, and t
 
 Development recording runs against a real key. The ceiling for total lifetime spend is **USD 10.00**, enforced in code, not by hope.
 
-Estimated cost of one clean full-corpus recording pass, at the defaults above:
+**Position as of the end of Wave 3 — measured, not estimated:**
 
-| Purpose | Calls | Est. cost | If Opus |
+| Purpose | Calls | Actual | Original estimate |
 |---|---:|---:|---:|
-| `generation` (120 quotes) | 120 | $0.78 | $3.90 |
-| `extraction` (90 train) | 90 | $2.39 | $2.39 |
-| `consensus` | ~90 | $0.61 | $0.61 |
-| `adjudication` (tier-4 only) | ~45 | $0.41 | $0.41 |
-| `drafting` | ~80 | $1.00 | $1.00 |
-| `simulation` | ~80 | $0.26 | $1.28 |
-| **Total** | | **≈ $5.45** | **≈ $9.59** |
+| `generation` (120 quotes, 2-attempt ladder) | 133 | **$0.40** | $0.78 |
+| `extraction` (90 train + probes) | 95 | **$5.88** | $2.39 |
+| `extraction_repair` | 1 | **$0.05** | — |
+| **Spent** | **229** | **$6.33** | |
+| **Remaining of $10.00** | | **$3.67** | |
 
-An all-Opus corpus costs ≈$9.59 against a $10 ceiling — one clean pass with ~$0.40 to spare, so a single prompt change that forces a re-record would exceed it. Moving `generation` and `simulation` (where the model supplies wording, not judgement) to Haiku leaves **≈$4.55 of headroom** — roughly one full re-record. That is the trade being made, and it is reversible in one YAML line if a Haiku-generated corpus turns out too bland to exercise the extractor.
+**The extraction estimate was wrong by 2.4×, and the reason is worth recording: `claude-opus-5` runs adaptive thinking when the `thinking` parameter is omitted.** Measured cost is **$0.063/quote** — roughly $0.023 fixed plus $0.0107 per line. Disabling thinking was probed on the same three quotes and rejected: `thinking_tokens == 0` on every adaptive call, so there was nothing to save (0.8% cheaper) and quality was worse.
+
+Budget any future per-quote model work at **$0.063**, not at the pre-Wave-3 guesses.
+
+**What remains must fit $3.67:**
+
+| Purpose | Est. | Note |
+|---|---:|---|
+| `adjudication` (tier-4 only) | $0.41 | Fires on a minority of lines |
+| `simulation` (~80 replies) | $0.26 | Haiku |
+| `drafting` (~80 drafts) | $0.40 | Moved to Sonnet, from $1.00 on Opus |
+| Wave 8 holdout run (30 quotes) | $1.89 | 30 × $0.063. **Non-negotiable** — it is the one honest measurement the project gets |
+| **Total** | **≈ $2.96** | leaving ≈$0.70 |
+
+`drafting` moved to Sonnet specifically to buy that margin. If a wave needs to spend more, the money comes from `adjudication` (cheaper tier-4 model) or `simulation` — **never** from the holdout run.
 
 Treat fixtures as expensive artefacts: commit them in the same commit as the code that produced them (`plan.md` §Recording discipline) so they are never silently invalidated.
 
