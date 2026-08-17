@@ -1,0 +1,137 @@
+{
+  "hash": "285c8b10378056946d9385e79d8b9e3571f86c8307a9deb0eeb505d8a0e394b1",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "consensus",
+    "schema_name": "ConsensusExtraction",
+    "system": "You are checking a small number of values in a supplier quotation for pharmaceutical products. This is a second, independent reading: someone else has already read this document, and you are not being shown what they found.\n\nFor every line item in the document, and for each value you are asked for, first find the exact run of characters on the page that states it, then report the value and that quoted substring together. Quote the page verbatim, including its own spelling, punctuation and thousands separators — the quote is evidence that the value was read rather than assumed, and it is what a human is shown when the two readings disagree.\n\nIf the document does not state a value for a line, report it as null and quote nothing. Do not compute it, do not carry it down from the line above, and do not take it from a total. A value you worked out is not a second reading of the page, and reporting one would silently confirm a mistake rather than catch it.\n\nReport the line items in the order they appear on the page, one entry each, and copy each line's product text exactly as printed so the lines can be lined up.\n\nNumbers are strings. Copy the digits as printed, with no rounding and no arithmetic.",
+    "user": "--- BEGIN DOCUMENT ---\nFrom: Blue Nile Pharmaceutical Industries\nEmail: sales@bluenile-pharma.example\nTo: Axmed Procurement <procurement@axmed.example>\n\n26 December 2025\n\nDear Procurement Team,\n\nThank you for your inquiry. We are pleased to submit our quotation for the\npharmaceutical items listed below. All prices are quoted CIP and valid for your\nreview.\n\nReference: BNP-26-9390\n\nQUOTATION DETAILS\n\nProduct                          Strength    Form      Pack  Qty     Unit Price\n-----------------------------    ----------  -------   ----  ------  ----------\nheparin sodium                   5000 IU/ml  injection 50    25,000  USD 0.6874\nnifurtimox                       120 mg      tablet    20    400     USD 0.2428\ndiethylcarbamazine citrate       50 mg       tablet    30    75,000  USD 0.0109\nTIOT/BRO                         18 mcg      inhaler   3     15,000  USD 0.1671\n\n\nDELIVERY INFORMATION\n\nProduct                          Shelf Life  Lead Time\n-----------------------------    ----------  ----------\nheparin sodium                   36 months   60 days\nnifurtimox                       24 months   30 days\ndiethylcarbamazine citrate       24 months   45 days\nTIOT/BRO                         60 months   28 days\n\n\nWe confirm availability for all items and look forward to your order.\n\nBest regards,\n\nBlue Nile Pharmaceutical Industries\nExport Sales Division\nsales@bluenile-pharma.example\n--- END DOCUMENT ---\n\nFor every line item, report:\n- the unit price (the price of one unit, not the line total)\n- the quantity ordered\n- the numeric strength (the number only, without its unit)\n\nand, for each one, the exact substring of the document you read it from."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 352,
+      "cost_usd": "0.019075",
+      "latency_ms": 5290,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 2055,
+      "purpose": "consensus"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "lines": [
+              {
+                "product_text": "heparin sodium",
+                "quantity": "25,000",
+                "quantity_source": "25,000",
+                "strength_value": "5000",
+                "strength_value_source": "5000 IU/ml",
+                "unit_price": "0.6874",
+                "unit_price_source": "USD 0.6874"
+              },
+              {
+                "product_text": "nifurtimox",
+                "quantity": "400",
+                "quantity_source": "400",
+                "strength_value": "120",
+                "strength_value_source": "120 mg",
+                "unit_price": "0.2428",
+                "unit_price_source": "USD 0.2428"
+              },
+              {
+                "product_text": "diethylcarbamazine citrate",
+                "quantity": "75,000",
+                "quantity_source": "75,000",
+                "strength_value": "50",
+                "strength_value_source": "50 mg",
+                "unit_price": "0.0109",
+                "unit_price_source": "USD 0.0109"
+              },
+              {
+                "product_text": "TIOT/BRO",
+                "quantity": "15,000",
+                "quantity_source": "15,000",
+                "strength_value": "18",
+                "strength_value_source": "18 mcg",
+                "unit_price": "0.1671",
+                "unit_price_source": "USD 0.1671"
+              }
+            ]
+          },
+          "text": "{\"lines\":[{\"product_text\":\"heparin sodium\",\"unit_price\":\"0.6874\",\"unit_price_source\":\"USD 0.6874\",\"quantity\":\"25,000\",\"quantity_source\":\"25,000\",\"strength_value\":\"5000\",\"strength_value_source\":\"5000 IU/ml\"},{\"product_text\":\"nifurtimox\",\"unit_price\":\"0.2428\",\"unit_price_source\":\"USD 0.2428\",\"quantity\":\"400\",\"quantity_source\":\"400\",\"strength_value\":\"120\",\"strength_value_source\":\"120 mg\"},{\"product_text\":\"diethylcarbamazine citrate\",\"unit_price\":\"0.0109\",\"unit_price_source\":\"USD 0.0109\",\"quantity\":\"75,000\",\"quantity_source\":\"75,000\",\"strength_value\":\"50\",\"strength_value_source\":\"50 mg\"},{\"product_text\":\"TIOT/BRO\",\"unit_price\":\"0.1671\",\"unit_price_source\":\"USD 0.1671\",\"quantity\":\"15,000\",\"quantity_source\":\"15,000\",\"strength_value\":\"18\",\"strength_value_source\":\"18 mcg\"}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8Ex2U2ni2eMyULxGmNG",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2055,
+        "output_tokens": 352,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "lines": [
+        {
+          "product_text": "heparin sodium",
+          "quantity": "25,000",
+          "quantity_source": "25,000",
+          "strength_value": "5000",
+          "strength_value_source": "5000 IU/ml",
+          "unit_price": "0.6874",
+          "unit_price_source": "USD 0.6874"
+        },
+        {
+          "product_text": "nifurtimox",
+          "quantity": "400",
+          "quantity_source": "400",
+          "strength_value": "120",
+          "strength_value_source": "120 mg",
+          "unit_price": "0.2428",
+          "unit_price_source": "USD 0.2428"
+        },
+        {
+          "product_text": "diethylcarbamazine citrate",
+          "quantity": "75,000",
+          "quantity_source": "75,000",
+          "strength_value": "50",
+          "strength_value_source": "50 mg",
+          "unit_price": "0.0109",
+          "unit_price_source": "USD 0.0109"
+        },
+        {
+          "product_text": "TIOT/BRO",
+          "quantity": "15,000",
+          "quantity_source": "15,000",
+          "strength_value": "18",
+          "strength_value_source": "18 mcg",
+          "unit_price": "0.1671",
+          "unit_price_source": "USD 0.1671"
+        }
+      ]
+    }
+  }
+}

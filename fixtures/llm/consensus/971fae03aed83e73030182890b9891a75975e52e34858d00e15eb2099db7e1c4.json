@@ -1,0 +1,119 @@
+{
+  "hash": "971fae03aed83e73030182890b9891a75975e52e34858d00e15eb2099db7e1c4",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "consensus",
+    "schema_name": "ConsensusExtraction",
+    "system": "You are checking a small number of values in a supplier quotation for pharmaceutical products. This is a second, independent reading: someone else has already read this document, and you are not being shown what they found.\n\nFor every line item in the document, and for each value you are asked for, first find the exact run of characters on the page that states it, then report the value and that quoted substring together. Quote the page verbatim, including its own spelling, punctuation and thousands separators — the quote is evidence that the value was read rather than assumed, and it is what a human is shown when the two readings disagree.\n\nIf the document does not state a value for a line, report it as null and quote nothing. Do not compute it, do not carry it down from the line above, and do not take it from a total. A value you worked out is not a second reading of the page, and reporting one would silently confirm a mistake rather than catch it.\n\nReport the line items in the order they appear on the page, one entry each, and copy each line's product text exactly as printed so the lines can be lined up.\n\nNumbers are strings. Copy the digits as printed, with no rounding and no arithmetic.",
+    "user": "--- BEGIN DOCUMENT ---\n[[ page 1 of 1 ]]\nBLUE NILE PHARMACEUTICAL INDUSTRIES\nCairo, Egypt\nsales@bluenile-pharma.example\nQUOTATION\nReference: BNP-26-4563\nDate: 26 February 2026\nTo: Axmed Procurement\nprocurement@axmed.example\nDear Valued Customer,\nThank you for your inquiry. We are pleased to submit the following\nquotation for your consideration. All prices are quoted EXW our\nfacility in Cairo.\nITEM 1 - CALC/FOL 15 mg tablets\nPack size: 30 tablets per pack\nQuantity: 600 packs\nUnit price: USD 0.0316 per pack\nShelf life: 60 months\nLead time: 60 days\nITEM 2 - PHEN/SOD 100 mg capsules\nPack size: 30 capsules per pack\nQuantity: 600 packs\nUnit price: USD 0.1922 per pack\nShelf life: 36 months\nLead time: 14 days\nITEM 3 - CHLO/HYD 100 mg tablets\nPack size: 10 tablets per pack\nQuantity: 2,500 packs\nUnit price: USD 0.0166 per pack\nShelf life: 36 months\nLead time: 45 days\nThis quotation is valid and ready for your review. Please contact us\nshould you require any additional information or wish to place an order.\nBest regards,\nBlue Nile Pharmaceutical Industries\nSales Department\n--- END DOCUMENT ---\n\nFor every line item, report:\n- the unit price (the price of one unit, not the line total)\n- the quantity ordered\n- the numeric strength (the number only, without its unit)\n\nand, for each one, the exact substring of the document you read it from."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 369,
+      "cost_usd": "0.019465",
+      "latency_ms": 5496,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 2048,
+      "purpose": "consensus"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "lines": [
+              {
+                "product_text": "CALC/FOL 15 mg tablets",
+                "quantity": "600",
+                "quantity_source": "Quantity: 600 packs",
+                "strength_value": "15",
+                "strength_value_source": "CALC/FOL 15 mg tablets",
+                "unit_price": "0.0316",
+                "unit_price_source": "Unit price: USD 0.0316 per pack"
+              },
+              {
+                "product_text": "PHEN/SOD 100 mg capsules",
+                "quantity": "600",
+                "quantity_source": "Quantity: 600 packs",
+                "strength_value": "100",
+                "strength_value_source": "PHEN/SOD 100 mg capsules",
+                "unit_price": "0.1922",
+                "unit_price_source": "Unit price: USD 0.1922 per pack"
+              },
+              {
+                "product_text": "CHLO/HYD 100 mg tablets",
+                "quantity": "2,500",
+                "quantity_source": "Quantity: 2,500 packs",
+                "strength_value": "100",
+                "strength_value_source": "CHLO/HYD 100 mg tablets",
+                "unit_price": "0.0166",
+                "unit_price_source": "Unit price: USD 0.0166 per pack"
+              }
+            ]
+          },
+          "text": "{\"lines\":[{\"product_text\":\"CALC/FOL 15 mg tablets\",\"unit_price\":\"0.0316\",\"unit_price_source\":\"Unit price: USD 0.0316 per pack\",\"quantity\":\"600\",\"quantity_source\":\"Quantity: 600 packs\",\"strength_value\":\"15\",\"strength_value_source\":\"CALC/FOL 15 mg tablets\"},{\"product_text\":\"PHEN/SOD 100 mg capsules\",\"unit_price\":\"0.1922\",\"unit_price_source\":\"Unit price: USD 0.1922 per pack\",\"quantity\":\"600\",\"quantity_source\":\"Quantity: 600 packs\",\"strength_value\":\"100\",\"strength_value_source\":\"PHEN/SOD 100 mg capsules\"},{\"product_text\":\"CHLO/HYD 100 mg tablets\",\"unit_price\":\"0.0166\",\"unit_price_source\":\"Unit price: USD 0.0166 per pack\",\"quantity\":\"2,500\",\"quantity_source\":\"Quantity: 2,500 packs\",\"strength_value\":\"100\",\"strength_value_source\":\"CHLO/HYD 100 mg tablets\"}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8Eu2qmTUfpzEsbZHNbn",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2048,
+        "output_tokens": 369,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "lines": [
+        {
+          "product_text": "CALC/FOL 15 mg tablets",
+          "quantity": "600",
+          "quantity_source": "Quantity: 600 packs",
+          "strength_value": "15",
+          "strength_value_source": "CALC/FOL 15 mg tablets",
+          "unit_price": "0.0316",
+          "unit_price_source": "Unit price: USD 0.0316 per pack"
+        },
+        {
+          "product_text": "PHEN/SOD 100 mg capsules",
+          "quantity": "600",
+          "quantity_source": "Quantity: 600 packs",
+          "strength_value": "100",
+          "strength_value_source": "PHEN/SOD 100 mg capsules",
+          "unit_price": "0.1922",
+          "unit_price_source": "Unit price: USD 0.1922 per pack"
+        },
+        {
+          "product_text": "CHLO/HYD 100 mg tablets",
+          "quantity": "2,500",
+          "quantity_source": "Quantity: 2,500 packs",
+          "strength_value": "100",
+          "strength_value_source": "CHLO/HYD 100 mg tablets",
+          "unit_price": "0.0166",
+          "unit_price_source": "Unit price: USD 0.0166 per pack"
+        }
+      ]
+    }
+  }
+}

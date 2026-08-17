@@ -41,6 +41,8 @@ MODEL_MODULES: tuple[str, ...] = (
     "titrate.domain.models",
     "titrate.domain.price_models",
     "titrate.domain.events_model",
+    "titrate.domain.agent_run_model",
+    "titrate.domain.offer_model",
     "titrate.decision.risk.finding_model",
     "titrate.enrichment.matching.embedding_model",
 )

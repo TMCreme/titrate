@@ -10,6 +10,16 @@
         "prompt_tokens": 117116
       }
     },
+    "consensus": {
+      "claude-opus-5": {
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "calls": 20,
+        "completion_tokens": 8337,
+        "cost_usd": "0.417120",
+        "prompt_tokens": 41739
+      }
+    },
     "extraction": {
       "claude-opus-5": {
         "cache_creation_tokens": 0,
@@ -38,6 +48,16 @@
         "completion_tokens": 49973,
         "cost_usd": "0.401055",
         "prompt_tokens": 151190
+      }
+    },
+    "simulation": {
+      "claude-haiku-4-5": {
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "calls": 17,
+        "completion_tokens": 2393,
+        "cost_usd": "0.016226",
+        "prompt_tokens": 4261
       }
     }
   },

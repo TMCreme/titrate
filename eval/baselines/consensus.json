@@ -1,0 +1,146 @@
+{
+  "subset": {
+    "split": "train",
+    "quotes_checked": 20,
+    "quotes_in_split": 90,
+    "coverage": "20 of 90 train quotes. This baseline is a SUBSET. A full pass was priced at $1.80-$3.60 against $1.03 of discretionary budget and was not bought; see scripts/record_consensus.py.",
+    "selection": "the first N train quotes by corpus path, sorted \u2014 deterministic",
+    "quotes": [
+      {
+        "quote_id": "1ac5bf3b-ab4c-522d-8475-e1172959c3fe",
+        "path": "train/quote_000.pdf",
+        "lines": 5
+      },
+      {
+        "quote_id": "a62b0946-c985-50b8-b07f-dceaf7ebcb2d",
+        "path": "train/quote_003.txt",
+        "lines": 3
+      },
+      {
+        "quote_id": "3829b03f-8815-51d2-be8f-d05a7c316eda",
+        "path": "train/quote_004.txt",
+        "lines": 5
+      },
+      {
+        "quote_id": "748a281f-fab7-5f8c-a192-36a58b2616fd",
+        "path": "train/quote_005.pdf",
+        "lines": 4
+      },
+      {
+        "quote_id": "84bee7d6-2673-5d26-a451-c03d7c876934",
+        "path": "train/quote_006.txt",
+        "lines": 4
+      },
+      {
+        "quote_id": "8ef173f0-46be-54c4-9038-b318a2091902",
+        "path": "train/quote_007.pdf",
+        "lines": 2
+      },
+      {
+        "quote_id": "86d958cf-2987-507a-968f-026abbd5ed47",
+        "path": "train/quote_008.pdf",
+        "lines": 3
+      },
+      {
+        "quote_id": "e9fdc704-8c68-5f68-94c7-0304e5d57e7d",
+        "path": "train/quote_010.pdf",
+        "lines": 3
+      },
+      {
+        "quote_id": "99db8777-cfa5-512e-93d3-7f328b18d8ed",
+        "path": "train/quote_011.txt",
+        "lines": 4
+      },
+      {
+        "quote_id": "2bff2c38-b16d-5452-bc43-2dfa89fc4471",
+        "path": "train/quote_014.pdf",
+        "lines": 3
+      },
+      {
+        "quote_id": "1b3fc0eb-e862-53e9-9a0c-d71398e59ae4",
+        "path": "train/quote_015.txt",
+        "lines": 5
+      },
+      {
+        "quote_id": "e0a430b9-28d5-5730-b5fd-2b76f8d4a210",
+        "path": "train/quote_016.txt",
+        "lines": 1
+      },
+      {
+        "quote_id": "cec5eac3-fd86-501b-a5ad-3db25b9665a1",
+        "path": "train/quote_017.pdf",
+        "lines": 5
+      },
+      {
+        "quote_id": "fc275ab3-35d3-5846-8b93-af7af041817b",
+        "path": "train/quote_018.txt",
+        "lines": 4
+      },
+      {
+        "quote_id": "0893c50a-7848-5332-a43a-d7ef508b57d7",
+        "path": "train/quote_019.pdf",
+        "lines": 5
+      },
+      {
+        "quote_id": "dc70f01d-0bb7-5c5a-80fe-7c66e162a19f",
+        "path": "train/quote_021.txt",
+        "lines": 6
+      },
+      {
+        "quote_id": "607ef9a6-e4ea-54b7-9a37-695f9dc5bd15",
+        "path": "train/quote_022.txt",
+        "lines": 6
+      },
+      {
+        "quote_id": "348fb271-a1bf-50de-abe3-adc1b51790d5",
+        "path": "train/quote_023.pdf",
+        "lines": 4
+      },
+      {
+        "quote_id": "ee4a3167-5299-51ac-9b49-ecee70ae4e92",
+        "path": "train/quote_024.txt",
+        "lines": 2
+      },
+      {
+        "quote_id": "b647909c-3de6-536f-89a1-8d9db1af8ab0",
+        "path": "train/quote_025.pdf",
+        "lines": 3
+      }
+    ]
+  },
+  "fields": [
+    "unit_price",
+    "quantity",
+    "strength_value"
+  ],
+  "comparisons": {
+    "lines": 77,
+    "field_comparisons": 229,
+    "agreed": 229,
+    "disagreed": 0,
+    "unavailable": 0,
+    "disagreement_rate": "0.0000",
+    "disagreement_rate_note": "disagreed / (agreed + disagreed). UNAVAILABLE is excluded from the denominator: a second call that said nothing is not evidence of agreement."
+  },
+  "clamping": {
+    "lines_clamped_to_0.40": 0,
+    "definition": "a line with at least one disagreeing consensus field. All three fields are required, and line_confidence takes the minimum across the required fields, so one clamp puts the line below auto_accept_min.",
+    "auto_accept_min": "0.85",
+    "disagreements": []
+  },
+  "cost": {
+    "total_usd": "0.417120",
+    "per_quote_usd": "0.020856",
+    "projected_full_train_split_usd": "1.8770"
+  },
+  "configuration": {
+    "consensus_model": "claude-opus-5",
+    "consensus_effort": "medium",
+    "consensus_fields": [
+      "unit_price",
+      "quantity",
+      "strength_value"
+    ],
+    "auto_accept_min": "0.85"
+  }
+}

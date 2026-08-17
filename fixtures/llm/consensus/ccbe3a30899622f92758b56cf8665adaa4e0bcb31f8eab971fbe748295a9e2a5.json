@@ -1,0 +1,155 @@
+{
+  "hash": "ccbe3a30899622f92758b56cf8665adaa4e0bcb31f8eab971fbe748295a9e2a5",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "consensus",
+    "schema_name": "ConsensusExtraction",
+    "system": "You are checking a small number of values in a supplier quotation for pharmaceutical products. This is a second, independent reading: someone else has already read this document, and you are not being shown what they found.\n\nFor every line item in the document, and for each value you are asked for, first find the exact run of characters on the page that states it, then report the value and that quoted substring together. Quote the page verbatim, including its own spelling, punctuation and thousands separators — the quote is evidence that the value was read rather than assumed, and it is what a human is shown when the two readings disagree.\n\nIf the document does not state a value for a line, report it as null and quote nothing. Do not compute it, do not carry it down from the line above, and do not take it from a total. A value you worked out is not a second reading of the page, and reporting one would silently confirm a mistake rather than catch it.\n\nReport the line items in the order they appear on the page, one entry each, and copy each line's product text exactly as printed so the lines can be lined up.\n\nNumbers are strings. Copy the digits as printed, with no rounding and no arithmetic.",
+    "user": "--- BEGIN DOCUMENT ---\n[[ page 1 of 2 ]]\nRIFT VALLEY MEDICAL SUPPLIES LIMITED\nNairobi, Kenya\ntenders@riftvalley-medical.example\nQUOTATION\nReference: RVM-26-5767\nDate: 21 February 2026\nTo: Axmed Procurement\nprocurement@axmed.example\nDear Valued Client,\nThank you for your inquiry. We are pleased to quote the following\npharmaceutical products for immediate supply, all items delivered DDP\nto your destination.\nPRODUCT SCHEDULE\nItem 1 - flucytosinee\nStrength: 250 mg, Capsule\nPack size: 60 capsules per pack\nQuantity required: 6,000 packs\nUnit price: USD 0.0752 per pack\nShelf life: 30 months\nLead time: 21 days\nItem 2 - metformin hydrochloride\nStrength: 500 mg, Tablet\nPack size: 500 tablets per pack\nQuantity required: 10,000 packs\nUnit price: USD 0.2350 per pack\nShelf life: 60 months\nLead time: 45 days\nItem 3 - RABI/IMM\nStrength: 150 IU/ml, Injection\nPack size: 1 vial per pack\nQuantity required: 250 packs\nUnit price: USD 1.86 per pack\nShelf life: 24 months\nLead time: 120 days\nItem 4 - Sovaldi\nStrength: 400 mg, Tablet\nPack size: 20 tablets per pack\nQuantity required: 20,000 packs\nUnit price: USD 0.0107 per pack\nShelf life: 24 months\nLead time: 45 days\nItem 5 - pyridostigmine bromide\nStrength: 60 mg, Tablet\nPack size: 28 tablets per pack\nQuantity required: 14,000 packs\nUnit price: USD 0.4103 per pack\nShelf life: 36 months\nLead time: 45 days\nAll products are fully licensed and subject to our standard terms of\ntrade. Please confirm your order at your earliest convenience.\nBest regards,\n\n[[ page 2 of 2 ]]\nRift Valley Medical Supplies Limited\nProcurement Team\n--- END DOCUMENT ---\n\nFor every line item, report:\n- the unit price (the price of one unit, not the line total)\n- the quantity ordered\n- the numeric strength (the number only, without its unit)\n\nand, for each one, the exact substring of the document you read it from."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 574,
+      "cost_usd": "0.025825",
+      "latency_ms": 7515,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 2295,
+      "purpose": "consensus"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "lines": [
+              {
+                "product_text": "flucytosinee",
+                "quantity": "6,000",
+                "quantity_source": "Quantity required: 6,000 packs",
+                "strength_value": "250",
+                "strength_value_source": "Strength: 250 mg, Capsule",
+                "unit_price": "0.0752",
+                "unit_price_source": "Unit price: USD 0.0752 per pack"
+              },
+              {
+                "product_text": "metformin hydrochloride",
+                "quantity": "10,000",
+                "quantity_source": "Quantity required: 10,000 packs",
+                "strength_value": "500",
+                "strength_value_source": "Strength: 500 mg, Tablet",
+                "unit_price": "0.2350",
+                "unit_price_source": "Unit price: USD 0.2350 per pack"
+              },
+              {
+                "product_text": "RABI/IMM",
+                "quantity": "250",
+                "quantity_source": "Quantity required: 250 packs",
+                "strength_value": "150",
+                "strength_value_source": "Strength: 150 IU/ml, Injection",
+                "unit_price": "1.86",
+                "unit_price_source": "Unit price: USD 1.86 per pack"
+              },
+              {
+                "product_text": "Sovaldi",
+                "quantity": "20,000",
+                "quantity_source": "Quantity required: 20,000 packs",
+                "strength_value": "400",
+                "strength_value_source": "Strength: 400 mg, Tablet",
+                "unit_price": "0.0107",
+                "unit_price_source": "Unit price: USD 0.0107 per pack"
+              },
+              {
+                "product_text": "pyridostigmine bromide",
+                "quantity": "14,000",
+                "quantity_source": "Quantity required: 14,000 packs",
+                "strength_value": "60",
+                "strength_value_source": "Strength: 60 mg, Tablet",
+                "unit_price": "0.4103",
+                "unit_price_source": "Unit price: USD 0.4103 per pack"
+              }
+            ]
+          },
+          "text": "{\"lines\":[{\"product_text\":\"flucytosinee\",\"unit_price\":\"0.0752\",\"unit_price_source\":\"Unit price: USD 0.0752 per pack\",\"quantity\":\"6,000\",\"quantity_source\":\"Quantity required: 6,000 packs\",\"strength_value\":\"250\",\"strength_value_source\":\"Strength: 250 mg, Capsule\"},{\"product_text\":\"metformin hydrochloride\",\"unit_price\":\"0.2350\",\"unit_price_source\":\"Unit price: USD 0.2350 per pack\",\"quantity\":\"10,000\",\"quantity_source\":\"Quantity required: 10,000 packs\",\"strength_value\":\"500\",\"strength_value_source\":\"Strength: 500 mg, Tablet\"},{\"product_text\":\"RABI/IMM\",\"unit_price\":\"1.86\",\"unit_price_source\":\"Unit price: USD 1.86 per pack\",\"quantity\":\"250\",\"quantity_source\":\"Quantity required: 250 packs\",\"strength_value\":\"150\",\"strength_value_source\":\"Strength: 150 IU/ml, Injection\"},{\"product_text\":\"Sovaldi\",\"unit_price\":\"0.0107\",\"unit_price_source\":\"Unit price: USD 0.0107 per pack\",\"quantity\":\"20,000\",\"quantity_source\":\"Quantity required: 20,000 packs\",\"strength_value\":\"400\",\"strength_value_source\":\"Strength: 400 mg, Tablet\"},{\"product_text\":\"pyridostigmine bromide\",\"unit_price\":\"0.4103\",\"unit_price_source\":\"Unit price: USD 0.4103 per pack\",\"quantity\":\"14,000\",\"quantity_source\":\"Quantity required: 14,000 packs\",\"strength_value\":\"60\",\"strength_value_source\":\"Strength: 60 mg, Tablet\"}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8EwUDoM1Cy85atbXYEH",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2295,
+        "output_tokens": 574,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "lines": [
+        {
+          "product_text": "flucytosinee",
+          "quantity": "6,000",
+          "quantity_source": "Quantity required: 6,000 packs",
+          "strength_value": "250",
+          "strength_value_source": "Strength: 250 mg, Capsule",
+          "unit_price": "0.0752",
+          "unit_price_source": "Unit price: USD 0.0752 per pack"
+        },
+        {
+          "product_text": "metformin hydrochloride",
+          "quantity": "10,000",
+          "quantity_source": "Quantity required: 10,000 packs",
+          "strength_value": "500",
+          "strength_value_source": "Strength: 500 mg, Tablet",
+          "unit_price": "0.2350",
+          "unit_price_source": "Unit price: USD 0.2350 per pack"
+        },
+        {
+          "product_text": "RABI/IMM",
+          "quantity": "250",
+          "quantity_source": "Quantity required: 250 packs",
+          "strength_value": "150",
+          "strength_value_source": "Strength: 150 IU/ml, Injection",
+          "unit_price": "1.86",
+          "unit_price_source": "Unit price: USD 1.86 per pack"
+        },
+        {
+          "product_text": "Sovaldi",
+          "quantity": "20,000",
+          "quantity_source": "Quantity required: 20,000 packs",
+          "strength_value": "400",
+          "strength_value_source": "Strength: 400 mg, Tablet",
+          "unit_price": "0.0107",
+          "unit_price_source": "Unit price: USD 0.0107 per pack"
+        },
+        {
+          "product_text": "pyridostigmine bromide",
+          "quantity": "14,000",
+          "quantity_source": "Quantity required: 14,000 packs",
+          "strength_value": "60",
+          "strength_value_source": "Strength: 60 mg, Tablet",
+          "unit_price": "0.4103",
+          "unit_price_source": "Unit price: USD 0.4103 per pack"
+        }
+      ]
+    }
+  }
+}

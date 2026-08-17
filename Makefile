@@ -15,7 +15,8 @@ endif
 
 .PHONY: help up down test lint typecheck migrate revision seed corpus shell cost \
         extract score score-commit record-extraction record-prose \
-        match score-matching record-matching score-risk score-risk-commit
+        match score-matching record-matching score-risk score-risk-commit \
+        score-consensus record-consensus conversations record-conversations
 
 help:  ## List targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -134,3 +135,37 @@ score-risk:  ## Per-rule risk trigger rates over the train split
 
 score-risk-commit:  ## Score risk over the train split and commit the baseline
 	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) -m eval.score_risk --split train --commit
+
+# --- consensus: the second opinion on the three expensive fields -----------
+#
+# Recorded over 20 of the 90 train quotes and NOT the whole split — the measured
+# full-split price is $1.877 and Wave 8's holdout run has first claim on what is
+# left (AGENT_CONTRACT §3.1). eval/baselines/consensus.json says so in its first
+# key; do not quote its disagreement rate as a corpus-wide number.
+#
+# `score-consensus` is free: every call is served from fixtures/llm/consensus/
+# and it reproduces the committed baseline exactly. `record-consensus` SPENDS —
+# it carries its own run-scoped --max-spend on top of the $10.00 lifetime
+# ceiling, refuses the holdout split outright, and 20 quotes cost $0.417120 when
+# they were recorded. Probe with --limit 2 first and read `make cost`.
+score-consensus:  ## Reproduce the consensus baseline from committed fixtures (free)
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" LLM__MODE=replay $(PY) scripts/record_consensus.py \
+		--limit 20 --replay-only --commit
+
+record-consensus:  ## SPENDS MONEY: record consensus fixtures for 20 train quotes
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" LLM__MODE=record $(PY) scripts/record_consensus.py \
+		--limit 20 --max-spend 0.38
+
+# --- conversations: the seven personas, three rounds each ------------------
+#
+# `conversations` is free and is the command that checks the committed
+# artefacts: it re-runs all seven personas from fixtures/llm/simulation/ and
+# diffs the result against fixtures/conversations/. `record-conversations`
+# re-records only what has no LLM fixture, so today it costs $0.00 — but it is
+# the target that would spend if the scripted chases or the personas moved.
+conversations:  ## Verify the seven committed conversations from fixtures (free)
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) scripts/record_conversations.py --verify
+
+record-conversations:  ## SPENDS MONEY: re-record any conversation with no LLM fixture
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" LLM__MODE=record \
+		$(PY) scripts/record_conversations.py

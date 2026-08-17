@@ -1,0 +1,101 @@
+{
+  "hash": "c7871ec85f9d6da614db110a14df6e55fc28faf6ce46ee0a11dd670ba240ecea",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "consensus",
+    "schema_name": "ConsensusExtraction",
+    "system": "You are checking a small number of values in a supplier quotation for pharmaceutical products. This is a second, independent reading: someone else has already read this document, and you are not being shown what they found.\n\nFor every line item in the document, and for each value you are asked for, first find the exact run of characters on the page that states it, then report the value and that quoted substring together. Quote the page verbatim, including its own spelling, punctuation and thousands separators — the quote is evidence that the value was read rather than assumed, and it is what a human is shown when the two readings disagree.\n\nIf the document does not state a value for a line, report it as null and quote nothing. Do not compute it, do not carry it down from the line above, and do not take it from a total. A value you worked out is not a second reading of the page, and reporting one would silently confirm a mistake rather than catch it.\n\nReport the line items in the order they appear on the page, one entry each, and copy each line's product text exactly as printed so the lines can be lined up.\n\nNumbers are strings. Copy the digits as printed, with no rounding and no arithmetic.",
+    "user": "--- BEGIN DOCUMENT ---\nFrom: Cape Point Pharmaceuticals Pty Limited\nTo: Axmed Procurement\nReference: CPP-26-7267\nDate: 28 January 2026\n\nDear Procurement Team,\n\nThank you for your interest in our pharmaceutical products. Please find\nour quotation below for your consideration.\n\nQUOTATION\n\nProduct                 Strength    Form      Pack  Quantity  Unit Price  Shelf Life  Lead Time\nstraptokinase           1500000 IU  injection 100   50,000    USD 1.13    24 months   212 days\nasccorbic acid          500 mg      tablet    14    3,500     USD 0.0554  24 months   120 days\n\nAll prices quoted on a CPT basis.\n\nWe trust this meets your requirements. Please do not hesitate to contact\nus should you require any further information or clarification.\n\nKind regards,\n\nCape Point Pharmaceuticals Pty Limited\nquotes@capepoint-pharma.example\n--- END DOCUMENT ---\n\nFor every line item, report:\n- the unit price (the price of one unit, not the line total)\n- the quantity ordered\n- the numeric strength (the number only, without its unit)\n\nand, for each one, the exact substring of the document you read it from."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 178,
+      "cost_usd": "0.013715",
+      "latency_ms": 4061,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 1853,
+      "purpose": "consensus"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "lines": [
+              {
+                "product_text": "straptokinase",
+                "quantity": "50,000",
+                "quantity_source": "50,000",
+                "strength_value": "1500000",
+                "strength_value_source": "1500000 IU",
+                "unit_price": "1.13",
+                "unit_price_source": "USD 1.13"
+              },
+              {
+                "product_text": "asccorbic acid",
+                "quantity": "3,500",
+                "quantity_source": "3,500",
+                "strength_value": "500",
+                "strength_value_source": "500 mg",
+                "unit_price": "0.0554",
+                "unit_price_source": "USD 0.0554"
+              }
+            ]
+          },
+          "text": "{\"lines\":[{\"product_text\":\"straptokinase\",\"unit_price\":\"1.13\",\"unit_price_source\":\"USD 1.13\",\"quantity\":\"50,000\",\"quantity_source\":\"50,000\",\"strength_value\":\"1500000\",\"strength_value_source\":\"1500000 IU\"},{\"product_text\":\"asccorbic acid\",\"unit_price\":\"0.0554\",\"unit_price_source\":\"USD 0.0554\",\"quantity\":\"3,500\",\"quantity_source\":\"3,500\",\"strength_value\":\"500\",\"strength_value_source\":\"500 mg\"}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8Ezm3uyh67jamo5g7p7",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 1853,
+        "output_tokens": 178,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "lines": [
+        {
+          "product_text": "straptokinase",
+          "quantity": "50,000",
+          "quantity_source": "50,000",
+          "strength_value": "1500000",
+          "strength_value_source": "1500000 IU",
+          "unit_price": "1.13",
+          "unit_price_source": "USD 1.13"
+        },
+        {
+          "product_text": "asccorbic acid",
+          "quantity": "3,500",
+          "quantity_source": "3,500",
+          "strength_value": "500",
+          "strength_value_source": "500 mg",
+          "unit_price": "0.0554",
+          "unit_price_source": "USD 0.0554"
+        }
+      ]
+    }
+  }
+}

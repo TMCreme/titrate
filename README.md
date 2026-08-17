@@ -7,24 +7,32 @@ See `docs/spec.md` for the specification, `docs/plan.md` for the build plan, and
 engineering write-up is deliberately deferred to the end of the build (plan
 Chunk L) so it can report measured results rather than intentions.
 
-**Status: Wave 4 — catalogue matching, risk, and confidence.** On top of Wave 0's
+**Status: Wave 5 — the agent loop starts turning.** On top of Wave 0's
 foundations (configuration, the injected clock, the LLM and embedding seams with
 record/replay, the database and migration layer), Wave 1's domain (the four core
 tables, the pure `QuoteDocument` schemas and normalisers, the `AgentState` and
 `Action` seams, the recording budget guard), Wave 2's data (the seeded WHO EML
 catalogue with its price history, the repository layer and the guarded status
 transition, the 120-quote synthetic corpus with its frozen holdout, and
-`select_action`) and Wave 3's reading (PDF and email ingestion, structured
+`select_action`), Wave 3's reading (PDF and email ingestion, structured
 extraction with exactly one repair, and the committed extraction accuracy
-baseline), this wave adds the four-tier matching cascade, the eight deterministic
-risk rules, provenance-based confidence scoring, and selective consensus.
-`docs/WAVE_0_REPORT.md` through `docs/WAVE_4_REPORT.md` record exactly what
+baseline) and Wave 4's judgement (the four-tier matching cascade, the eight
+deterministic risk rules, provenance-based confidence scoring and selective
+consensus), this wave connects them: the `agent_run` row and the state builder
+that turns database rows into an `AgentState`, the executor whose decision is
+durable before its execution runs, the `offer` table an `ACCEPT` writes, the
+seven-persona supplier simulator with its recorded conversations, and matching
+and consensus wired into the ingestion pipeline at last.
+`docs/WAVE_0_REPORT.md` through `docs/WAVE_5_REPORT.md` record exactly what
 landed in each.
 
-**Three measurements are committed, and each was produced by a command rather
+**Four measurements are committed, and each was produced by a command rather
 than written.** `eval/baselines/extraction.json` (90 training quotes: nine of
-twelve fields at 100.00% exact match), `eval/baselines/matching.json`, and
-`eval/baselines/risk.json`.
+twelve fields at 100.00% exact match), `eval/baselines/matching.json`,
+`eval/baselines/risk.json`, and `eval/baselines/consensus.json` — the last of
+which **covers 20 of the 90 training quotes, not all 90**, and says so in its
+first key. Its headline is a null result: **0 of 229 field comparisons
+disagreed.** See below.
 
 The matching one is the cost argument of the whole design, so it belongs here:
 
@@ -51,10 +59,11 @@ free one. The measurement and the three ways out are in
 `docs/WAVE_4_REPORT.md` §5. It was left alone because a baseline tuned before it
 was first recorded is not a baseline.
 
-Lifetime spend is **$7.08** of the $10.00 ceiling; **$2.92 remains, of which
+Lifetime spend is **$7.51** of the $10.00 ceiling; **$2.49 remains, of which
 $1.89 is reserved and non-negotiable** for the Wave 8 holdout run — the one
-honest end-to-end measurement the project gets. See `docs/WAVE_4_REPORT.md`
-§Money.
+honest end-to-end measurement the project gets. That leaves **$0.60**
+discretionary for everything between here and there. See
+`docs/WAVE_5_REPORT.md` §Money.
 
 ## Running it
 
@@ -68,6 +77,8 @@ make score                # score eval/predictions/train.json against ground tru
 make match                # run cascade tiers 1-3 over the train split (free)
 make score-matching       # score the full cascade from committed fixtures (free)
 make score-risk           # per-rule risk trigger rates over the train split (free)
+make score-consensus      # reproduce the consensus baseline from fixtures (free)
+make conversations        # verify the seven recorded persona conversations (free)
 make test                 # pytest
 make lint                 # ruff + the two architectural lint rules
 make typecheck            # mypy
@@ -84,7 +95,7 @@ Postgres is published on **5433**, not 5432, because a natively installed
 PostgreSQL commonly already holds 5432 and a published container port loses that
 race silently. Override with `POSTGRES_PORT`.
 
-## Four decisions worth stating up front
+## Five decisions worth stating up front
 
 Each is a place where this build knowingly diverges from what the specification
 assumed, and each is the kind of thing that is dishonest to leave implicit.
@@ -211,11 +222,57 @@ is treated exactly like not checking. A call that did not happen corroborates
 nothing and contradicts nothing, and routing clean lines to a human because a
 provider had an outage is a failure mode worth naming in the type.
 
-**`enrichment/extraction/consensus.py` is implemented and tested but has never
-been recorded, and it is not wired into the pipeline.** A 90-quote consensus pass
-is $1.80–$3.60 against $2.92 remaining, of which $1.89 is reserved for the Wave 8
-holdout run. It was stopped rather than started; `fixtures/llm/consensus/` is
-empty, and every test drives a scripted client. See `docs/WAVE_4_REPORT.md` §7.
+**Wave 5 recorded it over 20 of the 90 training quotes — not the corpus — and
+the reason is cost.** The measured price is **$0.020856 per quote**, so a full
+train-split pass is **$1.877**, against $2.49 remaining with $1.89 of that
+reserved for Wave 8. `eval/baselines/consensus.json` names the subset in its
+first key (`quotes_checked: 20`, `quotes_in_split: 90`) and
+`make score-consensus` reproduces it from the committed fixtures for nothing.
+Do not read its numbers as corpus-wide.
+
+**The result is a null result, and it is worth reporting as one: 0 of 229
+decided field comparisons disagreed**, across 77 lines of 20 quotes, and 0 lines
+were clamped to 0.40. The second Opus reading agreed on every `unit_price`,
+`quantity` and `strength_value` it was shown, including values printed with
+thousands separators and strengths embedded in text. On this corpus, selective
+consensus doubles the cost of three fields and changes nothing. The mechanism is
+correct, wired and demonstrably free to replay; whether it earns its price on
+real supplier PDFs is a question a synthetic corpus whose other nine fields
+already score 100% cannot answer — which is the reason to keep the mechanism and
+not the reason to pay for it 90 times.
+
+### The simulated supplier cannot see the agent's state, structurally
+
+The seven supplier personas (spec §5.2) are the only thing the follow-up loop is
+measured against, so a simulator that could read the agent's outstanding-field
+list would make every chase look well-targeted and the measurement worthless.
+The boundary is therefore in the signature rather than in a convention:
+`SupplierSimulator.reply` accepts exactly `persona`, `seed`, `original_quote`,
+`chase_message`, `round_no`, `history`, all keyword-only, **with no `**kwargs`** —
+so `outstanding_fields`, `confidence`, `risk_findings`, `rounds_budget` and
+`deadline_virtual` are each a `TypeError`, and a test asserts on
+`inspect.signature` including the absence of the var-keyword.
+
+The consequence is the interesting part: **which fields were asked for has to be
+parsed out of the chase prose**, exactly as a real supplier would. The agent's
+wording is therefore load-bearing for the simulation, which is the honest version
+of the problem rather than an inconvenience.
+
+Persona *structure* — reply or stay silent, how long, which subset of fields,
+which wrong field, how far a price moves — is drawn from a `random.Random` seeded
+by blake2b over `(persona, seed, round_no)` before any call is made; only wording
+comes from the model, which is why `simulation` runs on Haiku. Keying on the
+round rather than carrying state means round 3 reproduces without replaying
+rounds 1 and 2. `SupplierSimulator(llm=None)` composes the body deterministically
+and costs nothing, which is how 293 simulation tests run for $0.00.
+
+Seven conversations — one per persona, three rounds each, at seed 20260817 — are
+recorded under `fixtures/conversations/` for **$0.016226** total, and
+`make conversations` re-runs all seven from the committed fixtures and diffs
+them. A replayed conversation dispatches **zero** model calls; a chase that
+differs from the recorded one by anything more than whitespace raises
+`ConversationDivergence` carrying both texts, so the Wave 6 drafter cannot change
+underneath a passing test.
 
 ## Determinism and cost
 
@@ -251,7 +308,12 @@ file-locked ledger at `fixtures/llm/.ledger.json` and raises `BudgetExceeded`
 breach can never be discovered after the money is gone. Replay never touches the
 ledger. `make cost` prints the burn-down by purpose and model.
 
-**Position after Wave 4:** 345 calls, **$7.079120 spent, $2.920880 remaining**.
+**Position after Wave 5:** 382 calls, **$7.512466 spent, $2.487534 remaining**,
+of which **$1.89 is the Wave 8 holdout reserve** and $0.597534 is discretionary.
+Wave 5 spent $0.433346 in total: $0.417120 recording consensus over 20 quotes
+and $0.016226 recording the seven persona conversations, both under their stated
+allowances and both probed on 2–3 items first.
+
 The $10.00 estimate that produced it was wrong in one place by 2.4× —
 `extraction` cost $5.88 against a budgeted $2.39, because a required-everywhere
 structured-output schema is itself a 2–3k-token prompt on every call. The

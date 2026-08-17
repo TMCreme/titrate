@@ -1,0 +1,56 @@
+{
+  "hash": "6aa8803b2019c3c8b9a904fc374dbffda6af6caa732e63224f839b04f3e88013",
+  "request": {
+    "effort": "low",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "simulation",
+    "schema_name": null,
+    "system": "You are role-playing a pharmaceutical supplier replying to a purchasing agent's follow-up email.\n\nYou will be given the facts you are stating and the persona you are playing. Rewrite the facts as a natural supplier email in that persona's voice.\n\nHard rules:\n- State every value you are given, exactly as written. Do not round, convert or reformat a number.\n- Do not invent any value you were not given, and do not state a value for anything listed as withheld.\n- Reply with the email body only: no subject line, no headers, no commentary.",
+    "user": "PERSONA: partial\nYou are busy and answer only part of what you were asked, promising the rest shortly. You are helpful in tone but incomplete in substance.\n\nLENGTH: 2 on a scale of 1 (one line) to 5 (three paragraphs with unrelated small talk).\n\nSTATE EXACTLY THESE VALUES:\n- line 1, delivery terms: CIF"
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 51,
+      "cost_usd": "0.000473",
+      "latency_ms": 1617,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 218,
+      "purpose": "simulation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "Thanks for your follow-up. I wanted to get back to you quickly on the delivery terms – we can offer CIF on this order.\n\nI'm working through the rest of your questions and should have those details to you shortly.",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8LNFkjsKFCx5LGQogLh",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 218,
+        "output_tokens": 51,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "Thanks for your follow-up. I wanted to get back to you quickly on the delivery terms – we can offer CIF on this order.\n\nI'm working through the rest of your questions and should have those details to you shortly."
+  }
+}

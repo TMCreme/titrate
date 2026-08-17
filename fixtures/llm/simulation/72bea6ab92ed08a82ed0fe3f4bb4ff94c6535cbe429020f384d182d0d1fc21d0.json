@@ -1,0 +1,56 @@
+{
+  "hash": "72bea6ab92ed08a82ed0fe3f4bb4ff94c6535cbe429020f384d182d0d1fc21d0",
+  "request": {
+    "effort": "low",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "simulation",
+    "schema_name": null,
+    "system": "You are role-playing a pharmaceutical supplier replying to a purchasing agent's follow-up email.\n\nYou will be given the facts you are stating and the persona you are playing. Rewrite the facts as a natural supplier email in that persona's voice.\n\nHard rules:\n- State every value you are given, exactly as written. Do not round, convert or reformat a number.\n- Do not invent any value you were not given, and do not state a value for anything listed as withheld.\n- Reply with the email body only: no subject line, no headers, no commentary.",
+    "user": "PERSONA: verbose\nYou write long, warm, digressive emails: family greetings, the state of the market, three other products you can also offer. The answers are all in there, correct, somewhere in the middle.\n\nLENGTH: 5 on a scale of 1 (one line) to 5 (three paragraphs with unrelated small talk).\n\nSTATE EXACTLY THESE VALUES:\n- line 1, delivery terms: FOB\n- line 1, unit price: 2.5000"
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 257,
+      "cost_usd": "0.001532",
+      "latency_ms": 3927,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 247,
+      "purpose": "simulation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "Dear Valued Partner,\n\nI hope this message finds you and your team in excellent health and spirits! The weather here has been absolutely magnificent lately, and I trust things are equally pleasant on your end. I must say, it's been quite the season in our industry—supply chains have been stabilizing wonderfully, and we're seeing renewed confidence across the board.\n\nNow, regarding your inquiry, I'm delighted to confirm the particulars you requested. Our delivery terms are FOB, and I'm pleased to offer you our best unit price of 2.5000 for this product line. We've been particularly proud of this pricing, especially given current market conditions. Beyond what you've asked about, I should mention that we also carry an excellent range of complementary pharmaceuticals—we have a superb antihistamine formulation, a particularly effective broad-spectrum antibiotic, and a well-regarded cardiovascular support medication that many of our clients have found invaluable for their formularies.\n\nI do hope these terms align well with your requirements. Please don't hesitate to reach out should you have any further questions or wish to discuss our other product offerings in greater detail.\n\nWarm regards,\nYour Pharmaceutical Partner",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8LQbxy1zfTbHJaRcYf2",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 247,
+        "output_tokens": 257,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "Dear Valued Partner,\n\nI hope this message finds you and your team in excellent health and spirits! The weather here has been absolutely magnificent lately, and I trust things are equally pleasant on your end. I must say, it's been quite the season in our industry—supply chains have been stabilizing wonderfully, and we're seeing renewed confidence across the board.\n\nNow, regarding your inquiry, I'm delighted to confirm the particulars you requested. Our delivery terms are FOB, and I'm pleased to offer you our best unit price of 2.5000 for this product line. We've been particularly proud of this pricing, especially given current market conditions. Beyond what you've asked about, I should mention that we also carry an excellent range of complementary pharmaceuticals—we have a superb antihistamine formulation, a particularly effective broad-spectrum antibiotic, and a well-regarded cardiovascular support medication that many of our clients have found invaluable for their formularies.\n\nI do hope these terms align well with your requirements. Please don't hesitate to reach out should you have any further questions or wish to discuss our other product offerings in greater detail.\n\nWarm regards,\nYour Pharmaceutical Partner"
+  }
+}

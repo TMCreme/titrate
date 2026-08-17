@@ -1,0 +1,119 @@
+{
+  "hash": "dbcf1eb56b9a79f63de81f56c08266d2f0b3347ddef28288c8c3a70e510b69f8",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "consensus",
+    "schema_name": "ConsensusExtraction",
+    "system": "You are checking a small number of values in a supplier quotation for pharmaceutical products. This is a second, independent reading: someone else has already read this document, and you are not being shown what they found.\n\nFor every line item in the document, and for each value you are asked for, first find the exact run of characters on the page that states it, then report the value and that quoted substring together. Quote the page verbatim, including its own spelling, punctuation and thousands separators — the quote is evidence that the value was read rather than assumed, and it is what a human is shown when the two readings disagree.\n\nIf the document does not state a value for a line, report it as null and quote nothing. Do not compute it, do not carry it down from the line above, and do not take it from a total. A value you worked out is not a second reading of the page, and reporting one would silently confirm a mistake rather than catch it.\n\nReport the line items in the order they appear on the page, one entry each, and copy each line's product text exactly as printed so the lines can be lined up.\n\nNumbers are strings. Copy the digits as printed, with no rounding and no arithmetic.",
+    "user": "--- BEGIN DOCUMENT ---\n[[ page 1 of 1 ]]\nANATOLIA ILAC SANAYI AS\nIzmir, Turkiye\nihracat@anatolia-ilac.example\nQUOTATION\nReference: AIS-26-7344\nDate: 13 January 2026\nTo: Axmed Procurement\nprocurement@axmed.example\nThank you for your inquiry. We are pleased to submit our quotation for the\nfollowing pharmaceutical products, all prices stated in USD and terms CFR.\nCARB 200 mg tablet, pack size 10\nQuantity: 5,000 packs\nUnit price: USD 0.4915\nShelf life: 24 months\nLead time: 120 days\nmesalazinee 400 mg tablet, pack size 1000\nQuantity: 500,000 packs\nUnit price: USD 0.0357\nShelf life: 48 months\nLead time: 45 days\nsalbutamol sulfate 100 mcg/dose inhaler, pack size 6\nQuantity: 6,000 packs\nUnit price: USD 0.6320\nShelf life: 24 months\nLead time: 21 days\nAll items are subject to our standard terms and conditions. Delivery is CFR\nto your port of choice. We look forward to your favorable response and remain\navailable for any technical clarification you may require.\nBest regards,\nAnatolia Ilac Sanayi AS\nExport Sales Division\n--- END DOCUMENT ---\n\nFor every line item, report:\n- the unit price (the price of one unit, not the line total)\n- the quantity ordered\n- the numeric strength (the number only, without its unit)\n\nand, for each one, the exact substring of the document you read it from."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 384,
+      "cost_usd": "0.019590",
+      "latency_ms": 6160,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 1998,
+      "purpose": "consensus"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "lines": [
+              {
+                "product_text": "CARB 200 mg tablet, pack size 10",
+                "quantity": "5,000",
+                "quantity_source": "Quantity: 5,000 packs",
+                "strength_value": "200",
+                "strength_value_source": "CARB 200 mg tablet",
+                "unit_price": "0.4915",
+                "unit_price_source": "Unit price: USD 0.4915"
+              },
+              {
+                "product_text": "mesalazinee 400 mg tablet, pack size 1000",
+                "quantity": "500,000",
+                "quantity_source": "Quantity: 500,000 packs",
+                "strength_value": "400",
+                "strength_value_source": "mesalazinee 400 mg tablet",
+                "unit_price": "0.0357",
+                "unit_price_source": "Unit price: USD 0.0357"
+              },
+              {
+                "product_text": "salbutamol sulfate 100 mcg/dose inhaler, pack size 6",
+                "quantity": "6,000",
+                "quantity_source": "Quantity: 6,000 packs",
+                "strength_value": "100",
+                "strength_value_source": "salbutamol sulfate 100 mcg/dose inhaler",
+                "unit_price": "0.6320",
+                "unit_price_source": "Unit price: USD 0.6320"
+              }
+            ]
+          },
+          "text": "{\"lines\":[{\"product_text\":\"CARB 200 mg tablet, pack size 10\",\"unit_price\":\"0.4915\",\"unit_price_source\":\"Unit price: USD 0.4915\",\"quantity\":\"5,000\",\"quantity_source\":\"Quantity: 5,000 packs\",\"strength_value\":\"200\",\"strength_value_source\":\"CARB 200 mg tablet\"},{\"product_text\":\"mesalazinee 400 mg tablet, pack size 1000\",\"unit_price\":\"0.0357\",\"unit_price_source\":\"Unit price: USD 0.0357\",\"quantity\":\"500,000\",\"quantity_source\":\"Quantity: 500,000 packs\",\"strength_value\":\"400\",\"strength_value_source\":\"mesalazinee 400 mg tablet\"},{\"product_text\":\"salbutamol sulfate 100 mcg/dose inhaler, pack size 6\",\"unit_price\":\"0.6320\",\"unit_price_source\":\"Unit price: USD 0.6320\",\"quantity\":\"6,000\",\"quantity_source\":\"Quantity: 6,000 packs\",\"strength_value\":\"100\",\"strength_value_source\":\"salbutamol sulfate 100 mcg/dose inhaler\"}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8F15CKgKWmAt1WeXajz",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 1998,
+        "output_tokens": 384,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "lines": [
+        {
+          "product_text": "CARB 200 mg tablet, pack size 10",
+          "quantity": "5,000",
+          "quantity_source": "Quantity: 5,000 packs",
+          "strength_value": "200",
+          "strength_value_source": "CARB 200 mg tablet",
+          "unit_price": "0.4915",
+          "unit_price_source": "Unit price: USD 0.4915"
+        },
+        {
+          "product_text": "mesalazinee 400 mg tablet, pack size 1000",
+          "quantity": "500,000",
+          "quantity_source": "Quantity: 500,000 packs",
+          "strength_value": "400",
+          "strength_value_source": "mesalazinee 400 mg tablet",
+          "unit_price": "0.0357",
+          "unit_price_source": "Unit price: USD 0.0357"
+        },
+        {
+          "product_text": "salbutamol sulfate 100 mcg/dose inhaler, pack size 6",
+          "quantity": "6,000",
+          "quantity_source": "Quantity: 6,000 packs",
+          "strength_value": "100",
+          "strength_value_source": "salbutamol sulfate 100 mcg/dose inhaler",
+          "unit_price": "0.6320",
+          "unit_price_source": "Unit price: USD 0.6320"
+        }
+      ]
+    }
+  }
+}

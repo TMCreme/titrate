@@ -1,0 +1,173 @@
+{
+  "hash": "0e169567a656b2310e5d96a8f0dfa94e65477b1f385cb495fb02a2c2bf5bf905",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "consensus",
+    "schema_name": "ConsensusExtraction",
+    "system": "You are checking a small number of values in a supplier quotation for pharmaceutical products. This is a second, independent reading: someone else has already read this document, and you are not being shown what they found.\n\nFor every line item in the document, and for each value you are asked for, first find the exact run of characters on the page that states it, then report the value and that quoted substring together. Quote the page verbatim, including its own spelling, punctuation and thousands separators — the quote is evidence that the value was read rather than assumed, and it is what a human is shown when the two readings disagree.\n\nIf the document does not state a value for a line, report it as null and quote nothing. Do not compute it, do not carry it down from the line above, and do not take it from a total. A value you worked out is not a second reading of the page, and reporting one would silently confirm a mistake rather than catch it.\n\nReport the line items in the order they appear on the page, one entry each, and copy each line's product text exactly as printed so the lines can be lined up.\n\nNumbers are strings. Copy the digits as printed, with no rounding and no arithmetic.",
+    "user": "--- BEGIN DOCUMENT ---\nMERIDIAN GENERICS PRIVATE LIMITED\nquotes@meridian-generics.example\nIndia\n\nTo: Axmed Procurement\nprocurement@axmed.example\n\nQuote Reference: MGP-26-7567\nDate: 14 February 2026\n\nDear Procurement Team,\n\nThank you for your interest in our pharmaceutical range. We are pleased to\nsubmit the following quotation for your consideration. All prices are quoted\nFOB and in USD.\n\nPRODUCT                          STRENGTH    FORM       PACK  QTY      UNIT PRICE  SHELF LIFE\nLEAD TIME\nmedrxyprogesterone acetate       150 mg/ml   injection  1     20       USD 8.94    24 months\n120 days\nCEFO/SOD                         1 g         injection  1     100      USD 4.95    24 months\n60 days\nprednisolone acetate             1 %         drops      24    2,400    USD 0.5840  30 months\n45 days\nAtrovent                         20 mcg/dose inhaler    10    200      USD 0.5536  24 months\n30 days\nolanzapine                       5 mg        tablet     1000  5,000,000 USD 0.0379  24 months\n21 days\nvoiconazole                      200 mg      tablet     14    35,000   USD 0.1461  60 months\n21 days\n\nWe look forward to receiving your formal order. Please let us know if you\nrequire any additional information or wish to discuss payment terms.\n\nBest regards,\n\nMeridian Generics Private Limited\nExport Sales Division\n--- END DOCUMENT ---\n\nFor every line item, report:\n- the unit price (the price of one unit, not the line total)\n- the quantity ordered\n- the numeric strength (the number only, without its unit)\n\nand, for each one, the exact substring of the document you read it from."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 508,
+      "cost_usd": "0.022910",
+      "latency_ms": 7198,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 2042,
+      "purpose": "consensus"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "lines": [
+              {
+                "product_text": "medrxyprogesterone acetate",
+                "quantity": "20",
+                "quantity_source": "20",
+                "strength_value": "150",
+                "strength_value_source": "150 mg/ml",
+                "unit_price": "8.94",
+                "unit_price_source": "USD 8.94"
+              },
+              {
+                "product_text": "CEFO/SOD",
+                "quantity": "100",
+                "quantity_source": "100",
+                "strength_value": "1",
+                "strength_value_source": "1 g",
+                "unit_price": "4.95",
+                "unit_price_source": "USD 4.95"
+              },
+              {
+                "product_text": "prednisolone acetate",
+                "quantity": "2,400",
+                "quantity_source": "2,400",
+                "strength_value": "1",
+                "strength_value_source": "1 %",
+                "unit_price": "0.5840",
+                "unit_price_source": "USD 0.5840"
+              },
+              {
+                "product_text": "Atrovent",
+                "quantity": "200",
+                "quantity_source": "200",
+                "strength_value": "20",
+                "strength_value_source": "20 mcg/dose",
+                "unit_price": "0.5536",
+                "unit_price_source": "USD 0.5536"
+              },
+              {
+                "product_text": "olanzapine",
+                "quantity": "5,000,000",
+                "quantity_source": "5,000,000",
+                "strength_value": "5",
+                "strength_value_source": "5 mg",
+                "unit_price": "0.0379",
+                "unit_price_source": "USD 0.0379"
+              },
+              {
+                "product_text": "voiconazole",
+                "quantity": "35,000",
+                "quantity_source": "35,000",
+                "strength_value": "200",
+                "strength_value_source": "200 mg",
+                "unit_price": "0.1461",
+                "unit_price_source": "USD 0.1461"
+              }
+            ]
+          },
+          "text": "{\"lines\":[{\"product_text\":\"medrxyprogesterone acetate\",\"unit_price\":\"8.94\",\"unit_price_source\":\"USD 8.94\",\"quantity\":\"20\",\"quantity_source\":\"20\",\"strength_value\":\"150\",\"strength_value_source\":\"150 mg/ml\"},{\"product_text\":\"CEFO/SOD\",\"unit_price\":\"4.95\",\"unit_price_source\":\"USD 4.95\",\"quantity\":\"100\",\"quantity_source\":\"100\",\"strength_value\":\"1\",\"strength_value_source\":\"1 g\"},{\"product_text\":\"prednisolone acetate\",\"unit_price\":\"0.5840\",\"unit_price_source\":\"USD 0.5840\",\"quantity\":\"2,400\",\"quantity_source\":\"2,400\",\"strength_value\":\"1\",\"strength_value_source\":\"1 %\"},{\"product_text\":\"Atrovent\",\"unit_price\":\"0.5536\",\"unit_price_source\":\"USD 0.5536\",\"quantity\":\"200\",\"quantity_source\":\"200\",\"strength_value\":\"20\",\"strength_value_source\":\"20 mcg/dose\"},{\"product_text\":\"olanzapine\",\"unit_price\":\"0.0379\",\"unit_price_source\":\"USD 0.0379\",\"quantity\":\"5,000,000\",\"quantity_source\":\"5,000,000\",\"strength_value\":\"5\",\"strength_value_source\":\"5 mg\"},{\"product_text\":\"voiconazole\",\"unit_price\":\"0.1461\",\"unit_price_source\":\"USD 0.1461\",\"quantity\":\"35,000\",\"quantity_source\":\"35,000\",\"strength_value\":\"200\",\"strength_value_source\":\"200 mg\"}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8Ey5mzFKbhpTsad8Ki1",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2042,
+        "output_tokens": 508,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "lines": [
+        {
+          "product_text": "medrxyprogesterone acetate",
+          "quantity": "20",
+          "quantity_source": "20",
+          "strength_value": "150",
+          "strength_value_source": "150 mg/ml",
+          "unit_price": "8.94",
+          "unit_price_source": "USD 8.94"
+        },
+        {
+          "product_text": "CEFO/SOD",
+          "quantity": "100",
+          "quantity_source": "100",
+          "strength_value": "1",
+          "strength_value_source": "1 g",
+          "unit_price": "4.95",
+          "unit_price_source": "USD 4.95"
+        },
+        {
+          "product_text": "prednisolone acetate",
+          "quantity": "2,400",
+          "quantity_source": "2,400",
+          "strength_value": "1",
+          "strength_value_source": "1 %",
+          "unit_price": "0.5840",
+          "unit_price_source": "USD 0.5840"
+        },
+        {
+          "product_text": "Atrovent",
+          "quantity": "200",
+          "quantity_source": "200",
+          "strength_value": "20",
+          "strength_value_source": "20 mcg/dose",
+          "unit_price": "0.5536",
+          "unit_price_source": "USD 0.5536"
+        },
+        {
+          "product_text": "olanzapine",
+          "quantity": "5,000,000",
+          "quantity_source": "5,000,000",
+          "strength_value": "5",
+          "strength_value_source": "5 mg",
+          "unit_price": "0.0379",
+          "unit_price_source": "USD 0.0379"
+        },
+        {
+          "product_text": "voiconazole",
+          "quantity": "35,000",
+          "quantity_source": "35,000",
+          "strength_value": "200",
+          "strength_value_source": "200 mg",
+          "unit_price": "0.1461",
+          "unit_price_source": "USD 0.1461"
+        }
+      ]
+    }
+  }
+}

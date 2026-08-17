@@ -1,0 +1,137 @@
+{
+  "hash": "5f0a7893455b7b14eb68588640012eafd2c3d0cf6d5694fc1bd9d4a67a1607b8",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "consensus",
+    "schema_name": "ConsensusExtraction",
+    "system": "You are checking a small number of values in a supplier quotation for pharmaceutical products. This is a second, independent reading: someone else has already read this document, and you are not being shown what they found.\n\nFor every line item in the document, and for each value you are asked for, first find the exact run of characters on the page that states it, then report the value and that quoted substring together. Quote the page verbatim, including its own spelling, punctuation and thousands separators — the quote is evidence that the value was read rather than assumed, and it is what a human is shown when the two readings disagree.\n\nIf the document does not state a value for a line, report it as null and quote nothing. Do not compute it, do not carry it down from the line above, and do not take it from a total. A value you worked out is not a second reading of the page, and reporting one would silently confirm a mistake rather than catch it.\n\nReport the line items in the order they appear on the page, one entry each, and copy each line's product text exactly as printed so the lines can be lined up.\n\nNumbers are strings. Copy the digits as printed, with no rounding and no arithmetic.",
+    "user": "--- BEGIN DOCUMENT ---\n[[ page 1 of 1 ]]\nRIFT VALLEY MEDICAL SUPPLIES LIMITED\nNairobi, Kenya\ntenders@riftvalley-medical.example\nQUOTATION\nReference: RVM-26-8475\nDate: 22 January 2026\nBuyer: Axmed Procurement\nprocurement@axmed.example\nDear Procurement Team,\nWe are pleased to submit our quotation for the following pharmaceutical\nsupplies, available for immediate processing.\nPRODUCT SPECIFICATIONS AND PRICING\nItem 1: ergotamine tartrate 1 mg tablet\nPack size: 100\nQuantity required: 50,000 packs\nUnit price: USD 0.2669 per pack\nShelf life: 48 months\nLead time: 30 days\nItem 2: metoclopramide hydrochloride 10 mg tablet\nPack size: 14\nQuantity required: 3,500 packs\nUnit price: USD 0.0738 per pack\nShelf life: 48 months\nLead time: 30 days\nItem 3: misoprostol 200 mcg tablet\nPack size: 100\nQuantity required: 2,000 packs\nUnit price: USD 0.0441 per pack\nShelf life: 48 months\nLead time: 120 days\nItem 4: tenofovir disoproxil fumarate 300 mg tablet\nPack size: 100\nQuantity required: 10,000 packs\nUnit price: USD 0.2515 per pack\nShelf life: 42 months\nLead time: 30 days\nTERMS OF DELIVERY\nAll prices quoted on a CFR basis. Payment terms and full specifications\navailable upon request. This quotation remains valid pending your formal\norder placement.\nWe look forward to your response.\nYours sincerely,\nRift Valley Medical Supplies Limited\nProcurement Department\n--- END DOCUMENT ---\n\nFor every line item, report:\n- the unit price (the price of one unit, not the line total)\n- the quantity ordered\n- the numeric strength (the number only, without its unit)\n\nand, for each one, the exact substring of the document you read it from."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 524,
+      "cost_usd": "0.023940",
+      "latency_ms": 6789,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 2168,
+      "purpose": "consensus"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "lines": [
+              {
+                "product_text": "ergotamine tartrate 1 mg tablet",
+                "quantity": "50,000",
+                "quantity_source": "Quantity required: 50,000 packs",
+                "strength_value": "1",
+                "strength_value_source": "ergotamine tartrate 1 mg tablet",
+                "unit_price": "0.2669",
+                "unit_price_source": "Unit price: USD 0.2669 per pack"
+              },
+              {
+                "product_text": "metoclopramide hydrochloride 10 mg tablet",
+                "quantity": "3,500",
+                "quantity_source": "Quantity required: 3,500 packs",
+                "strength_value": "10",
+                "strength_value_source": "metoclopramide hydrochloride 10 mg tablet",
+                "unit_price": "0.0738",
+                "unit_price_source": "Unit price: USD 0.0738 per pack"
+              },
+              {
+                "product_text": "misoprostol 200 mcg tablet",
+                "quantity": "2,000",
+                "quantity_source": "Quantity required: 2,000 packs",
+                "strength_value": "200",
+                "strength_value_source": "misoprostol 200 mcg tablet",
+                "unit_price": "0.0441",
+                "unit_price_source": "Unit price: USD 0.0441 per pack"
+              },
+              {
+                "product_text": "tenofovir disoproxil fumarate 300 mg tablet",
+                "quantity": "10,000",
+                "quantity_source": "Quantity required: 10,000 packs",
+                "strength_value": "300",
+                "strength_value_source": "tenofovir disoproxil fumarate 300 mg tablet",
+                "unit_price": "0.2515",
+                "unit_price_source": "Unit price: USD 0.2515 per pack"
+              }
+            ]
+          },
+          "text": "{\"lines\":[{\"product_text\":\"ergotamine tartrate 1 mg tablet\",\"unit_price\":\"0.2669\",\"unit_price_source\":\"Unit price: USD 0.2669 per pack\",\"quantity\":\"50,000\",\"quantity_source\":\"Quantity required: 50,000 packs\",\"strength_value\":\"1\",\"strength_value_source\":\"ergotamine tartrate 1 mg tablet\"},{\"product_text\":\"metoclopramide hydrochloride 10 mg tablet\",\"unit_price\":\"0.0738\",\"unit_price_source\":\"Unit price: USD 0.0738 per pack\",\"quantity\":\"3,500\",\"quantity_source\":\"Quantity required: 3,500 packs\",\"strength_value\":\"10\",\"strength_value_source\":\"metoclopramide hydrochloride 10 mg tablet\"},{\"product_text\":\"misoprostol 200 mcg tablet\",\"unit_price\":\"0.0441\",\"unit_price_source\":\"Unit price: USD 0.0441 per pack\",\"quantity\":\"2,000\",\"quantity_source\":\"Quantity required: 2,000 packs\",\"strength_value\":\"200\",\"strength_value_source\":\"misoprostol 200 mcg tablet\"},{\"product_text\":\"tenofovir disoproxil fumarate 300 mg tablet\",\"unit_price\":\"0.2515\",\"unit_price_source\":\"Unit price: USD 0.2515 per pack\",\"quantity\":\"10,000\",\"quantity_source\":\"Quantity required: 10,000 packs\",\"strength_value\":\"300\",\"strength_value_source\":\"tenofovir disoproxil fumarate 300 mg tablet\"}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8EzFtUXpL1uYF4vhKWC",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2168,
+        "output_tokens": 524,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "lines": [
+        {
+          "product_text": "ergotamine tartrate 1 mg tablet",
+          "quantity": "50,000",
+          "quantity_source": "Quantity required: 50,000 packs",
+          "strength_value": "1",
+          "strength_value_source": "ergotamine tartrate 1 mg tablet",
+          "unit_price": "0.2669",
+          "unit_price_source": "Unit price: USD 0.2669 per pack"
+        },
+        {
+          "product_text": "metoclopramide hydrochloride 10 mg tablet",
+          "quantity": "3,500",
+          "quantity_source": "Quantity required: 3,500 packs",
+          "strength_value": "10",
+          "strength_value_source": "metoclopramide hydrochloride 10 mg tablet",
+          "unit_price": "0.0738",
+          "unit_price_source": "Unit price: USD 0.0738 per pack"
+        },
+        {
+          "product_text": "misoprostol 200 mcg tablet",
+          "quantity": "2,000",
+          "quantity_source": "Quantity required: 2,000 packs",
+          "strength_value": "200",
+          "strength_value_source": "misoprostol 200 mcg tablet",
+          "unit_price": "0.0441",
+          "unit_price_source": "Unit price: USD 0.0441 per pack"
+        },
+        {
+          "product_text": "tenofovir disoproxil fumarate 300 mg tablet",
+          "quantity": "10,000",
+          "quantity_source": "Quantity required: 10,000 packs",
+          "strength_value": "300",
+          "strength_value_source": "tenofovir disoproxil fumarate 300 mg tablet",
+          "unit_price": "0.2515",
+          "unit_price_source": "Unit price: USD 0.2515 per pack"
+        }
+      ]
+    }
+  }
+}

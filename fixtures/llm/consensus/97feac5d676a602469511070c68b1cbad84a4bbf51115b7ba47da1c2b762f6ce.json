@@ -1,0 +1,155 @@
+{
+  "hash": "97feac5d676a602469511070c68b1cbad84a4bbf51115b7ba47da1c2b762f6ce",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "consensus",
+    "schema_name": "ConsensusExtraction",
+    "system": "You are checking a small number of values in a supplier quotation for pharmaceutical products. This is a second, independent reading: someone else has already read this document, and you are not being shown what they found.\n\nFor every line item in the document, and for each value you are asked for, first find the exact run of characters on the page that states it, then report the value and that quoted substring together. Quote the page verbatim, including its own spelling, punctuation and thousands separators — the quote is evidence that the value was read rather than assumed, and it is what a human is shown when the two readings disagree.\n\nIf the document does not state a value for a line, report it as null and quote nothing. Do not compute it, do not carry it down from the line above, and do not take it from a total. A value you worked out is not a second reading of the page, and reporting one would silently confirm a mistake rather than catch it.\n\nReport the line items in the order they appear on the page, one entry each, and copy each line's product text exactly as printed so the lines can be lined up.\n\nNumbers are strings. Copy the digits as printed, with no rounding and no arithmetic.",
+    "user": "--- BEGIN DOCUMENT ---\n[[ page 1 of 1 ]]\nCAPE POINT PHARMACEUTICALS PTY LIMITED\nSouth Africa\nquotes@capepoint-pharma.example\nQUOTATION\nReference: CPP-26-9791\nDate: 22 February 2026\nDear Axmed Procurement,\nThank you for your inquiry. We are pleased to submit our quotation for\nthe pharmaceutical products listed below. All prices are in USD and\nshipment is on CFR incoterm basis.\nITEM PRODUCT NAME STRENGTH FORM PACK QUANTITY UNIT PRICE SHELF LIFE LEAD\nTIME\n1 ZINC/OXI 15 % ointment 1 100 USD 0.6388 60 months 14\ndays\n2 Isentress 400 mg tablet 14 35,000 USD 0.0204 36 months 60\ndays\n3 ethionamide 250 mg tablet 20 10,000 USD 0.4493 36 months 28\ndays\n4 Stocrin 600 mg tablet 30 15,000 USD 0.3846 24 months 14\ndays\n5 erythromycin ethylsuccinate 250 mg tablet 60 150,000 USD 0.1912 36 months 120\ndays\nWe can meet the lead times specified and guarantee the shelf life from\nthe date of shipment. Please confirm your acceptance and we shall be\npleased to proceed with order processing.\nBest regards,\nCape Point Pharmaceuticals Pty Limited\nProcurement Sales Desk\n--- END DOCUMENT ---\n\nFor every line item, report:\n- the unit price (the price of one unit, not the line total)\n- the quantity ordered\n- the numeric strength (the number only, without its unit)\n\nand, for each one, the exact substring of the document you read it from."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 475,
+      "cost_usd": "0.022130",
+      "latency_ms": 9901,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 2051,
+      "purpose": "consensus"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "lines": [
+              {
+                "product_text": "ZINC/OXI",
+                "quantity": "100",
+                "quantity_source": "1 100 USD 0.6388",
+                "strength_value": "15",
+                "strength_value_source": "15 %",
+                "unit_price": "0.6388",
+                "unit_price_source": "USD 0.6388"
+              },
+              {
+                "product_text": "Isentress",
+                "quantity": "35,000",
+                "quantity_source": "14 35,000 USD 0.0204",
+                "strength_value": "400",
+                "strength_value_source": "400 mg",
+                "unit_price": "0.0204",
+                "unit_price_source": "USD 0.0204"
+              },
+              {
+                "product_text": "ethionamide",
+                "quantity": "10,000",
+                "quantity_source": "20 10,000 USD 0.4493",
+                "strength_value": "250",
+                "strength_value_source": "250 mg",
+                "unit_price": "0.4493",
+                "unit_price_source": "USD 0.4493"
+              },
+              {
+                "product_text": "Stocrin",
+                "quantity": "15,000",
+                "quantity_source": "30 15,000 USD 0.3846",
+                "strength_value": "600",
+                "strength_value_source": "600 mg",
+                "unit_price": "0.3846",
+                "unit_price_source": "USD 0.3846"
+              },
+              {
+                "product_text": "erythromycin ethylsuccinate",
+                "quantity": "150,000",
+                "quantity_source": "60 150,000 USD 0.1912",
+                "strength_value": "250",
+                "strength_value_source": "250 mg",
+                "unit_price": "0.1912",
+                "unit_price_source": "USD 0.1912"
+              }
+            ]
+          },
+          "text": "{\"lines\":[{\"product_text\":\"ZINC/OXI\",\"unit_price\":\"0.6388\",\"unit_price_source\":\"USD 0.6388\",\"quantity\":\"100\",\"quantity_source\":\"1 100 USD 0.6388\",\"strength_value\":\"15\",\"strength_value_source\":\"15 %\"},{\"product_text\":\"Isentress\",\"unit_price\":\"0.0204\",\"unit_price_source\":\"USD 0.0204\",\"quantity\":\"35,000\",\"quantity_source\":\"14 35,000 USD 0.0204\",\"strength_value\":\"400\",\"strength_value_source\":\"400 mg\"},{\"product_text\":\"ethionamide\",\"unit_price\":\"0.4493\",\"unit_price_source\":\"USD 0.4493\",\"quantity\":\"10,000\",\"quantity_source\":\"20 10,000 USD 0.4493\",\"strength_value\":\"250\",\"strength_value_source\":\"250 mg\"},{\"product_text\":\"Stocrin\",\"unit_price\":\"0.3846\",\"unit_price_source\":\"USD 0.3846\",\"quantity\":\"15,000\",\"quantity_source\":\"30 15,000 USD 0.3846\",\"strength_value\":\"600\",\"strength_value_source\":\"600 mg\"},{\"product_text\":\"erythromycin ethylsuccinate\",\"unit_price\":\"0.1912\",\"unit_price_source\":\"USD 0.1912\",\"quantity\":\"150,000\",\"quantity_source\":\"60 150,000 USD 0.1912\",\"strength_value\":\"250\",\"strength_value_source\":\"250 mg\"}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8EVfk7txmGSfKNyTuXq",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2051,
+        "output_tokens": 475,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "lines": [
+        {
+          "product_text": "ZINC/OXI",
+          "quantity": "100",
+          "quantity_source": "1 100 USD 0.6388",
+          "strength_value": "15",
+          "strength_value_source": "15 %",
+          "unit_price": "0.6388",
+          "unit_price_source": "USD 0.6388"
+        },
+        {
+          "product_text": "Isentress",
+          "quantity": "35,000",
+          "quantity_source": "14 35,000 USD 0.0204",
+          "strength_value": "400",
+          "strength_value_source": "400 mg",
+          "unit_price": "0.0204",
+          "unit_price_source": "USD 0.0204"
+        },
+        {
+          "product_text": "ethionamide",
+          "quantity": "10,000",
+          "quantity_source": "20 10,000 USD 0.4493",
+          "strength_value": "250",
+          "strength_value_source": "250 mg",
+          "unit_price": "0.4493",
+          "unit_price_source": "USD 0.4493"
+        },
+        {
+          "product_text": "Stocrin",
+          "quantity": "15,000",
+          "quantity_source": "30 15,000 USD 0.3846",
+          "strength_value": "600",
+          "strength_value_source": "600 mg",
+          "unit_price": "0.3846",
+          "unit_price_source": "USD 0.3846"
+        },
+        {
+          "product_text": "erythromycin ethylsuccinate",
+          "quantity": "150,000",
+          "quantity_source": "60 150,000 USD 0.1912",
+          "strength_value": "250",
+          "strength_value_source": "250 mg",
+          "unit_price": "0.1912",
+          "unit_price_source": "USD 0.1912"
+        }
+      ]
+    }
+  }
+}

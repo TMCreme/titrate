@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "persona": "verbose",
+  "seed": 20260817,
+  "started_at_virtual": "2026-02-02T09:00:00+00:00",
+  "ended_at_virtual": "2026-02-08T22:59:00+00:00",
+  "rounds": 3,
+  "model_calls": 3,
+  "cost_usd": "0.005073",
+  "quote": {
+    "supplier_ref": "SUP-CONV",
+    "quote_ref": "Q-CONV-1",
+    "currency": "USD",
+    "lines": [
+      {
+        "line_no": 1,
+        "product_text": "Amoxicillin 500 mg capsules, blister",
+        "inn": "amoxicillin",
+        "strength_value": "500",
+        "strength_unit": "mg",
+        "dosage_form": "capsule",
+        "pack_size": 100,
+        "quantity": 10000,
+        "unit_price": "2.5000",
+        "currency": null,
+        "incoterm": null,
+        "lead_time_days": null,
+        "shelf_life_months": null,
+        "source_spans": {}
+      },
+      {
+        "line_no": 2,
+        "product_text": "Metformin 850 mg film-coated tablets",
+        "inn": "metformin",
+        "strength_value": "850",
+        "strength_unit": "mg",
+        "dosage_form": "tablet",
+        "pack_size": null,
+        "quantity": null,
+        "unit_price": null,
+        "currency": null,
+        "incoterm": null,
+        "lead_time_days": null,
+        "shelf_life_months": null,
+        "source_spans": {}
+      }
+    ]
+  },
+  "turns": [
+    {
+      "round_no": 1,
+      "chase": {
+        "role": "agent",
+        "round_no": 1,
+        "body": "Dear Sir or Madam,\n\nThank you for your offer. Before we can proceed to purchase order I need three things confirmed for line 1: your unit price, the remaining shelf life at the point of shipment, and your lead time in days.\n\nKind regards,\nProcurement",
+        "sent_at_virtual": "2026-02-02T09:00:00+00:00",
+        "supplied": []
+      },
+      "outcome": {
+        "kind": "reply",
+        "persona": "verbose",
+        "seed": 20260817,
+        "round_no": 1,
+        "body": "Dear Purchasing Agent,\n\nI hope this message finds you well! I wanted to reach out personally to follow up on your recent inquiry. My family just returned from a wonderful vacation upstate, and I must say, it's given me renewed energy to serve our valued partners like yourself. The pharmaceutical market has been quite dynamic lately\u2014I'm sure you're seeing the same pressures we are\u2014but I remain optimistic about the opportunities ahead.\n\nRegarding your specific request for line 1, I'm pleased to confirm the following details: we can deliver within 60 days, the product maintains a shelf life of 24 months under proper storage conditions, and our unit price is 2.5000. These terms represent excellent value in the current market environment.\n\nBeyond this particular line, I wanted to mention that we also carry several complementary products that might interest your organization: we have a robust selection of injectable formulations, a comprehensive range of oral solid dosage forms, and specialty compounds for niche therapeutic applications. Any of these could potentially enhance your procurement portfolio.\n\nPlease don't hesitate to reach out if you have any additional questions or if you'd like to discuss volume discounts or extended payment terms. I'm here to ensure we establish a partnership that works seamlessly for your operation.\n\nWarm regards,\n\nYour Pharmaceutical Supplier",
+        "supplied": [
+          {
+            "line_no": 1,
+            "field": "lead_time_days",
+            "kind": "int",
+            "value": "60"
+          },
+          {
+            "line_no": 1,
+            "field": "shelf_life_months",
+            "kind": "int",
+            "value": "24"
+          },
+          {
+            "line_no": 1,
+            "field": "unit_price",
+            "kind": "decimal",
+            "value": "2.5000"
+          }
+        ],
+        "delay_seconds": 29400,
+        "model_call": {
+          "prompt_tokens": 262,
+          "completion_tokens": 281,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cost_usd": "0.001667",
+          "latency_ms": 3957,
+          "model_id": "claude-haiku-4-5",
+          "purpose": "simulation"
+        }
+      },
+      "outcome_at_virtual": "2026-02-02T17:10:00+00:00",
+      "duration_seconds": 29400
+    },
+    {
+      "round_no": 2,
+      "chase": {
+        "role": "agent",
+        "round_no": 2,
+        "body": "Dear Sir or Madam,\n\nFollowing up on my message of last week, which I appreciate may have been missed. Could you please confirm the unit price and the pack size, and let me know what quantity you are able to release from stock?\n\nKind regards,\nProcurement",
+        "sent_at_virtual": "2026-02-04T17:10:00+00:00",
+        "supplied": []
+      },
+      "outcome": {
+        "kind": "reply",
+        "persona": "verbose",
+        "seed": 20260817,
+        "round_no": 2,
+        "body": "Dear Valued Partner,\n\nI hope this message finds you well and that business has been treating you kindly as we move through another quarter. My family sends their regards\u2014my daughter just started her studies in pharmaceutical logistics, quite coincidentally, and finds the industry absolutely fascinating. It's remarkable how this sector continues to evolve and adapt despite all the market headwinds we've been experiencing lately.\n\nSpeaking of the market, I wanted to circle back to your inquiry with the specifics you requested. For your first line item, we can absolutely accommodate a pack size of 100 with a quantity of 10000 units at a unit price of 2.5000. Moving to the second line, we have pack size 30 available in a quantity of 25000 units, priced at 8.2300 per unit. These figures represent competitive positioning in our current portfolio, and I'm confident they'll serve your operational needs effectively.\n\nWhile we're discussing your requirements, I should mention that we're also very well-positioned to support you with three additional product categories that many of our partners find invaluable: our extended-stability oral suspensions, our refrigerated injectable line, and our recently expanded topical formulation range. Any of these might complement your current ordering patterns quite nicely. Do let me know if you'd like to explore any of these options further, or if you have any questions about the pricing structure I've outlined above.\n\nWarm regards,\n\nYour Pharmaceutical Supplier",
+        "supplied": [
+          {
+            "line_no": 1,
+            "field": "pack_size",
+            "kind": "int",
+            "value": "100"
+          },
+          {
+            "line_no": 1,
+            "field": "quantity",
+            "kind": "int",
+            "value": "10000"
+          },
+          {
+            "line_no": 1,
+            "field": "unit_price",
+            "kind": "decimal",
+            "value": "2.5000"
+          },
+          {
+            "line_no": 2,
+            "field": "pack_size",
+            "kind": "int",
+            "value": "30"
+          },
+          {
+            "line_no": 2,
+            "field": "quantity",
+            "kind": "int",
+            "value": "25000"
+          },
+          {
+            "line_no": 2,
+            "field": "unit_price",
+            "kind": "decimal",
+            "value": "8.2300"
+          }
+        ],
+        "delay_seconds": 95640,
+        "model_call": {
+          "prompt_tokens": 294,
+          "completion_tokens": 316,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cost_usd": "0.001874",
+          "latency_ms": 4720,
+          "model_id": "claude-haiku-4-5",
+          "purpose": "simulation"
+        }
+      },
+      "outcome_at_virtual": "2026-02-05T19:44:00+00:00",
+      "duration_seconds": 95640
+    },
+    {
+      "round_no": 3,
+      "chase": {
+        "role": "agent",
+        "round_no": 3,
+        "body": "Dear Sir or Madam,\n\nThis is my final follow-up on this enquiry. To keep line 1 in the current tender I still need your unit price and your delivery terms.\n\nKind regards,\nProcurement",
+        "sent_at_virtual": "2026-02-07T19:44:00+00:00",
+        "supplied": []
+      },
+      "outcome": {
+        "kind": "reply",
+        "persona": "verbose",
+        "seed": 20260817,
+        "round_no": 3,
+        "body": "Dear Valued Partner,\n\nI hope this message finds you and your team in excellent health and spirits! The weather here has been absolutely magnificent lately, and I trust things are equally pleasant on your end. I must say, it's been quite the season in our industry\u2014supply chains have been stabilizing wonderfully, and we're seeing renewed confidence across the board.\n\nNow, regarding your inquiry, I'm delighted to confirm the particulars you requested. Our delivery terms are FOB, and I'm pleased to offer you our best unit price of 2.5000 for this product line. We've been particularly proud of this pricing, especially given current market conditions. Beyond what you've asked about, I should mention that we also carry an excellent range of complementary pharmaceuticals\u2014we have a superb antihistamine formulation, a particularly effective broad-spectrum antibiotic, and a well-regarded cardiovascular support medication that many of our clients have found invaluable for their formularies.\n\nI do hope these terms align well with your requirements. Please don't hesitate to reach out should you have any further questions or wish to discuss our other product offerings in greater detail.\n\nWarm regards,\nYour Pharmaceutical Partner",
+        "supplied": [
+          {
+            "line_no": 1,
+            "field": "incoterm",
+            "kind": "str",
+            "value": "FOB"
+          },
+          {
+            "line_no": 1,
+            "field": "unit_price",
+            "kind": "decimal",
+            "value": "2.5000"
+          }
+        ],
+        "delay_seconds": 98100,
+        "model_call": {
+          "prompt_tokens": 247,
+          "completion_tokens": 257,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cost_usd": "0.001532",
+          "latency_ms": 3927,
+          "model_id": "claude-haiku-4-5",
+          "purpose": "simulation"
+        }
+      },
+      "outcome_at_virtual": "2026-02-08T22:59:00+00:00",
+      "duration_seconds": 98100
+    }
+  ]
+}

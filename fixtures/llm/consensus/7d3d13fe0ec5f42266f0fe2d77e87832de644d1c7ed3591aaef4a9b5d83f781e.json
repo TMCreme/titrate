@@ -1,0 +1,119 @@
+{
+  "hash": "7d3d13fe0ec5f42266f0fe2d77e87832de644d1c7ed3591aaef4a9b5d83f781e",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "consensus",
+    "schema_name": "ConsensusExtraction",
+    "system": "You are checking a small number of values in a supplier quotation for pharmaceutical products. This is a second, independent reading: someone else has already read this document, and you are not being shown what they found.\n\nFor every line item in the document, and for each value you are asked for, first find the exact run of characters on the page that states it, then report the value and that quoted substring together. Quote the page verbatim, including its own spelling, punctuation and thousands separators — the quote is evidence that the value was read rather than assumed, and it is what a human is shown when the two readings disagree.\n\nIf the document does not state a value for a line, report it as null and quote nothing. Do not compute it, do not carry it down from the line above, and do not take it from a total. A value you worked out is not a second reading of the page, and reporting one would silently confirm a mistake rather than catch it.\n\nReport the line items in the order they appear on the page, one entry each, and copy each line's product text exactly as printed so the lines can be lined up.\n\nNumbers are strings. Copy the digits as printed, with no rounding and no arithmetic.",
+    "user": "--- BEGIN DOCUMENT ---\nBLUE NILE PHARMACEUTICAL INDUSTRIES\nSales Department\nCairo, Egypt\nsales@bluenile-pharma.example\n\n---\n\n4 February 2026\n\nAxmed Procurement\nprocurement@axmed.example\n\nDear Valued Client,\n\nThank you for your inquiry. We are pleased to submit our formal quotation\nfor the pharmaceutical products listed below. All items are offered on a\nDDP basis and subject to immediate confirmation.\n\nQUOTATION REFERENCE: BNP-26-6675\n\n+---+----------------------+----------+------+-----+-------+-------+---------+\n|No |Product               |Strength  |Form  |Pack |Qty    |Price  |Lead Time|\n+---+----------------------+----------+------+-----+-------+-------+---------+\n| 1 |silver sulfadiazine   |1 %       |cream |1    |2,500  |0.4589 |120 days |\n| 2 |MEFL/HYD              |250 mg    |tablet|100  |500,000|0.6129 |60 days  |\n| 3 |tranexamic acid       |100 mg/ml |inj   |5    |100    |2.21   |14 days  |\n+---+----------------------+----------+------+-----+-------+-------+---------+\n\nAll prices are in USD per unit.\n\nShelf life for silver sulfadiazine is 48 months from date of manufacture.\nMEFL/HYD carries a shelf life of 24 months. Tranexamic acid injection is\nguaranteed for 36 months.\n\nWe confirm our commitment to delivery on the terms specified. Please advise\nyour acceptance and we shall proceed without delay.\n\nBest regards,\n\nBlue Nile Pharmaceutical Industries\nSales Department\n--- END DOCUMENT ---\n\nFor every line item, report:\n- the unit price (the price of one unit, not the line total)\n- the quantity ordered\n- the numeric strength (the number only, without its unit)\n\nand, for each one, the exact substring of the document you read it from."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 257,
+      "cost_usd": "0.017010",
+      "latency_ms": 4845,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 2117,
+      "purpose": "consensus"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "lines": [
+              {
+                "product_text": "silver sulfadiazine",
+                "quantity": "2,500",
+                "quantity_source": "2,500",
+                "strength_value": "1",
+                "strength_value_source": "1 %",
+                "unit_price": "0.4589",
+                "unit_price_source": "0.4589"
+              },
+              {
+                "product_text": "MEFL/HYD",
+                "quantity": "500,000",
+                "quantity_source": "500,000",
+                "strength_value": "250",
+                "strength_value_source": "250 mg",
+                "unit_price": "0.6129",
+                "unit_price_source": "0.6129"
+              },
+              {
+                "product_text": "tranexamic acid",
+                "quantity": "100",
+                "quantity_source": "100    |2.21",
+                "strength_value": "100",
+                "strength_value_source": "100 mg/ml",
+                "unit_price": "2.21",
+                "unit_price_source": "2.21"
+              }
+            ]
+          },
+          "text": "{\"lines\":[{\"product_text\":\"silver sulfadiazine\",\"unit_price\":\"0.4589\",\"unit_price_source\":\"0.4589\",\"quantity\":\"2,500\",\"quantity_source\":\"2,500\",\"strength_value\":\"1\",\"strength_value_source\":\"1 %\"},{\"product_text\":\"MEFL/HYD\",\"unit_price\":\"0.6129\",\"unit_price_source\":\"0.6129\",\"quantity\":\"500,000\",\"quantity_source\":\"500,000\",\"strength_value\":\"250\",\"strength_value_source\":\"250 mg\"},{\"product_text\":\"tranexamic acid\",\"unit_price\":\"2.21\",\"unit_price_source\":\"2.21\",\"quantity\":\"100\",\"quantity_source\":\"100    |2.21\",\"strength_value\":\"100\",\"strength_value_source\":\"100 mg/ml\"}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8EWA9Ap3uhgJ9fhz2nb",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2117,
+        "output_tokens": 257,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "lines": [
+        {
+          "product_text": "silver sulfadiazine",
+          "quantity": "2,500",
+          "quantity_source": "2,500",
+          "strength_value": "1",
+          "strength_value_source": "1 %",
+          "unit_price": "0.4589",
+          "unit_price_source": "0.4589"
+        },
+        {
+          "product_text": "MEFL/HYD",
+          "quantity": "500,000",
+          "quantity_source": "500,000",
+          "strength_value": "250",
+          "strength_value_source": "250 mg",
+          "unit_price": "0.6129",
+          "unit_price_source": "0.6129"
+        },
+        {
+          "product_text": "tranexamic acid",
+          "quantity": "100",
+          "quantity_source": "100    |2.21",
+          "strength_value": "100",
+          "strength_value_source": "100 mg/ml",
+          "unit_price": "2.21",
+          "unit_price_source": "2.21"
+        }
+      ]
+    }
+  }
+}

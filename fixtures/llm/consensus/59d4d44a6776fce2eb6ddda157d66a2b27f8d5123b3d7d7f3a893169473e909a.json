@@ -1,0 +1,137 @@
+{
+  "hash": "59d4d44a6776fce2eb6ddda157d66a2b27f8d5123b3d7d7f3a893169473e909a",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "consensus",
+    "schema_name": "ConsensusExtraction",
+    "system": "You are checking a small number of values in a supplier quotation for pharmaceutical products. This is a second, independent reading: someone else has already read this document, and you are not being shown what they found.\n\nFor every line item in the document, and for each value you are asked for, first find the exact run of characters on the page that states it, then report the value and that quoted substring together. Quote the page verbatim, including its own spelling, punctuation and thousands separators — the quote is evidence that the value was read rather than assumed, and it is what a human is shown when the two readings disagree.\n\nIf the document does not state a value for a line, report it as null and quote nothing. Do not compute it, do not carry it down from the line above, and do not take it from a total. A value you worked out is not a second reading of the page, and reporting one would silently confirm a mistake rather than catch it.\n\nReport the line items in the order they appear on the page, one entry each, and copy each line's product text exactly as printed so the lines can be lined up.\n\nNumbers are strings. Copy the digits as printed, with no rounding and no arithmetic.",
+    "user": "--- BEGIN DOCUMENT ---\n[[ page 1 of 1 ]]\nNORDWIND ARZNEIMITTEL GMBH\nPharmaceutical Export Division\nexport@nordwind-arzneimittel.example\nQUOTATION\nReference: NAG-26-4130\nDate: 2 February 2026\nTo: Axmed Procurement\nprocurement@axmed.example\nDear Procurement Team,\nThank you for your enquiry. We are pleased to present our quotation for\nthe following pharmaceutical products, available for immediate discussion\nand delivery arrangement.\nPRODUCT LINE ITEMS\nItem 1: erythromycin ethylsuccinate\nStrength 250 mg, tablet formulation\nPack size 14 units\nQuantity required: 1,400 packs\nUnit price: EUR 0.1805\nShelf life: 24 months\nLead time: 120 days\nItem 2: SPEC/HYD\nStrength 2 g, injection\nPack size 1 unit\nQuantity required: 250 packs\nUnit price: EUR 0.1490\nShelf life: 36 months\nLead time: 30 days\nItem 3: praziquantel\nStrength 600 mg, tablet formulation\nPack size 30 units\nQuantity required: 3,000 packs\nUnit price: EUR 0.1188\nShelf life: 48 months\nLead time: 120 days\nItem 4: TERB/HYD\nStrength 250 mg, tablet formulation\nPack size 10 units\nQuantity required: 500 packs\nUnit price: EUR 0.0219\nShelf life: 60 months\nLead time: 120 days\nAll prices quoted on a CIP basis. We look forward to receiving your\npurchase order at your earliest convenience.\nBest regards,\nNordwind Arzneimittel GmbH\nExport Sales Desk\n--- END DOCUMENT ---\n\nFor every line item, report:\n- the unit price (the price of one unit, not the line total)\n- the quantity ordered\n- the numeric strength (the number only, without its unit)\n\nand, for each one, the exact substring of the document you read it from."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 446,
+      "cost_usd": "0.021880",
+      "latency_ms": 6431,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 2146,
+      "purpose": "consensus"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "lines": [
+              {
+                "product_text": "erythromycin ethylsuccinate",
+                "quantity": "1,400",
+                "quantity_source": "Quantity required: 1,400 packs",
+                "strength_value": "250",
+                "strength_value_source": "Strength 250 mg, tablet formulation",
+                "unit_price": "0.1805",
+                "unit_price_source": "Unit price: EUR 0.1805"
+              },
+              {
+                "product_text": "SPEC/HYD",
+                "quantity": "250",
+                "quantity_source": "Quantity required: 250 packs",
+                "strength_value": "2",
+                "strength_value_source": "Strength 2 g, injection",
+                "unit_price": "0.1490",
+                "unit_price_source": "Unit price: EUR 0.1490"
+              },
+              {
+                "product_text": "praziquantel",
+                "quantity": "3,000",
+                "quantity_source": "Quantity required: 3,000 packs",
+                "strength_value": "600",
+                "strength_value_source": "Strength 600 mg, tablet formulation",
+                "unit_price": "0.1188",
+                "unit_price_source": "Unit price: EUR 0.1188"
+              },
+              {
+                "product_text": "TERB/HYD",
+                "quantity": "500",
+                "quantity_source": "Quantity required: 500 packs",
+                "strength_value": "250",
+                "strength_value_source": "Strength 250 mg, tablet formulation",
+                "unit_price": "0.0219",
+                "unit_price_source": "Unit price: EUR 0.0219"
+              }
+            ]
+          },
+          "text": "{\"lines\":[{\"product_text\":\"erythromycin ethylsuccinate\",\"unit_price\":\"0.1805\",\"unit_price_source\":\"Unit price: EUR 0.1805\",\"quantity\":\"1,400\",\"quantity_source\":\"Quantity required: 1,400 packs\",\"strength_value\":\"250\",\"strength_value_source\":\"Strength 250 mg, tablet formulation\"},{\"product_text\":\"SPEC/HYD\",\"unit_price\":\"0.1490\",\"unit_price_source\":\"Unit price: EUR 0.1490\",\"quantity\":\"250\",\"quantity_source\":\"Quantity required: 250 packs\",\"strength_value\":\"2\",\"strength_value_source\":\"Strength 2 g, injection\"},{\"product_text\":\"praziquantel\",\"unit_price\":\"0.1188\",\"unit_price_source\":\"Unit price: EUR 0.1188\",\"quantity\":\"3,000\",\"quantity_source\":\"Quantity required: 3,000 packs\",\"strength_value\":\"600\",\"strength_value_source\":\"Strength 600 mg, tablet formulation\"},{\"product_text\":\"TERB/HYD\",\"unit_price\":\"0.0219\",\"unit_price_source\":\"Unit price: EUR 0.0219\",\"quantity\":\"500\",\"quantity_source\":\"Quantity required: 500 packs\",\"strength_value\":\"250\",\"strength_value_source\":\"Strength 250 mg, tablet formulation\"}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8EsitF3gdQaMiLeTDdf",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2146,
+        "output_tokens": 446,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "lines": [
+        {
+          "product_text": "erythromycin ethylsuccinate",
+          "quantity": "1,400",
+          "quantity_source": "Quantity required: 1,400 packs",
+          "strength_value": "250",
+          "strength_value_source": "Strength 250 mg, tablet formulation",
+          "unit_price": "0.1805",
+          "unit_price_source": "Unit price: EUR 0.1805"
+        },
+        {
+          "product_text": "SPEC/HYD",
+          "quantity": "250",
+          "quantity_source": "Quantity required: 250 packs",
+          "strength_value": "2",
+          "strength_value_source": "Strength 2 g, injection",
+          "unit_price": "0.1490",
+          "unit_price_source": "Unit price: EUR 0.1490"
+        },
+        {
+          "product_text": "praziquantel",
+          "quantity": "3,000",
+          "quantity_source": "Quantity required: 3,000 packs",
+          "strength_value": "600",
+          "strength_value_source": "Strength 600 mg, tablet formulation",
+          "unit_price": "0.1188",
+          "unit_price_source": "Unit price: EUR 0.1188"
+        },
+        {
+          "product_text": "TERB/HYD",
+          "quantity": "500",
+          "quantity_source": "Quantity required: 500 packs",
+          "strength_value": "250",
+          "strength_value_source": "Strength 250 mg, tablet formulation",
+          "unit_price": "0.0219",
+          "unit_price_source": "Unit price: EUR 0.0219"
+        }
+      ]
+    }
+  }
+}

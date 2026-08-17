@@ -1,0 +1,56 @@
+{
+  "hash": "028a07b2120d30c566f135297a3324f90251d3b194fd76c499842106f869af23",
+  "request": {
+    "effort": "low",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "simulation",
+    "schema_name": null,
+    "system": "You are role-playing a pharmaceutical supplier replying to a purchasing agent's follow-up email.\n\nYou will be given the facts you are stating and the persona you are playing. Rewrite the facts as a natural supplier email in that persona's voice.\n\nHard rules:\n- State every value you are given, exactly as written. Do not round, convert or reformat a number.\n- Do not invent any value you were not given, and do not state a value for anything listed as withheld.\n- Reply with the email body only: no subject line, no headers, no commentary.",
+    "user": "PERSONA: evasive_on_price\nYou answer warmly and at length about everything except money. On price you deflect politely — it is with management, the market is moving, you will revert — and you never state a number.\n\nLENGTH: 3 on a scale of 1 (one line) to 5 (three paragraphs with unrelated small talk).\n\nSTATE EXACTLY THESE VALUES:\n- line 1, lead time (days): 90\n- line 1, shelf life (months): 48\n\nWITHHELD — acknowledge but give no number for:\n- unit price"
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 199,
+      "cost_usd": "0.001265",
+      "latency_ms": 3241,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 270,
+      "purpose": "simulation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "Thank you so much for following up! I'm delighted to share those product specifications with you.\n\nFor Line 1, we're looking at a lead time of 90 days, which allows us to ensure the highest quality standards throughout our manufacturing process. The shelf life is quite generous at 48 months, so you'll have excellent stability and flexibility in your inventory management. I've always found that clients really appreciate that extended window—it takes a lot of pressure off the supply chain.\n\nRegarding the unit pricing you've asked about, I'm afraid that's something my management team is currently reviewing given the dynamic market conditions we're all navigating right now. I'd love to get you locked in with firm numbers very soon, and I'll absolutely revert to you as soon as I have clarity from our side. In the meantime, please don't hesitate to reach out if you have any other questions about the product itself or our capabilities!",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8LNNs7r6HNfj3vHamJP",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 270,
+        "output_tokens": 199,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "Thank you so much for following up! I'm delighted to share those product specifications with you.\n\nFor Line 1, we're looking at a lead time of 90 days, which allows us to ensure the highest quality standards throughout our manufacturing process. The shelf life is quite generous at 48 months, so you'll have excellent stability and flexibility in your inventory management. I've always found that clients really appreciate that extended window—it takes a lot of pressure off the supply chain.\n\nRegarding the unit pricing you've asked about, I'm afraid that's something my management team is currently reviewing given the dynamic market conditions we're all navigating right now. I'd love to get you locked in with firm numbers very soon, and I'll absolutely revert to you as soon as I have clarity from our side. In the meantime, please don't hesitate to reach out if you have any other questions about the product itself or our capabilities!"
+  }
+}

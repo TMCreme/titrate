@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "persona": "silent",
+  "seed": 20260817,
+  "started_at_virtual": "2026-02-02T09:00:00+00:00",
+  "ended_at_virtual": "2026-02-25T01:16:00+00:00",
+  "rounds": 3,
+  "model_calls": 0,
+  "cost_usd": "0",
+  "quote": {
+    "supplier_ref": "SUP-CONV",
+    "quote_ref": "Q-CONV-1",
+    "currency": "USD",
+    "lines": [
+      {
+        "line_no": 1,
+        "product_text": "Amoxicillin 500 mg capsules, blister",
+        "inn": "amoxicillin",
+        "strength_value": "500",
+        "strength_unit": "mg",
+        "dosage_form": "capsule",
+        "pack_size": 100,
+        "quantity": 10000,
+        "unit_price": "2.5000",
+        "currency": null,
+        "incoterm": null,
+        "lead_time_days": null,
+        "shelf_life_months": null,
+        "source_spans": {}
+      },
+      {
+        "line_no": 2,
+        "product_text": "Metformin 850 mg film-coated tablets",
+        "inn": "metformin",
+        "strength_value": "850",
+        "strength_unit": "mg",
+        "dosage_form": "tablet",
+        "pack_size": null,
+        "quantity": null,
+        "unit_price": null,
+        "currency": null,
+        "incoterm": null,
+        "lead_time_days": null,
+        "shelf_life_months": null,
+        "source_spans": {}
+      }
+    ]
+  },
+  "turns": [
+    {
+      "round_no": 1,
+      "chase": {
+        "role": "agent",
+        "round_no": 1,
+        "body": "Dear Sir or Madam,\n\nThank you for your offer. Before we can proceed to purchase order I need three things confirmed for line 1: your unit price, the remaining shelf life at the point of shipment, and your lead time in days.\n\nKind regards,\nProcurement",
+        "sent_at_virtual": "2026-02-02T09:00:00+00:00",
+        "supplied": []
+      },
+      "outcome": {
+        "kind": "silence",
+        "persona": "silent",
+        "seed": 20260817,
+        "round_no": 1,
+        "duration_seconds": 543900,
+        "reason": "silent does not answer before round 4"
+      },
+      "outcome_at_virtual": "2026-02-08T16:05:00+00:00",
+      "duration_seconds": 543900
+    },
+    {
+      "round_no": 2,
+      "chase": {
+        "role": "agent",
+        "round_no": 2,
+        "body": "Dear Sir or Madam,\n\nFollowing up on my message of last week, which I appreciate may have been missed. Could you please confirm the unit price and the pack size, and let me know what quantity you are able to release from stock?\n\nKind regards,\nProcurement",
+        "sent_at_virtual": "2026-02-10T16:05:00+00:00",
+        "supplied": []
+      },
+      "outcome": {
+        "kind": "silence",
+        "persona": "silent",
+        "seed": 20260817,
+        "round_no": 2,
+        "duration_seconds": 542640,
+        "reason": "silent does not answer before round 4"
+      },
+      "outcome_at_virtual": "2026-02-16T22:49:00+00:00",
+      "duration_seconds": 542640
+    },
+    {
+      "round_no": 3,
+      "chase": {
+        "role": "agent",
+        "round_no": 3,
+        "body": "Dear Sir or Madam,\n\nThis is my final follow-up on this enquiry. To keep line 1 in the current tender I still need your unit price and your delivery terms.\n\nKind regards,\nProcurement",
+        "sent_at_virtual": "2026-02-18T22:49:00+00:00",
+        "supplied": []
+      },
+      "outcome": {
+        "kind": "silence",
+        "persona": "silent",
+        "seed": 20260817,
+        "round_no": 3,
+        "duration_seconds": 527220,
+        "reason": "silent does not answer before round 4"
+      },
+      "outcome_at_virtual": "2026-02-25T01:16:00+00:00",
+      "duration_seconds": 527220
+    }
+  ]
+}

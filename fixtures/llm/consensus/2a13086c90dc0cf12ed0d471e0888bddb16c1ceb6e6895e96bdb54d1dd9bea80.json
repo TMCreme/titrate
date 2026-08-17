@@ -1,0 +1,173 @@
+{
+  "hash": "2a13086c90dc0cf12ed0d471e0888bddb16c1ceb6e6895e96bdb54d1dd9bea80",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "consensus",
+    "schema_name": "ConsensusExtraction",
+    "system": "You are checking a small number of values in a supplier quotation for pharmaceutical products. This is a second, independent reading: someone else has already read this document, and you are not being shown what they found.\n\nFor every line item in the document, and for each value you are asked for, first find the exact run of characters on the page that states it, then report the value and that quoted substring together. Quote the page verbatim, including its own spelling, punctuation and thousands separators — the quote is evidence that the value was read rather than assumed, and it is what a human is shown when the two readings disagree.\n\nIf the document does not state a value for a line, report it as null and quote nothing. Do not compute it, do not carry it down from the line above, and do not take it from a total. A value you worked out is not a second reading of the page, and reporting one would silently confirm a mistake rather than catch it.\n\nReport the line items in the order they appear on the page, one entry each, and copy each line's product text exactly as printed so the lines can be lined up.\n\nNumbers are strings. Copy the digits as printed, with no rounding and no arithmetic.",
+    "user": "--- BEGIN DOCUMENT ---\nANATOLIA ILAC SANAYI AS\nIstanbul, Turkey\nihracat@anatolia-ilac.example\n\n26 December 2025\n\nAxmed Procurement\nprocurement@axmed.example\n\nRe: Quotation AIS-26-5066\n\nDear Valued Customer,\n\nThank you for your inquiry. We are pleased to submit our quotation for\nthe pharmaceutical products detailed below, valid for your review and\nconsideration.\n\nISON 300 mg tablet, pack of 30 units. We offer a quantity of 30,000\npacks at USD 0.4499 per pack. Shelf life is 30 months. Lead time is\n75 days. Delivery CIP.\n\nQUIN/DIH 300 mg/ml injection, pack of 50 units. Quantity available:\n5,000 packs. Unit price USD 3.46 per pack. Shelf life is 42 months.\nLead time is 28 days. Delivery CIP.\n\nSURA/SOD 1 g injection, pack of 50 units. We can supply 25,000 packs\nat USD 0.3133 per pack. Shelf life is 48 months. Lead time is 45 days.\nDelivery CIP.\n\nMETO/HYD 10 mg tablet, pack of 14 units. Quantity: 1,400 packs. Unit\nprice USD 0.0964 per pack. Shelf life is 42 months. Lead time is 14\ndays. Delivery CIP.\n\nethionamide 250 mg tablet, pack of 500 units. We offer 125,000 packs\nat USD 0.4657 per pack. Shelf life is 30 months. Lead time is 30 days.\nDelivery CIP.\n\nVECU/BRO 10 mg injection, pack of 25 units. Quantity: 12,500 packs.\nUnit price USD 10.59 per pack. Shelf life is 60 months. Lead time is\n90 days. Delivery CIP.\n\nWe look forward to receiving your order. Please contact us should you\nrequire any additional information or clarification.\n\nBest regards,\n\nAnatolia Ilac Sanayi AS\nExport Sales Team\n--- END DOCUMENT ---\n\nFor every line item, report:\n- the unit price (the price of one unit, not the line total)\n- the quantity ordered\n- the numeric strength (the number only, without its unit)\n\nand, for each one, the exact substring of the document you read it from."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 751,
+      "cost_usd": "0.029920",
+      "latency_ms": 8649,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 2229,
+      "purpose": "consensus"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "lines": [
+              {
+                "product_text": "ISON 300 mg tablet, pack of 30 units.",
+                "quantity": "30,000",
+                "quantity_source": "a quantity of 30,000\npacks",
+                "strength_value": "300",
+                "strength_value_source": "ISON 300 mg tablet",
+                "unit_price": "0.4499",
+                "unit_price_source": "USD 0.4499 per pack"
+              },
+              {
+                "product_text": "QUIN/DIH 300 mg/ml injection, pack of 50 units.",
+                "quantity": "5,000",
+                "quantity_source": "Quantity available:\n5,000 packs",
+                "strength_value": "300",
+                "strength_value_source": "QUIN/DIH 300 mg/ml injection",
+                "unit_price": "3.46",
+                "unit_price_source": "Unit price USD 3.46 per pack"
+              },
+              {
+                "product_text": "SURA/SOD 1 g injection, pack of 50 units.",
+                "quantity": "25,000",
+                "quantity_source": "we can supply 25,000 packs",
+                "strength_value": "1",
+                "strength_value_source": "SURA/SOD 1 g injection",
+                "unit_price": "0.3133",
+                "unit_price_source": "USD 0.3133 per pack"
+              },
+              {
+                "product_text": "METO/HYD 10 mg tablet, pack of 14 units.",
+                "quantity": "1,400",
+                "quantity_source": "Quantity: 1,400 packs",
+                "strength_value": "10",
+                "strength_value_source": "METO/HYD 10 mg tablet",
+                "unit_price": "0.0964",
+                "unit_price_source": "price USD 0.0964 per pack"
+              },
+              {
+                "product_text": "ethionamide 250 mg tablet, pack of 500 units.",
+                "quantity": "125,000",
+                "quantity_source": "We offer 125,000 packs",
+                "strength_value": "250",
+                "strength_value_source": "ethionamide 250 mg tablet",
+                "unit_price": "0.4657",
+                "unit_price_source": "USD 0.4657 per pack"
+              },
+              {
+                "product_text": "VECU/BRO 10 mg injection, pack of 25 units.",
+                "quantity": "12,500",
+                "quantity_source": "Quantity: 12,500 packs",
+                "strength_value": "10",
+                "strength_value_source": "VECU/BRO 10 mg injection",
+                "unit_price": "10.59",
+                "unit_price_source": "Unit price USD 10.59 per pack"
+              }
+            ]
+          },
+          "text": "{\"lines\":[{\"product_text\":\"ISON 300 mg tablet, pack of 30 units.\",\"unit_price\":\"0.4499\",\"unit_price_source\":\"USD 0.4499 per pack\",\"quantity\":\"30,000\",\"quantity_source\":\"a quantity of 30,000\\npacks\",\"strength_value\":\"300\",\"strength_value_source\":\"ISON 300 mg tablet\"},{\"product_text\":\"QUIN/DIH 300 mg/ml injection, pack of 50 units.\",\"unit_price\":\"3.46\",\"unit_price_source\":\"Unit price USD 3.46 per pack\",\"quantity\":\"5,000\",\"quantity_source\":\"Quantity available:\\n5,000 packs\",\"strength_value\":\"300\",\"strength_value_source\":\"QUIN/DIH 300 mg/ml injection\"},{\"product_text\":\"SURA/SOD 1 g injection, pack of 50 units.\",\"unit_price\":\"0.3133\",\"unit_price_source\":\"USD 0.3133 per pack\",\"quantity\":\"25,000\",\"quantity_source\":\"we can supply 25,000 packs\",\"strength_value\":\"1\",\"strength_value_source\":\"SURA/SOD 1 g injection\"},{\"product_text\":\"METO/HYD 10 mg tablet, pack of 14 units.\",\"unit_price\":\"0.0964\",\"unit_price_source\":\"price USD 0.0964 per pack\",\"quantity\":\"1,400\",\"quantity_source\":\"Quantity: 1,400 packs\",\"strength_value\":\"10\",\"strength_value_source\":\"METO/HYD 10 mg tablet\"},{\"product_text\":\"ethionamide 250 mg tablet, pack of 500 units.\",\"unit_price\":\"0.4657\",\"unit_price_source\":\"USD 0.4657 per pack\",\"quantity\":\"125,000\",\"quantity_source\":\"We offer 125,000 packs\",\"strength_value\":\"250\",\"strength_value_source\":\"ethionamide 250 mg tablet\"},{\"product_text\":\"VECU/BRO 10 mg injection, pack of 25 units.\",\"unit_price\":\"10.59\",\"unit_price_source\":\"Unit price USD 10.59 per pack\",\"quantity\":\"12,500\",\"quantity_source\":\"Quantity: 12,500 packs\",\"strength_value\":\"10\",\"strength_value_source\":\"VECU/BRO 10 mg injection\"}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8EydNXFYJpo2qLDMY96",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2229,
+        "output_tokens": 751,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "lines": [
+        {
+          "product_text": "ISON 300 mg tablet, pack of 30 units.",
+          "quantity": "30,000",
+          "quantity_source": "a quantity of 30,000\npacks",
+          "strength_value": "300",
+          "strength_value_source": "ISON 300 mg tablet",
+          "unit_price": "0.4499",
+          "unit_price_source": "USD 0.4499 per pack"
+        },
+        {
+          "product_text": "QUIN/DIH 300 mg/ml injection, pack of 50 units.",
+          "quantity": "5,000",
+          "quantity_source": "Quantity available:\n5,000 packs",
+          "strength_value": "300",
+          "strength_value_source": "QUIN/DIH 300 mg/ml injection",
+          "unit_price": "3.46",
+          "unit_price_source": "Unit price USD 3.46 per pack"
+        },
+        {
+          "product_text": "SURA/SOD 1 g injection, pack of 50 units.",
+          "quantity": "25,000",
+          "quantity_source": "we can supply 25,000 packs",
+          "strength_value": "1",
+          "strength_value_source": "SURA/SOD 1 g injection",
+          "unit_price": "0.3133",
+          "unit_price_source": "USD 0.3133 per pack"
+        },
+        {
+          "product_text": "METO/HYD 10 mg tablet, pack of 14 units.",
+          "quantity": "1,400",
+          "quantity_source": "Quantity: 1,400 packs",
+          "strength_value": "10",
+          "strength_value_source": "METO/HYD 10 mg tablet",
+          "unit_price": "0.0964",
+          "unit_price_source": "price USD 0.0964 per pack"
+        },
+        {
+          "product_text": "ethionamide 250 mg tablet, pack of 500 units.",
+          "quantity": "125,000",
+          "quantity_source": "We offer 125,000 packs",
+          "strength_value": "250",
+          "strength_value_source": "ethionamide 250 mg tablet",
+          "unit_price": "0.4657",
+          "unit_price_source": "USD 0.4657 per pack"
+        },
+        {
+          "product_text": "VECU/BRO 10 mg injection, pack of 25 units.",
+          "quantity": "12,500",
+          "quantity_source": "Quantity: 12,500 packs",
+          "strength_value": "10",
+          "strength_value_source": "VECU/BRO 10 mg injection",
+          "unit_price": "10.59",
+          "unit_price_source": "Unit price USD 10.59 per pack"
+        }
+      ]
+    }
+  }
+}

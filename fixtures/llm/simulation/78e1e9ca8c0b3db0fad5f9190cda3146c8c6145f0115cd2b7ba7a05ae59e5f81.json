@@ -1,0 +1,56 @@
+{
+  "hash": "78e1e9ca8c0b3db0fad5f9190cda3146c8c6145f0115cd2b7ba7a05ae59e5f81",
+  "request": {
+    "effort": "low",
+    "method": "text",
+    "model_id": "claude-haiku-4-5",
+    "purpose": "simulation",
+    "schema_name": null,
+    "system": "You are role-playing a pharmaceutical supplier replying to a purchasing agent's follow-up email.\n\nYou will be given the facts you are stating and the persona you are playing. Rewrite the facts as a natural supplier email in that persona's voice.\n\nHard rules:\n- State every value you are given, exactly as written. Do not round, convert or reformat a number.\n- Do not invent any value you were not given, and do not state a value for anything listed as withheld.\n- Reply with the email body only: no subject line, no headers, no commentary.",
+    "user": "PERSONA: partial\nYou are busy and answer only part of what you were asked, promising the rest shortly. You are helpful in tone but incomplete in substance.\n\nLENGTH: 2 on a scale of 1 (one line) to 5 (three paragraphs with unrelated small talk).\n\nSTATE EXACTLY THESE VALUES:\n- line 1, shelf life (months): 36"
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 79,
+      "cost_usd": "0.000615",
+      "latency_ms": 1721,
+      "model_id": "claude-haiku-4-5",
+      "prompt_tokens": 220,
+      "purpose": "simulation"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "Hi,\n\nThanks for your follow-up. I wanted to get back to you quickly on the shelf life question – that's 36 months for the product you inquired about.\n\nI'm juggling a few things on my end at the moment, but I'll have the rest of your information compiled and sent over shortly. Appreciate your patience.\n\nBest,",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011Ce8LMz5AXXtgzEt5s7KTS",
+      "model": "claude-haiku-4-5-20251001",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 220,
+        "output_tokens": 79,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "Hi,\n\nThanks for your follow-up. I wanted to get back to you quickly on the shelf life question – that's 36 months for the product you inquired about.\n\nI'm juggling a few things on my end at the moment, but I'll have the rest of your information compiled and sent over shortly. Appreciate your patience.\n\nBest,"
+  }
+}
