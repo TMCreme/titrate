@@ -1,0 +1,58 @@
+{
+  "hash": "25448c9d672829777426214b9bf3662bc48104da170e7d559e287350ba49b7f0",
+  "request": {
+    "effort": "low",
+    "method": "text",
+    "model_id": "claude-sonnet-5",
+    "purpose": "drafting",
+    "schema_name": null,
+    "system": "You are a pharmaceutical procurement officer writing a short follow-up email to a supplier about a quotation they already sent.\n\nYour only purpose is to ask for the missing information you are given. You are not negotiating and you have no authority to agree anything.\n\nHard rules:\n- Ask only for the items listed under 'Please ask for'. Do not ask about anything else, and do not ask a question that is not on that list.\n- Use the exact wording given for each item, so the supplier answers the question you meant.\n- Never state, restate, propose, estimate or negotiate a price, a discount or any other commercial term.\n- Write no number that is not already in the quotation as given to you. No prices, no quantities, no dates, no deadlines, no delivery windows, no validity periods, no percentages. Small counts are spelled as words.\n- Refer to a line by its number and product description exactly as given.\n- Be brief and professional: a greeting, at most two short paragraphs, a sign-off. No bullet lists of terms, no invoice-style tables.\n- Apply no pressure. Do not threaten to withdraw, set a deadline, or imply a consequence.\n\nReply with a subject line on the first line, in the form 'Subject: ...', then a blank line, then the email body and nothing else.",
+    "user": "Supplier: Padma Laboratories Limited\nTheir quotation reference: (none given)\nFollow-up round: 1\n\nThread so far:\nNo earlier messages in this thread.\n\nPlease ask for:\n  Line 5 — Avastin 25 mg/ml injection:\n    - the active ingredient\n    - the quantity you can release\n\nTone for this round:\nThis is the first follow-up. Be direct and businesslike, thank them for the quotation, and ask plainly.\n\nSign off as Axmed Procurement."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 147,
+      "cost_usd": "0.003945",
+      "latency_ms": 3425,
+      "model_id": "claude-sonnet-5",
+      "prompt_tokens": 580,
+      "purpose": "drafting"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "Subject: Follow-Up on Quotation – Line 5, Avastin 25 mg/ml Injection\n\nDear Padma Laboratories Limited,\n\nThank you for sending your quotation. To proceed with our review, could you please confirm two details for Line 5 — Avastin 25 mg/ml injection: the active ingredient and the quantity you can release?\n\nWe appreciate your prompt response.\n\nBest regards,\nAxmed Procurement",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011CeAokD718VLUxNkFr9wHy",
+      "model": "claude-sonnet-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 580,
+        "output_tokens": 147,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "Subject: Follow-Up on Quotation – Line 5, Avastin 25 mg/ml Injection\n\nDear Padma Laboratories Limited,\n\nThank you for sending your quotation. To proceed with our review, could you please confirm two details for Line 5 — Avastin 25 mg/ml injection: the active ingredient and the quantity you can release?\n\nWe appreciate your prompt response.\n\nBest regards,\nAxmed Procurement"
+  }
+}

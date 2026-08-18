@@ -405,6 +405,76 @@ async def test_recorder_stores_the_raw_provider_payload() -> None:
     assert document["response"]["raw"] == {"stop_reason": "end_turn", "mode": "json"}
 
 
+async def test_record_mode_never_pays_twice_for_the_same_request() -> None:
+    """The Wave 6 money leak, held closed by a test.
+
+    ``RecordingLLMClient`` wraps a *provider* client, so it cannot see that a
+    fixture already exists until the call has been dispatched and billed; its
+    ``_write`` then returns early and throws the paid-for answer away. Money
+    spent, no artefact, and a ledger entry against a fixture file that never
+    changed. It cost $0.212480 on this project before it was found, and a naive
+    ``LLM__MODE=record`` pass over the training split would have re-bought all
+    ninety extractions for roughly $5.67 — more than Wave 8's holdout reserve.
+
+    The assertion that matters is ``dispatches == 1`` after two identical calls.
+    Asserting only that the second call returns the right value would pass just
+    as happily on the leaking version, because the leaking version returns the
+    right value too — it simply buys it again first.
+    """
+    import tempfile
+
+    from titrate.infra.llm.factory import ReplayThenRecordLLMClient
+    from titrate.infra.llm.recording import RecordingLLMClient
+
+    dispatches = 0
+
+    class _CountingClient:
+        async def structured(
+            self, *, system: str, user: str, schema: Any, effort: Any = None, purpose: Any
+        ) -> StructuredResult[Any]:
+            nonlocal dispatches
+            dispatches += 1
+            return StructuredResult(value=schema(inn="x", quantity=1), call=_call("extraction"))
+
+        async def text(
+            self, *, system: str, user: str, effort: Any = None, purpose: Any
+        ) -> TextResult:
+            nonlocal dispatches
+            dispatches += 1
+            return TextResult(value="drafted", call=_call("drafting"))
+
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        llm = _settings().llm
+        client = ReplayThenRecordLLMClient(
+            replay=ReplayLLMClient(settings=llm, fixtures_dir=directory),
+            recorder=RecordingLLMClient(_CountingClient(), settings=llm, fixtures_dir=directory),
+        )
+
+        first = await client.structured(
+            system="s", user="u", schema=Extracted, purpose="extraction"
+        )
+        assert dispatches == 1, "the first call must reach the provider — nothing is recorded yet"
+
+        second = await client.structured(
+            system="s", user="u", schema=Extracted, purpose="extraction"
+        )
+        assert dispatches == 1, "the second identical call was dispatched and billed again"
+        assert second.value == first.value
+
+        # A *different* request is still a miss, or the cache would be a wall and
+        # a recording script could never record anything new.
+        await client.structured(
+            system="s", user="different", schema=Extracted, purpose="extraction"
+        )
+        assert dispatches == 2
+
+        # text() takes the same path; both methods leaked, so both are held.
+        await client.text(system="s", user="u", purpose="drafting")
+        await client.text(system="s", user="u", purpose="drafting")
+        assert dispatches == 3
+
+
 def test_only_the_adapter_may_import_the_provider_sdk() -> None:
     offenders = [
         path.relative_to(SRC_ROOT).as_posix()

@@ -21,6 +21,33 @@ deploy.
 If PostgreSQL is unreachable, ``db_engine`` skips with the command that starts
 it. Skipping is the honest outcome: these tests assert on real PostgreSQL
 behaviour (``pg_trgm``, transactional DDL) that no in-memory substitute provides.
+
+**Every connection this module opens carries a ``lock_timeout``, and it is there
+because of a specific Wave 6 failure.** Three test modules issued
+``CREATE TABLE ... checkfirst=True`` for tables whose migration had not landed
+yet, from *inside* test transactions. Two such transactions overlapping — one
+module-scoped fixture holding one open while a later test issued the same DDL —
+blocked each other on ``transactionid`` with nothing to break the tie, and
+because PostgreSQL waits for a lock forever by default and pytest is
+single-threaded, the suite simply stopped. It produced no output, no failure and
+no timeout; one run was killed after 2h20m. The same shape appears across
+processes, where any session's ``DROP SCHEMA public CASCADE`` queues behind a
+wedged peer on the shared ``titrate_test`` database.
+
+The real fix was migration ``0007``, which made that DDL unnecessary. The timeout
+is the second line: a lock this suite cannot take within
+:data:`LOCK_TIMEOUT` is a bug, and a bug should fail in seconds with a message
+naming the lock rather than hang until someone thinks to open ``pg_stat_activity``.
+Nothing here legitimately waits on a lock — the one test that exercises
+contention uses ``SELECT ... FOR UPDATE SKIP LOCKED``, which by definition never
+waits.
+
+Running several agents' suites at once against one database still serialises them
+at ``_reset_schema``. Set ``TITRATE_TEST_DATABASE_URL`` to a private database per
+agent when that matters; note that
+``tests/infra/test_db.py::test_test_database_url_is_never_the_application_database``
+requires the name to **end** in ``_test``, so ``titrate_p31_test`` is accepted
+where ``titrate_test_p31`` is not.
 """
 
 from __future__ import annotations
@@ -64,6 +91,13 @@ VIRTUAL_EPOCH = datetime(2026, 1, 5, 9, 0, 0, tzinfo=UTC)
 
 TEST_DB_SUFFIX = "_test"
 TEST_DATABASE_URL_ENV = "TITRATE_TEST_DATABASE_URL"
+
+# Generous enough that no honest statement in this suite reaches it — the whole
+# migrated schema builds in under a second — and short enough that a lock this
+# suite cannot take is reported while someone is still watching. See the module
+# docstring for the failure this exists to make visible.
+LOCK_TIMEOUT = "30s"
+_LOCK_TIMEOUT_OPTION = f"-c lock_timeout={LOCK_TIMEOUT}"
 
 # Connected to only in order to CREATE DATABASE; every PostgreSQL install has it.
 MAINTENANCE_DATABASE = "postgres"
@@ -129,7 +163,7 @@ def _ensure_database(url: URL) -> None:
         url.set(database=MAINTENANCE_DATABASE),
         isolation_level="AUTOCOMMIT",
         poolclass=NullPool,
-        connect_args={"connect_timeout": 5},
+        connect_args={"connect_timeout": 5, "options": _LOCK_TIMEOUT_OPTION},
     )
     try:
         with admin.connect() as connection:
@@ -189,7 +223,12 @@ def db_engine() -> Iterator[Engine]:
     except DatabaseUnavailableError as exc:
         pytest.skip(str(exc))
 
-    engine = create_engine(url, pool_pre_ping=True, future=True)
+    engine = create_engine(
+        url,
+        pool_pre_ping=True,
+        future=True,
+        connect_args={"options": _LOCK_TIMEOUT_OPTION},
+    )
     try:
         _reset_schema(engine)
         with engine.begin() as connection:

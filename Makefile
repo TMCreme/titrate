@@ -169,3 +169,34 @@ conversations:  ## Verify the seven committed conversations from fixtures (free)
 record-conversations:  ## SPENDS MONEY: re-record any conversation with no LLM fixture
 	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" LLM__MODE=record \
 		$(PY) scripts/record_conversations.py
+
+# --- the end-to-end autonomous run -----------------------------------------
+#
+# plan.md Prompt 31: every quotation of the train split from a file on disk to a
+# settled outcome, through the real pipeline, executor, drafter and scheduler.
+#
+# `end-to-end` is FREE and reproduces eval/baselines/end_to_end.json BYTE FOR
+# BYTE from committed fixtures in about nine seconds. --replay-only makes the
+# drafter replay-only as well, so a fixture miss is an error rather than a
+# charge; extraction is replay-only at every flag, by construction.
+#
+# `end-to-end-standin` swaps the Sonnet drafter for the free stand-in. Wave 6
+# proved the two outcome-identical QUOTATION BY QUOTATION over all 90 — statuses,
+# run states, escalation reasons, mean rounds and draft count — so a wave with no
+# budget can still measure this corpus. The one thing the stand-in cannot produce
+# is the spec §4.5 guard-rejection rate, because it never invents a value.
+#
+# `record-end-to-end` SPENDS: it buys a real claude-sonnet-5 draft for every
+# chase with no fixture, at a measured $0.004638 each. Read `make cost` first —
+# Wave 8's $1.89 holdout reserve has first claim on what is left.
+end-to-end:  ## Reproduce the end-to-end baseline from committed fixtures (free)
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) scripts/run_corpus.py \
+		--split train --replay-only
+
+end-to-end-standin:  ## Same run on the free stand-in drafter, no fixtures needed
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) scripts/run_corpus.py \
+		--split train --drafter stand-in --replay-only
+
+record-end-to-end:  ## SPENDS MONEY: buy a real Sonnet draft for every unrecorded chase
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" LLM__MODE=record $(PY) scripts/run_corpus.py \
+		--split train --max-spend 0.25 --commit

@@ -1,0 +1,58 @@
+{
+  "hash": "4d6b7e1f90a24c74ca9bfd8185110d043e8bded89d02b5c8c8e9ad1ca3584209",
+  "request": {
+    "effort": "low",
+    "method": "text",
+    "model_id": "claude-sonnet-5",
+    "purpose": "drafting",
+    "schema_name": null,
+    "system": "You are a pharmaceutical procurement officer writing a short follow-up email to a supplier about a quotation they already sent.\n\nYour only purpose is to ask for the missing information you are given. You are not negotiating and you have no authority to agree anything.\n\nHard rules:\n- Ask only for the items listed under 'Please ask for'. Do not ask about anything else, and do not ask a question that is not on that list.\n- Use the exact wording given for each item, so the supplier answers the question you meant.\n- Never state, restate, propose, estimate or negotiate a price, a discount or any other commercial term.\n- Write no number that is not already in the quotation as given to you. No prices, no quantities, no dates, no deadlines, no delivery windows, no validity periods, no percentages. Small counts are spelled as words.\n- Refer to a line by its number and product description exactly as given.\n- Be brief and professional: a greeting, at most two short paragraphs, a sign-off. No bullet lists of terms, no invoice-style tables.\n- Apply no pressure. Do not threaten to withdraw, set a deadline, or imply a consequence.\n\nReply with a subject line on the first line, in the form 'Subject: ...', then a blank line, then the email body and nothing else.",
+    "user": "Supplier: Anatolia Ilac Sanayi AS\nTheir quotation reference: (none given)\nFollow-up round: 1\n\nThread so far:\nNo earlier messages in this thread.\n\nPlease ask for:\n  Line 1 — ISON 300 mg tablet:\n    - the active ingredient\n  Line 2 — QUIN/DIH 300 mg/ml injection:\n    - the active ingredient\n  Line 3 — SURA/SOD 1 g injection:\n    - the active ingredient\n  Line 4 — METO/HYD 10 mg tablet:\n    - the active ingredient\n  Line 6 — VECU/BRO 10 mg injection:\n    - the active ingredient\n\nTone for this round:\nThis is the first follow-up. Be direct and businesslike, thank them for the quotation, and ask plainly.\n\nSign off as Axmed Procurement."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 292,
+      "cost_usd": "0.006489",
+      "latency_ms": 5148,
+      "model_id": "claude-sonnet-5",
+      "prompt_tokens": 703,
+      "purpose": "drafting"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "text": "Subject: Request for Active Ingredient Details – Your Recent Quotation\n\nDear Anatolia Ilac Sanayi AS,\n\nThank you for sending your recent quotation. Before we proceed further, we would like to confirm the active ingredient for the following lines:\n\nLine 1 — ISON 300 mg tablet: please confirm the active ingredient.\nLine 2 — QUIN/DIH 300 mg/ml injection: please confirm the active ingredient.\nLine 3 — SURA/SOD 1 g injection: please confirm the active ingredient.\nLine 4 — METO/HYD 10 mg tablet: please confirm the active ingredient.\nLine 6 — VECU/BRO 10 mg injection: please confirm the active ingredient.\n\nWe would appreciate your confirmation of these details at your convenience.\n\nBest regards,\nAxmed Procurement",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011CeAUfT3JewPDYwsYT58jn",
+      "model": "claude-sonnet-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 703,
+        "output_tokens": 292,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": "Subject: Request for Active Ingredient Details – Your Recent Quotation\n\nDear Anatolia Ilac Sanayi AS,\n\nThank you for sending your recent quotation. Before we proceed further, we would like to confirm the active ingredient for the following lines:\n\nLine 1 — ISON 300 mg tablet: please confirm the active ingredient.\nLine 2 — QUIN/DIH 300 mg/ml injection: please confirm the active ingredient.\nLine 3 — SURA/SOD 1 g injection: please confirm the active ingredient.\nLine 4 — METO/HYD 10 mg tablet: please confirm the active ingredient.\nLine 6 — VECU/BRO 10 mg injection: please confirm the active ingredient.\n\nWe would appreciate your confirmation of these details at your convenience.\n\nBest regards,\nAxmed Procurement"
+  }
+}

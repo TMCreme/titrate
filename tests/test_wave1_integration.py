@@ -103,12 +103,28 @@ def _settings(mode: str, tmp_path: Path) -> Settings:
 
 
 def test_the_recording_stack_is_budget_guarded(tmp_path: Path) -> None:
-    """Recorder outside, guard inside: check -> dispatch -> book -> write fixture."""
-    from titrate.infra.llm.factory import build_llm_client
+    """Cache outside, recorder next, guard inside.
+
+    Wave 6 added the outermost layer. The order for a request that is **not**
+    recorded is unchanged — check -> dispatch -> book -> write fixture — and the
+    order for one that **is** recorded is now simply "serve the fixture", where
+    it used to be dispatch, book, and throw the answer away. That leak cost
+    $0.212480; see :mod:`titrate.infra.llm.factory`.
+
+    Asserted structurally rather than behaviourally because this is the wave
+    integration guard: the point is that nobody can reassemble the stack in a way
+    that puts the provider in front of either the cache or the ledger.
+    """
+    from titrate.infra.llm.factory import ReplayThenRecordLLMClient, build_llm_client
 
     stack = build_llm_client(_settings("record", tmp_path))
-    assert isinstance(stack, RecordingLLMClient)
-    assert isinstance(stack._inner, BudgetedLLMClient)  # noqa: SLF001
+    assert isinstance(stack, ReplayThenRecordLLMClient)
+    recorder = stack._recorder  # noqa: SLF001
+    assert isinstance(recorder, RecordingLLMClient)
+    assert isinstance(recorder._inner, BudgetedLLMClient)  # noqa: SLF001
+    # The cache and the recorder must look in the same place, or the cache never
+    # hits and the leak is back with an extra class in front of it.
+    assert stack._replay.fixtures_dir == recorder.fixtures_dir  # noqa: SLF001
 
 
 def test_the_live_stack_is_budget_guarded_too(tmp_path: Path) -> None:

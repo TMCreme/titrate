@@ -1,0 +1,1561 @@
+{
+  "subset": {
+    "split": "train",
+    "quotes_processed": 90,
+    "quotes_in_split": 90,
+    "coverage": "all 90 train quotes. This is the WHOLE split.",
+    "measured_usd_per_draft": "0.004638"
+  },
+  "configuration": {
+    "drafter": "llm",
+    "supplier": "SupplierSimulator(llm=None) \u2014 free, seeded, no model call",
+    "extraction": "replayed from fixtures/llm/extraction",
+    "virtual_epoch": "2026-01-05T09:00:00+00:00",
+    "run_ceiling_usd": "0.25"
+  },
+  "outcomes": {
+    "ACCEPTED": 17,
+    "IN_REVIEW": 73
+  },
+  "abandoned_note": "ABANDONED is unreachable from an autonomous run on this corpus: spec \u00a74.3's stopping conditions all escalate to a human and select_action never returns Abandon, so the only path to it is AgentExecutor.abandon(), an operator decision. This is a finding about the policy, not a gap in the corpus.",
+  "mean_rounds_to_resolution": "1.744",
+  "mean_chases_per_quote": "0.678",
+  "escalation_reasons": {
+    "risk_blocking": 36,
+    "low_confidence": 23,
+    "round_budget_exhausted": 7,
+    "contradictory_value": 6,
+    "risk_advisory": 3,
+    "supplier_unresponsive": 3,
+    "extraction_failed": 1
+  },
+  "cost": {
+    "total_model_usd": "6.538692",
+    "per_quote_usd": "0.072652",
+    "drafting_usd": "0.284112",
+    "extraction_usd": "6.254580",
+    "actually_spent_this_run_usd": "0"
+  },
+  "drafting": {
+    "drafts_written": 61,
+    "drafts_replayed_from_fixtures": 61,
+    "drafts_recorded_this_run": 0,
+    "actually_spent_usd": "0",
+    "guard_rejections": 0,
+    "guard_note": "spec \u00a74.5's price-invention guard rejected 0 of 61 drafts. A rejection escalates DRAFT_GUARD_FAILED and writes no approval_task \u2014 the draft is never put in front of a human. This is the one number the free stand-in drafter CANNOT produce, because it never invents a value; it is why the run was worth paying for."
+  },
+  "loop": {
+    "driver_iterations": 3,
+    "driver_rounds": 61,
+    "drafts_written": 61,
+    "cap_hit": false,
+    "runs_still_active": 0,
+    "virtual_elapsed": "5 days, 0:00:00"
+  },
+  "quotes": [
+    {
+      "path": "train/quote_000.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_000.pdf",
+      "supplier": "Cape Point Pharmaceuticals Pty Limited",
+      "persona": "partial",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ACCEPT",
+      "lines": 5,
+      "approval_tasks": 1,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_003.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_003.txt",
+      "supplier": "Blue Nile Pharmaceutical Industries",
+      "persona": "silent",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 4,
+      "chases": 3,
+      "last_action": "ESCALATE:round_budget_exhausted",
+      "lines": 3,
+      "approval_tasks": 3,
+      "review_reasons": [
+        "round_budget_exhausted"
+      ]
+    },
+    {
+      "path": "train/quote_004.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_004.txt",
+      "supplier": "Zhenhai Sunrise Pharmaceutical Company",
+      "persona": "evasive_on_price",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 5,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_005.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_005.pdf",
+      "supplier": "Nordwind Arzneimittel GmbH",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 4,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_006.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_006.txt",
+      "supplier": "Meridian Generics Private Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 4,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_007.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_007.pdf",
+      "supplier": "Cape Point Pharmaceuticals Pty Limited",
+      "persona": "partial",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 2,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_008.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_008.pdf",
+      "supplier": "Blue Nile Pharmaceutical Industries",
+      "persona": "silent",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 4,
+      "chases": 3,
+      "last_action": "ESCALATE:round_budget_exhausted",
+      "lines": 3,
+      "approval_tasks": 3,
+      "review_reasons": [
+        "round_budget_exhausted"
+      ]
+    },
+    {
+      "path": "train/quote_010.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_010.pdf",
+      "supplier": "Padma Laboratories Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 3,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_011.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_011.txt",
+      "supplier": "Rift Valley Medical Supplies Limited",
+      "persona": "misunderstands",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 4,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_014.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_014.pdf",
+      "supplier": "Blue Nile Pharmaceutical Industries",
+      "persona": "silent",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 3,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_015.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_015.txt",
+      "supplier": "Zhenhai Sunrise Pharmaceutical Company",
+      "persona": "evasive_on_price",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ACCEPT",
+      "lines": 5,
+      "approval_tasks": 1,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_016.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_016.txt",
+      "supplier": "Zhenhai Sunrise Pharmaceutical Company",
+      "persona": "evasive_on_price",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ACCEPT",
+      "lines": 1,
+      "approval_tasks": 1,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_017.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_017.pdf",
+      "supplier": "Rift Valley Medical Supplies Limited",
+      "persona": "misunderstands",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 5,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_018.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_018.txt",
+      "supplier": "Blue Nile Pharmaceutical Industries",
+      "persona": "silent",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 4,
+      "chases": 3,
+      "last_action": "ESCALATE:round_budget_exhausted",
+      "lines": 4,
+      "approval_tasks": 3,
+      "review_reasons": [
+        "round_budget_exhausted"
+      ]
+    },
+    {
+      "path": "train/quote_019.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_019.pdf",
+      "supplier": "Blue Nile Pharmaceutical Industries",
+      "persona": "silent",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 5,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_021.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_021.txt",
+      "supplier": "Meridian Generics Private Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 6,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_022.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_022.txt",
+      "supplier": "Anatolia Ilac Sanayi AS",
+      "persona": "verbose",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 6,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_023.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_023.pdf",
+      "supplier": "Rift Valley Medical Supplies Limited",
+      "persona": "misunderstands",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 4,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_024.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_024.txt",
+      "supplier": "Cape Point Pharmaceuticals Pty Limited",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:risk_advisory",
+      "lines": 2,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "risk_advisory"
+      ]
+    },
+    {
+      "path": "train/quote_025.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_025.pdf",
+      "supplier": "Anatolia Ilac Sanayi AS",
+      "persona": "verbose",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 3,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_026.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_026.txt",
+      "supplier": "Amazonia Farmaceutica Ltda",
+      "persona": "contradictory",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 5,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_027.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_027.txt",
+      "supplier": "Meridian Generics Private Limited",
+      "persona": "cooperative",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 2,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_029.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_029.pdf",
+      "supplier": "Blue Nile Pharmaceutical Industries",
+      "persona": "silent",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 4,
+      "chases": 3,
+      "last_action": "ESCALATE:round_budget_exhausted",
+      "lines": 5,
+      "approval_tasks": 3,
+      "review_reasons": [
+        "round_budget_exhausted"
+      ]
+    },
+    {
+      "path": "train/quote_030.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_030.pdf",
+      "supplier": "Blue Nile Pharmaceutical Industries",
+      "persona": "silent",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 4,
+      "chases": 3,
+      "last_action": "ESCALATE:round_budget_exhausted",
+      "lines": 3,
+      "approval_tasks": 3,
+      "review_reasons": [
+        "round_budget_exhausted"
+      ]
+    },
+    {
+      "path": "train/quote_031.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_031.pdf",
+      "supplier": "Zhenhai Sunrise Pharmaceutical Company",
+      "persona": "evasive_on_price",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 2,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_032.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_032.txt",
+      "supplier": "Zhenhai Sunrise Pharmaceutical Company",
+      "persona": "evasive_on_price",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 3,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_033.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_033.pdf",
+      "supplier": "Amazonia Farmaceutica Ltda",
+      "persona": "contradictory",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 3,
+      "chases": 1,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 2,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "contradictory_value",
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_035.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_035.pdf",
+      "supplier": "Meridian Generics Private Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 6,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_037.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_037.pdf",
+      "supplier": "Padma Laboratories Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 3,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_041.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_041.txt",
+      "supplier": "Cape Point Pharmaceuticals Pty Limited",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 5,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_042.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_042.txt",
+      "supplier": "Cape Point Pharmaceuticals Pty Limited",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 4,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_044.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_044.pdf",
+      "supplier": "Meridian Generics Private Limited",
+      "persona": "cooperative",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 1,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_046.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_046.pdf",
+      "supplier": "Nordwind Arzneimittel GmbH",
+      "persona": "partial",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 2,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_050.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_050.txt",
+      "supplier": "Nordwind Arzneimittel GmbH",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 3,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_051.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_051.txt",
+      "supplier": "Nordwind Arzneimittel GmbH",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 3,
+      "chases": 2,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 3,
+      "approval_tasks": 2,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_052.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_052.pdf",
+      "supplier": "Anatolia Ilac Sanayi AS",
+      "persona": "verbose",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 6,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_053.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_053.pdf",
+      "supplier": "Cape Point Pharmaceuticals Pty Limited",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 1,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_054.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_054.txt",
+      "supplier": "Amazonia Farmaceutica Ltda",
+      "persona": "contradictory",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 3,
+      "chases": 1,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 6,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "contradictory_value",
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_055.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_055.txt",
+      "supplier": "Amazonia Farmaceutica Ltda",
+      "persona": "contradictory",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 1,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_056.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_056.txt",
+      "supplier": "Cape Point Pharmaceuticals Pty Limited",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 5,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_057.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_057.txt",
+      "supplier": "Cape Point Pharmaceuticals Pty Limited",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 4,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_060.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_060.pdf",
+      "supplier": "Padma Laboratories Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 3,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_061.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_061.pdf",
+      "supplier": "Nordwind Arzneimittel GmbH",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 2,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_062.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_062.txt",
+      "supplier": "Zhenhai Sunrise Pharmaceutical Company",
+      "persona": "evasive_on_price",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 5,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_063.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_063.pdf",
+      "supplier": "Amazonia Farmaceutica Ltda",
+      "persona": "contradictory",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 2,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_064.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_064.txt",
+      "supplier": "Rift Valley Medical Supplies Limited",
+      "persona": "misunderstands",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 3,
+      "chases": 2,
+      "last_action": "ESCALATE:supplier_unresponsive",
+      "lines": 6,
+      "approval_tasks": 2,
+      "review_reasons": [
+        "supplier_unresponsive"
+      ]
+    },
+    {
+      "path": "train/quote_065.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_065.txt",
+      "supplier": "Amazonia Farmaceutica Ltda",
+      "persona": "contradictory",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 3,
+      "chases": 1,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 3,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "contradictory_value",
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_066.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_066.pdf",
+      "supplier": "Blue Nile Pharmaceutical Industries",
+      "persona": "silent",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 4,
+      "chases": 3,
+      "last_action": "ESCALATE:round_budget_exhausted",
+      "lines": 2,
+      "approval_tasks": 3,
+      "review_reasons": [
+        "round_budget_exhausted"
+      ]
+    },
+    {
+      "path": "train/quote_067.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_067.txt",
+      "supplier": "Meridian Generics Private Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 5,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_068.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_068.pdf",
+      "supplier": "Rift Valley Medical Supplies Limited",
+      "persona": "misunderstands",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 3,
+      "chases": 2,
+      "last_action": "ESCALATE:supplier_unresponsive",
+      "lines": 2,
+      "approval_tasks": 2,
+      "review_reasons": [
+        "supplier_unresponsive"
+      ]
+    },
+    {
+      "path": "train/quote_069.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_069.pdf",
+      "supplier": "Cape Point Pharmaceuticals Pty Limited",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 3,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_070.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_070.pdf",
+      "supplier": "Rift Valley Medical Supplies Limited",
+      "persona": "misunderstands",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 3,
+      "chases": 2,
+      "last_action": "ESCALATE:supplier_unresponsive",
+      "lines": 3,
+      "approval_tasks": 2,
+      "review_reasons": [
+        "supplier_unresponsive"
+      ]
+    },
+    {
+      "path": "train/quote_071.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_071.txt",
+      "supplier": "Zhenhai Sunrise Pharmaceutical Company",
+      "persona": "evasive_on_price",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 1,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_072.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_072.txt",
+      "supplier": "Deltahaven Pharma BV",
+      "persona": "evasive_on_price",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 4,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_073.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_073.pdf",
+      "supplier": "Blue Nile Pharmaceutical Industries",
+      "persona": "silent",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 4,
+      "chases": 3,
+      "last_action": "ESCALATE:round_budget_exhausted",
+      "lines": 6,
+      "approval_tasks": 3,
+      "review_reasons": [
+        "round_budget_exhausted"
+      ]
+    },
+    {
+      "path": "train/quote_074.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_074.pdf",
+      "supplier": "Anatolia Ilac Sanayi AS",
+      "persona": "verbose",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:risk_advisory",
+      "lines": 1,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "risk_advisory"
+      ]
+    },
+    {
+      "path": "train/quote_077.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_077.pdf",
+      "supplier": "Amazonia Farmaceutica Ltda",
+      "persona": "contradictory",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 3,
+      "chases": 1,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 1,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "contradictory_value",
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_079.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_079.pdf",
+      "supplier": "Amazonia Farmaceutica Ltda",
+      "persona": "contradictory",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 1,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_080.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_080.txt",
+      "supplier": "Padma Laboratories Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_advisory",
+      "lines": 2,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_advisory"
+      ]
+    },
+    {
+      "path": "train/quote_081.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_081.pdf",
+      "supplier": "Cape Point Pharmaceuticals Pty Limited",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 6,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_082.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_082.pdf",
+      "supplier": "Anatolia Ilac Sanayi AS",
+      "persona": "verbose",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 2,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_085.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_085.txt",
+      "supplier": "Amazonia Farmaceutica Ltda",
+      "persona": "contradictory",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:extraction_failed",
+      "lines": 2,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "extraction_failed"
+      ]
+    },
+    {
+      "path": "train/quote_087.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_087.txt",
+      "supplier": "Meridian Generics Private Limited",
+      "persona": "cooperative",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 1,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_088.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_088.txt",
+      "supplier": "Anatolia Ilac Sanayi AS",
+      "persona": "verbose",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 4,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_089.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_089.pdf",
+      "supplier": "Meridian Generics Private Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 5,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_090.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_090.pdf",
+      "supplier": "Zhenhai Sunrise Pharmaceutical Company",
+      "persona": "evasive_on_price",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 6,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_091.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_091.txt",
+      "supplier": "Padma Laboratories Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 6,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_092.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_092.txt",
+      "supplier": "Amazonia Farmaceutica Ltda",
+      "persona": "contradictory",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 3,
+      "chases": 1,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 5,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "contradictory_value",
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_093.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_093.pdf",
+      "supplier": "Zhenhai Sunrise Pharmaceutical Company",
+      "persona": "evasive_on_price",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 6,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_094.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_094.txt",
+      "supplier": "Zhenhai Sunrise Pharmaceutical Company",
+      "persona": "evasive_on_price",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 4,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_095.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_095.pdf",
+      "supplier": "Nordwind Arzneimittel GmbH",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 4,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_097.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_097.pdf",
+      "supplier": "Cape Point Pharmaceuticals Pty Limited",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 6,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_098.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_098.txt",
+      "supplier": "Anatolia Ilac Sanayi AS",
+      "persona": "verbose",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 2,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_099.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_099.txt",
+      "supplier": "Padma Laboratories Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 5,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_100.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_100.pdf",
+      "supplier": "Zhenhai Sunrise Pharmaceutical Company",
+      "persona": "evasive_on_price",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 5,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_101.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_101.pdf",
+      "supplier": "Blue Nile Pharmaceutical Industries",
+      "persona": "silent",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 6,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_102.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_102.pdf",
+      "supplier": "Padma Laboratories Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 4,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_104.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_104.pdf",
+      "supplier": "Levant Medical Trading Company",
+      "persona": "verbose",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 3,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_105.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_105.pdf",
+      "supplier": "Meridian Generics Private Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 5,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_106.txt",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_106.txt",
+      "supplier": "Anatolia Ilac Sanayi AS",
+      "persona": "verbose",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 2,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_107.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_107.pdf",
+      "supplier": "Anatolia Ilac Sanayi AS",
+      "persona": "verbose",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 2,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_108.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_108.pdf",
+      "supplier": "Anatolia Ilac Sanayi AS",
+      "persona": "verbose",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 2,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_109.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_109.pdf",
+      "supplier": "Meridian Generics Private Limited",
+      "persona": "cooperative",
+      "outcome": "ACCEPTED",
+      "status": "ACCEPTED",
+      "run_state": "RESOLVED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ACCEPT",
+      "lines": 1,
+      "approval_tasks": 0,
+      "review_reasons": []
+    },
+    {
+      "path": "train/quote_110.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_110.pdf",
+      "supplier": "Padma Laboratories Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 2,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_111.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_111.pdf",
+      "supplier": "Amazonia Farmaceutica Ltda",
+      "persona": "contradictory",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 3,
+      "chases": 1,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 5,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "contradictory_value",
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_112.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_112.pdf",
+      "supplier": "Anatolia Ilac Sanayi AS",
+      "persona": "verbose",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 2,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_113.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_113.pdf",
+      "supplier": "Zhenhai Sunrise Pharmaceutical Company",
+      "persona": "evasive_on_price",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 2,
+      "chases": 1,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 6,
+      "approval_tasks": 1,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_115.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_115.pdf",
+      "supplier": "Rift Valley Medical Supplies Limited",
+      "persona": "misunderstands",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:low_confidence",
+      "lines": 2,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "path": "train/quote_117.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_117.pdf",
+      "supplier": "Meridian Generics Private Limited",
+      "persona": "cooperative",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 3,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    },
+    {
+      "path": "train/quote_119.pdf",
+      "source_uri": "/Users/manoffaith/Desktop/projects/axmed/titrate/fixtures/quotes/train/quote_119.pdf",
+      "supplier": "Nordwind Arzneimittel GmbH",
+      "persona": "partial",
+      "outcome": "IN_REVIEW",
+      "status": "IN_REVIEW",
+      "run_state": "ESCALATED",
+      "rounds": 1,
+      "chases": 0,
+      "last_action": "ESCALATE:risk_blocking",
+      "lines": 6,
+      "approval_tasks": 0,
+      "review_reasons": [
+        "risk_blocking"
+      ]
+    }
+  ],
+  "skipped": [],
+  "whole_split_reference": null
+}

@@ -7,7 +7,7 @@ See `docs/spec.md` for the specification, `docs/plan.md` for the build plan, and
 engineering write-up is deliberately deferred to the end of the build (plan
 Chunk L) so it can report measured results rather than intentions.
 
-**Status: Wave 5 — the agent loop starts turning.** On top of Wave 0's
+**Status: Wave 6 — the loop closes, and it runs.** On top of Wave 0's
 foundations (configuration, the injected clock, the LLM and embedding seams with
 record/replay, the database and migration layer), Wave 1's domain (the four core
 tables, the pure `QuoteDocument` schemas and normalisers, the `AgentState` and
@@ -18,20 +18,51 @@ transition, the 120-quote synthetic corpus with its frozen holdout, and
 extraction with exactly one repair, and the committed extraction accuracy
 baseline) and Wave 4's judgement (the four-tier matching cascade, the eight
 deterministic risk rules, provenance-based confidence scoring and selective
-consensus), this wave connects them: the `agent_run` row and the state builder
-that turns database rows into an `AgentState`, the executor whose decision is
-durable before its execution runs, the `offer` table an `ACCEPT` writes, the
-seven-persona supplier simulator with its recorded conversations, and matching
-and consensus wired into the ingestion pipeline at last.
-`docs/WAVE_0_REPORT.md` through `docs/WAVE_5_REPORT.md` record exactly what
-landed in each.
+consensus) and Wave 5's agent core (the `agent_run` row, the state builder that
+turns database rows into an `AgentState`, the executor whose decision is durable
+before its execution runs, the `offer` table an `ACCEPT` writes, and the
+seven-persona supplier simulator with its recorded conversations), **this wave
+closes the loop**: chase drafting behind a price-invention guard, spec §4.6 merge
+semantics, the CHASE / ESCALATE / ABANDON branches, the two human-in-the-loop
+tables, the Celery scheduler with a demo driver that runs five virtual days in
+nine seconds, and the first end-to-end autonomous run over the whole training
+split. `docs/WAVE_0_REPORT.md` through `docs/WAVE_6_REPORT.md` record exactly
+what landed in each.
 
-**Four measurements are committed, and each was produced by a command rather
+**The agent now runs unattended over all 90 training quotes and settles every
+one of them:**
+
+| outcome | quotes | share |
+|---|---:|---:|
+| ACCEPTED | 17 | 18.9% |
+| IN_REVIEW | 73 | 81.1% |
+| ABANDONED | 0 | see below |
+
+Mean 1.744 rounds to resolution, 0.678 chases per quote, **0 runs left ACTIVE**.
+Escalations by frequency: `risk_blocking` 36, `low_confidence` 23,
+`round_budget_exhausted` 7, `contradictory_value` 6, `risk_advisory` 3,
+`supplier_unresponsive` 3, `extraction_failed` 1. The whole run reproduces
+**byte-identically in 8.7 seconds for $0.00** — `make end-to-end`.
+
+**`ABANDONED` is 0 because the agent cannot give up on its own, and that is a
+finding rather than a gap.** Spec §4.3's stopping rules return only
+`Accept`, `Chase` and `Escalate`; every one of them hands the quotation to a
+person. The only path to `ABANDONED` is an operator calling
+`AgentExecutor.abandon()`. A test fails the day a §4.3 rule returns `Abandon`.
+
+**The one thing the money bought that a free run could not: 0 of 61 real
+`claude-sonnet-5` drafts tripped spec §4.5's price-invention guard.** The free
+stand-in drafter never invents a value, so it cannot produce that number — but it
+is otherwise proven outcome-identical to Sonnet quotation by quotation across all
+90, which means every future wave can measure this corpus for nothing.
+
+**Five measurements are committed, and each was produced by a command rather
 than written.** `eval/baselines/extraction.json` (90 training quotes: nine of
 twelve fields at 100.00% exact match), `eval/baselines/matching.json`,
-`eval/baselines/risk.json`, and `eval/baselines/consensus.json` — the last of
-which **covers 20 of the 90 training quotes, not all 90**, and says so in its
-first key. Its headline is a null result: **0 of 229 field comparisons
+`eval/baselines/risk.json`, `eval/baselines/end_to_end.json` (the whole train
+split, and its first key says so), and `eval/baselines/consensus.json` — which
+**covers 20 of the 90 training quotes, not all 90**, and also says so in its
+first key. The consensus headline is a null result: **0 of 229 field comparisons
 disagreed.** See below.
 
 The matching one is the cost argument of the whole design, so it belongs here:
@@ -59,11 +90,12 @@ free one. The measurement and the three ways out are in
 `docs/WAVE_4_REPORT.md` §5. It was left alone because a baseline tuned before it
 was first recorded is not a baseline.
 
-Lifetime spend is **$7.51** of the $10.00 ceiling; **$2.49 remains, of which
+Lifetime spend is **$8.03** of the $10.00 ceiling; **$1.97 remains, of which
 $1.89 is reserved and non-negotiable** for the Wave 8 holdout run — the one
-honest end-to-end measurement the project gets. That leaves **$0.60**
-discretionary for everything between here and there. See
-`docs/WAVE_5_REPORT.md` §Money.
+honest end-to-end measurement the project gets. That leaves **$0.08**
+discretionary, which is not enough to record anything: one extraction call is
+$0.063. See `docs/WAVE_6_REPORT.md` §6, which also explains where $0.21 of Wave
+6's spend went and why nothing came back.
 
 ## Running it
 
@@ -79,6 +111,8 @@ make score-matching       # score the full cascade from committed fixtures (free
 make score-risk           # per-rule risk trigger rates over the train split (free)
 make score-consensus      # reproduce the consensus baseline from fixtures (free)
 make conversations        # verify the seven recorded persona conversations (free)
+make end-to-end           # the whole autonomous run over all 90 train quotes (free)
+make end-to-end-standin   # the same run on the free stand-in drafter (free)
 make test                 # pytest
 make lint                 # ruff + the two architectural lint rules
 make typecheck            # mypy
@@ -95,7 +129,7 @@ Postgres is published on **5433**, not 5432, because a natively installed
 PostgreSQL commonly already holds 5432 and a published container port loses that
 race silently. Override with `POSTGRES_PORT`.
 
-## Five decisions worth stating up front
+## Six decisions worth stating up front
 
 Each is a place where this build knowingly diverges from what the specification
 assumed, and each is the kind of thing that is dishonest to leave implicit.
@@ -274,6 +308,40 @@ differs from the recorded one by anything more than whitespace raises
 `ConversationDivergence` carrying both texts, so the Wave 6 drafter cannot change
 underneath a passing test.
 
+### The agent drafts and never sends, and that is structural too
+
+Spec §4.5 is the project's autonomy boundary: the agent may read the world
+freely, but nothing goes to a supplier in the buyer's name without a person
+approving it. A `CHASE` therefore drafts, writes an `approval_task` row, and
+stops. **There is no outbound transport anywhere in this codebase** — the three
+modules that import anything transport-shaped are an inbound email parser, a
+corpus writer that formats `.eml` files onto disk, and the optional Voyage
+embeddings adapter, none of them reachable from the chase path.
+
+The boundary is held in three independent places, because a promise in a
+docstring is not one:
+
+1. **The drafter is never shown a price.** Its prompt carries the quote
+   reference, line numbers, product descriptions and the fields to ask about, and
+   no commercial value at all; history reaches it as a digest of who spoke in
+   which round, never as the supplier's prose. A model cannot restate a number it
+   was not given.
+2. **A deterministic guard scans what comes back.** Five checks — a closed set of
+   every numeral the quote contains, then unit-scoped checks for durations, money,
+   counts and percentages. The scoped checks are what catch the case numeral
+   counting cannot see: a lead time of "30 days" when the quote states a pack size
+   of 30 and no lead time at all. A rejected draft is regenerated exactly once,
+   and a second failure escalates `DRAFT_GUARD_FAILED` and writes **no approval
+   task** — asking a human to approve a draft the guard rejected is asking them to
+   launder it. Over the whole training split, **0 of 61 real drafts were
+   rejected**.
+3. **Tests assert the absence of a send path against the module AST**, not by
+   grep: no definition, attribute or class name in `executor.py` or `drafting.py`
+   contains a send word, and neither imports `smtplib`, `httpx`, `requests`,
+   `socket` or `boto3`. The `ACTION` event payload also records `"sent": false`
+   explicitly, so a trace reader concludes it from a value rather than from an
+   absence.
+
 ## Determinism and cost
 
 Every model call goes through `LLMClient` (`infra/llm/base.py`), and every
@@ -308,11 +376,26 @@ file-locked ledger at `fixtures/llm/.ledger.json` and raises `BudgetExceeded`
 breach can never be discovered after the money is gone. Replay never touches the
 ledger. `make cost` prints the burn-down by purpose and model.
 
-**Position after Wave 5:** 382 calls, **$7.512466 spent, $2.487534 remaining**,
-of which **$1.89 is the Wave 8 holdout reserve** and $0.597534 is discretionary.
-Wave 5 spent $0.433346 in total: $0.417120 recording consensus over 20 quotes
-and $0.016226 recording the seven persona conversations, both under their stated
-allowances and both probed on 2–3 items first.
+**Position after Wave 6:** 449 calls, **$8.025045 spent, $1.974955 remaining**,
+of which **$1.89 is the Wave 8 holdout reserve** and **$0.084955 is
+discretionary**. Wave 6 spent $0.512579 — and only $0.300099 of that bought
+anything.
+
+**The other $0.212480 was a bug, and it is worth reading about because it is the
+kind that hides.** `record` mode was assembled as `RecordingLLMClient(live)` with
+no cache check before dispatch, while the recorder refuses to overwrite an
+existing fixture. A call whose answer was already on disk therefore dispatched,
+billed, and threw the response away: three `extraction` calls appear in the
+ledger against 90 fixture files, none of which changed. The near-miss is larger
+than the loss — a naive `LLM__MODE=record` pass over the training split would
+have re-bought all 90 extractions for roughly **$5.67**, taking the holdout
+reserve with it. `record` now replays before it records, and a test asserts that
+two identical calls dispatch once. See `docs/WAVE_6_REPORT.md` §6.2.
+
+Wave 6's two allowances were both respected — drafting $0.100677 of $0.15, the
+end-to-end run $0.199422 of $0.25 — and the wave still ended $0.212480 poorer
+than it should have. That ordering is deliberate: allowance compliance is not
+what protects a budget.
 
 The $10.00 estimate that produced it was wrong in one place by 2.4× —
 `extraction` cost $5.88 against a budgeted $2.39, because a required-everywhere

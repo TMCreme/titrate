@@ -20,14 +20,24 @@
         "prompt_tokens": 41739
       }
     },
+    "drafting": {
+      "claude-sonnet-5": {
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "calls": 64,
+        "completion_tokens": 11952,
+        "cost_usd": "0.300099",
+        "prompt_tokens": 40273
+      }
+    },
     "extraction": {
       "claude-opus-5": {
         "cache_creation_tokens": 0,
         "cache_read_tokens": 0,
-        "calls": 95,
-        "completion_tokens": 153894,
-        "cost_usd": "5.882960",
-        "prompt_tokens": 407122
+        "calls": 98,
+        "completion_tokens": 159742,
+        "cost_usd": "6.095440",
+        "prompt_tokens": 420378
       }
     },
     "extraction_repair": {

@@ -1,10 +1,15 @@
-"""The executor's ordering guarantee and its one implemented branch.
+"""The executor's ordering guarantee and the ACCEPT branch.
 
 Everything here needs real PostgreSQL, because the property under test is a
 *transactional* one: spec §4.4 step 3 says the decision is durable before the
 execution runs, and "durable" is not something a fake session can be wrong about
 convincingly. The crash test below therefore raises for real inside the dispatch
 rather than asserting on the shape of the code.
+
+Scope, since Wave 6 changed it: this module covers ordering, durability and
+ACCEPT. The CHASE, ESCALATE and ABANDON branches Wave 6 implemented live in
+``test_executor_branches.py``; what remains here of them is the single case that
+is still true, that a CHASE with no drafter wired refuses loudly.
 """
 
 from __future__ import annotations
@@ -19,9 +24,7 @@ from sqlalchemy import Table, func, select
 from sqlalchemy.orm import Session
 
 from tests.fixtures_db import VIRTUAL_EPOCH
-from titrate.decision.agent_types import Accept, AgentState, EscalationReason
-from titrate.decision.risk.engine import persist
-from titrate.decision.risk.types import RiskFinding, RiskReport, Severity
+from titrate.decision.agent_types import Accept, AgentState
 from titrate.domain.agent_run_model import AgentRun, AgentRunState
 from titrate.domain.enums import QuoteStatus
 from titrate.domain.errors import QuoteNotFound
@@ -183,21 +186,6 @@ def _events(session: Session, quote_id: UUID, *types: QuoteEventType) -> list[Qu
     if wanted:
         stmt = stmt.where(QuoteEvent.event_type.in_(wanted))
     return list(session.execute(stmt.order_by(QuoteEvent.created_at_real)).scalars())
-
-
-def _blocking_finding(line_id: UUID) -> RiskReport:
-    return RiskReport(
-        (
-            RiskFinding(
-                rule_code="PRICE_OUTSIDE_BAND",
-                severity=Severity.BLOCKING,
-                line_id=line_id,
-                observed_value="EUR 1.2345",
-                expected_bound="EUR 0.7464 - EUR 0.9000",
-                message="unit price outside the trailing band",
-            ),
-        )
-    )
 
 
 # --------------------------------------------------------------------------
@@ -517,11 +505,28 @@ class TestDecisionBeforeAction:
 
 
 # --------------------------------------------------------------------------
-# every other branch is loud
+# a CHASE with nothing to draft with is loud
 # --------------------------------------------------------------------------
 
 
-class TestUnimplementedBranches:
+class TestChaseWithoutADrafter:
+    """Wave 6 implemented all four branches; only the missing *collaborator* raises.
+
+    This class used to assert that CHASE, ESCALATE and ABANDON each raised
+    ``NotImplementedError`` naming the action. Prompt 29 implemented all three,
+    so those three assertions were deleted here rather than left to fail — an
+    assertion that a feature does not exist is worse than no test once it does.
+    The branches' real behaviour is covered in
+    ``tests/orchestration/test_executor_branches.py`` (57 tests).
+
+    What survives is the one case that is still true and still worth holding:
+    ``_executor(settings)`` is built with **no drafter**, and a CHASE that has
+    nothing to draft with must refuse loudly rather than mark the round done and
+    move on. ``DrafterNotConfiguredError`` subclasses ``NotImplementedError`` and
+    its message names CHASE, so a composition root that forgot to wire the
+    drafter finds out on the first chase instead of on the first silent quarter.
+    """
+
     def test_chase_raises_not_implemented_naming_the_action(
         self, db_session: Session, wave5_tables: None, settings: Settings
     ) -> None:
@@ -531,68 +536,6 @@ class TestUnimplementedBranches:
 
         with pytest.raises(NotImplementedError, match="CHASE"):
             _executor(settings).run_round(db_session, quote.id)
-
-    def test_escalate_raises_not_implemented_naming_the_action_and_the_reason(
-        self, db_session: Session, wave5_tables: None, settings: Settings
-    ) -> None:
-        quote = _assessed_quote(db_session)
-        persist(
-            _blocking_finding(quote.lines[0].id),
-            db_session,
-            quote_id=quote.id,
-            evaluated_at_virtual=NOW,
-        )
-
-        with pytest.raises(NotImplementedError, match="ESCALATE"):
-            _executor(settings).run_round(db_session, quote.id)
-
-    def test_an_unimplemented_branch_still_leaves_its_decision_committed(
-        self, db_session: Session, wave5_tables: None, settings: Settings
-    ) -> None:
-        # The loudness is the point, but so is the trace: a round that refuses to
-        # execute must still be able to say what it would have done and why.
-        quote = _assessed_quote(db_session)
-        persist(
-            _blocking_finding(quote.lines[0].id),
-            db_session,
-            quote_id=quote.id,
-            evaluated_at_virtual=NOW,
-        )
-
-        with pytest.raises(NotImplementedError):
-            _executor(settings).run_round(db_session, quote.id)
-
-        db_session.expire_all()
-        (decision,) = _events(db_session, quote.id, QuoteEventType.DECISION)
-        assert decision.payload["action"] == "ESCALATE"
-        assert decision.payload["reason"] == EscalationReason.RISK_BLOCKING.value
-        # The findings that drove it survive in the payload, dataclasses and all,
-        # which is what makes the risk escalations of Prompt 28 reviewable.
-        (finding,) = decision.payload["detail"]["findings"]
-        assert finding["rule_code"] == "PRICE_OUTSIDE_BAND"
-        assert finding["severity"] == "blocking"
-        assert _events(db_session, quote.id, QuoteEventType.ACTION) == []
-
-    def test_no_branch_is_a_silent_no_op(
-        self, db_session: Session, wave5_tables: None, settings: Settings
-    ) -> None:
-        # An unimplemented path that returned quietly would look exactly like a
-        # working agent that never does anything, so each of the three raises and
-        # names itself. Asserted together rather than one test per branch,
-        # because the property is "all of them", not "this one".
-        chased = _assessed_quote(db_session, lines=[{**COMPLETE_LINE, "quantity": None}])
-        with pytest.raises(NotImplementedError, match="CHASE"):
-            _executor(settings).run_round(db_session, chased.id)
-
-        db_session.rollback()
-
-        # Time budget exhausted -> Escalate, from a clock past the deadline.
-        stale = _assessed_quote(db_session, lines=[{**COMPLETE_LINE, "quantity": None}])
-        late = VirtualClock(NOW)
-        AgentRunRepository().start_run(db_session, stale.id, clock=late, settings=settings)
-        late.advance(timedelta(hours=settings.agent.time_budget_hours + 1))
-        with pytest.raises(NotImplementedError, match="ESCALATE"):
-            _executor(settings, clock=late).run_round(db_session, stale.id)
 
 
 # --------------------------------------------------------------------------
