@@ -1,0 +1,296 @@
+{
+  "split": "train",
+  "what": "eval/run_eval.py over the golden sets and the named split, LLM replay only. Every number here was produced offline and cost nothing.",
+  "golden_cases": {
+    "conversations": 7,
+    "extraction": 90,
+    "matching": 318,
+    "policy": 256
+  },
+  "pipeline": {
+    "split": "train",
+    "quotes_processed": 90,
+    "quotes_in_split": 90,
+    "skipped": 0,
+    "outcomes": {
+      "ACCEPTED": 17,
+      "IN_REVIEW": 73
+    },
+    "escalation_reasons": {
+      "risk_blocking": 36,
+      "low_confidence": 23,
+      "round_budget_exhausted": 7,
+      "contradictory_value": 6,
+      "risk_advisory": 3,
+      "supplier_unresponsive": 3,
+      "extraction_failed": 1
+    },
+    "events": 845
+  },
+  "metrics": {
+    "golden.policy.agreement": {
+      "label": "policy matrix agreement",
+      "value": "1.0000",
+      "kind": "percent",
+      "direction": "higher_is_better",
+      "gate": true,
+      "basis": "256 of 256 exported matrix cases replayed"
+    },
+    "golden.extraction.f1": {
+      "label": "extraction f1 (golden)",
+      "value": "0.8986432561851556",
+      "kind": "percent",
+      "direction": "higher_is_better",
+      "gate": true,
+      "basis": "90 of 90 golden documents re-extracted"
+    },
+    "golden.extraction.precision": {
+      "label": "extraction precision (golden)",
+      "value": "0.9166892808683853",
+      "kind": "percent",
+      "direction": "higher_is_better",
+      "gate": true,
+      "basis": ""
+    },
+    "golden.extraction.recall": {
+      "label": "extraction recall (golden)",
+      "value": "0.8812940255674406",
+      "kind": "percent",
+      "direction": "higher_is_better",
+      "gate": true,
+      "basis": ""
+    },
+    "golden.extraction.hallucination_rate": {
+      "label": "extraction hallucination rate",
+      "value": "0.05263157894736842",
+      "kind": "percent",
+      "direction": "lower_is_better",
+      "gate": true,
+      "basis": "1 invented of 19 truth-null cells"
+    },
+    "golden.conversations.agreement": {
+      "label": "conversation traces reproduced",
+      "value": "1.0000",
+      "kind": "percent",
+      "direction": "higher_is_better",
+      "gate": true,
+      "basis": "7 of 7 frozen traces"
+    },
+    "golden.matching.accuracy": {
+      "label": "matching accuracy (golden)",
+      "value": "0.9434",
+      "kind": "percent",
+      "direction": "higher_is_better",
+      "gate": true,
+      "basis": "300 of 318 distinct extracted lines"
+    },
+    "golden.matching.tier.embedding": {
+      "label": "  golden lines resolved at embedding",
+      "value": "0.0031",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "1 of 318 golden extracted lines"
+    },
+    "golden.matching.tier.exact": {
+      "label": "  golden lines resolved at exact",
+      "value": "0.6698",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "213 of 318 golden extracted lines"
+    },
+    "golden.matching.tier.fuzzy": {
+      "label": "  golden lines resolved at fuzzy",
+      "value": "0.0252",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "8 of 318 golden extracted lines"
+    },
+    "golden.matching.tier.llm": {
+      "label": "  golden lines resolved at llm",
+      "value": "0.2453",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "78 of 318 golden extracted lines"
+    },
+    "golden.matching.tier.none": {
+      "label": "  golden lines resolved at none",
+      "value": "0.0566",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "18 of 318 golden extracted lines"
+    },
+    "metrics.field_extraction_accuracy": {
+      "label": "field extraction accuracy (trace)",
+      "value": null,
+      "kind": "percent",
+      "direction": "higher_is_better",
+      "gate": false,
+      "basis": "0 of 0 fields on 0 reviewed quotation(s)"
+    },
+    "metrics.escalation_rate": {
+      "label": "escalation rate",
+      "value": "0.8111",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "73 of 90 quotations"
+    },
+    "metrics.confidently_wrong_rate": {
+      "label": "confidently-wrong rate",
+      "value": "0.0000",
+      "kind": "percent",
+      "direction": "lower_is_better",
+      "gate": true,
+      "basis": "0 of 3542 fields scored at or above auto_accept_min"
+    },
+    "metrics.mean_rounds": {
+      "label": "mean rounds to resolution",
+      "value": "1.744",
+      "kind": "ratio",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "157 decisions over 90 settled quote(s)"
+    },
+    "metrics.mean_chases": {
+      "label": "mean chases to resolution",
+      "value": "0.678",
+      "kind": "ratio",
+      "direction": "neutral",
+      "gate": false,
+      "basis": ""
+    },
+    "metrics.cost_per_quote_usd": {
+      "label": "cost per quote",
+      "value": "0.062785",
+      "kind": "usd",
+      "direction": "lower_is_better",
+      "gate": true,
+      "basis": "$5.650670 over 90 quotation(s), 91 model call(s)"
+    },
+    "metrics.p50_latency_ms": {
+      "label": "p50 latency (excl. supplier wait)",
+      "value": "46",
+      "kind": "ms",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "90 quotation(s), real clock"
+    },
+    "metrics.p95_latency_ms": {
+      "label": "p95 latency (excl. supplier wait)",
+      "value": "66",
+      "kind": "ms",
+      "direction": "neutral",
+      "gate": false,
+      "basis": ""
+    },
+    "metrics.abandonment_rate": {
+      "label": "abandonment rate",
+      "value": "0.0000",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "0 of 90 quotations"
+    },
+    "metrics.approval_edit_rate": {
+      "label": "approval edit rate",
+      "value": null,
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "0 edited of 0 approved, 0 rejected"
+    },
+    "metrics.tier.exact": {
+      "label": "  lines resolved at exact",
+      "value": "0.6646",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "212 of 319 matched lines"
+    },
+    "metrics.tier.fuzzy": {
+      "label": "  lines resolved at fuzzy",
+      "value": "0.0251",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "8 of 319 matched lines"
+    },
+    "metrics.tier.embedding": {
+      "label": "  lines resolved at embedding",
+      "value": "0.0031",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "1 of 319 matched lines"
+    },
+    "metrics.tier.llm": {
+      "label": "  lines resolved at llm",
+      "value": "0.2476",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "79 of 319 matched lines"
+    },
+    "metrics.tier.none": {
+      "label": "  lines resolved at none",
+      "value": "0.0596",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "19 of 319 matched lines"
+    },
+    "metrics.risk.PRODUCT_NOT_IN_CATALOGUE": {
+      "label": "  risk rule PRODUCT_NOT_IN_CATALOGUE",
+      "value": "0.2111",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "19 of 90 assessed quotations"
+    },
+    "metrics.risk.PRICE_OUTSIDE_BAND": {
+      "label": "  risk rule PRICE_OUTSIDE_BAND",
+      "value": "0.0778",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "7 of 90 assessed quotations"
+    },
+    "metrics.risk.PRICE_REVISED_MID_THREAD": {
+      "label": "  risk rule PRICE_REVISED_MID_THREAD",
+      "value": "0.0667",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "6 of 90 assessed quotations"
+    },
+    "metrics.risk.LEAD_TIME_EXCESSIVE": {
+      "label": "  risk rule LEAD_TIME_EXCESSIVE",
+      "value": "0.0333",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "3 of 90 assessed quotations"
+    },
+    "metrics.risk.SHELF_LIFE_BELOW_MIN": {
+      "label": "  risk rule SHELF_LIFE_BELOW_MIN",
+      "value": "0.0333",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "3 of 90 assessed quotations"
+    },
+    "metrics.risk.SUPPLIER_NOT_APPROVED": {
+      "label": "  risk rule SUPPLIER_NOT_APPROVED",
+      "value": "0.0222",
+      "kind": "percent",
+      "direction": "neutral",
+      "gate": false,
+      "basis": "2 of 90 assessed quotations"
+    }
+  }
+}

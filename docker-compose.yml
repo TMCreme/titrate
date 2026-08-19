@@ -1,33 +1,72 @@
+# Development profile. `docker compose up` is meant to be the whole of it:
+# spec §14's first line is "brings the system up from a clean checkout with no
+# manual steps", and until Wave 8 that was not true — the app started against an
+# empty schema and every page 500'd until somebody remembered `make migrate` and
+# `make seed`. The `migrate` service below is that step, run for you.
+#
+# Nothing here needs a key. LLM__MODE defaults to replay, which serves every
+# model call from fixtures/llm/ and opens no socket.
+#
+# For "run it for real" — no bind mount, no --reload, no default password — see
+# docker-compose.prod.yml.
+
+x-app-build: &app-build
+  context: .
+  dockerfile: Dockerfile
+
+x-app-env: &app-env
+  DATABASE__URL: postgresql+psycopg://titrate:titrate@db:5432/titrate
+  REDIS__URL: redis://redis:6379/0
+  TITRATE_CONFIG_FILE: /app/config/default.yaml
+  LLM__MODE: ${LLM__MODE:-replay}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  VOYAGE_API_KEY: ${VOYAGE_API_KEY:-}
+  PYTHONUNBUFFERED: "1"
+
+# The source tree is mounted rather than baked so an edit is visible without a
+# rebuild. `migrate` shares the list because it runs the same code: the seed
+# reads data/who_eml.csv relative to the source root, and alembic/ carries the
+# revisions.
+x-app-volumes: &app-volumes
+  - ./src:/app/src
+  - ./config:/app/config
+  - ./fixtures:/app/fixtures
+  - ./scripts:/app/scripts
+  - ./tests:/app/tests
+  - ./alembic:/app/alembic
+  - ./alembic.ini:/app/alembic.ini
+  - ./eval:/app/eval
+  - ./data:/app/data
+
 services:
-  app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+  # One-shot: schema, then catalogue, price history and suppliers. The app waits
+  # on it *completing successfully*, so a failed migration stops the stack
+  # instead of producing a server that answers /health against a schema that is
+  # not there. Seeding is idempotent, so this runs unconditionally on every
+  # `up`: a second run inserts nothing and a half-finished one resumes.
+  migrate:
+    build: *app-build
     command: >
-      uvicorn titrate.main:app --host 0.0.0.0 --port 8000 --reload
-      --reload-dir /app/src
-    environment:
-      DATABASE__URL: postgresql+psycopg://titrate:titrate@db:5432/titrate
-      REDIS__URL: redis://redis:6379/0
-      TITRATE_CONFIG_FILE: /app/config/default.yaml
-      LLM__MODE: ${LLM__MODE:-replay}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      VOYAGE_API_KEY: ${VOYAGE_API_KEY:-}
-      PYTHONUNBUFFERED: "1"
-    volumes:
-      - ./src:/app/src
-      - ./config:/app/config
-      - ./fixtures:/app/fixtures
-      - ./scripts:/app/scripts
-      - ./tests:/app/tests
-      # `make seed` reads data/who_eml.csv relative to the source root. Mounted
-      # like the rest of the tree so editing the catalogue does not need a rebuild.
-      - ./data:/app/data
-    ports:
-      - "8000:8000"
+      sh -c "alembic upgrade head && python -m titrate.domain.seed"
+    environment: *app-env
+    volumes: *app-volumes
+    restart: "no"
     depends_on:
       db:
         condition: service_healthy
+
+  app:
+    build: *app-build
+    command: >
+      uvicorn titrate.main:app --host 0.0.0.0 --port 8000 --reload
+      --reload-dir /app/src
+    environment: *app-env
+    volumes: *app-volumes
+    ports:
+      - "8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
       redis:
         condition: service_healthy
 

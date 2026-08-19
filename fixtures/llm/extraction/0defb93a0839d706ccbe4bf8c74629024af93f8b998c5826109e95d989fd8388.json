@@ -1,0 +1,557 @@
+{
+  "hash": "0defb93a0839d706ccbe4bf8c74629024af93f8b998c5826109e95d989fd8388",
+  "request": {
+    "effort": "low",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "extraction",
+    "schema_name": "RawExtraction",
+    "system": "You read supplier quotations for pharmaceutical products and return their contents as structured data.\n\nExtract only what the document literally says. You are transcribing, not interpreting: if the page does not state a value, the field is null. Do not supply a value because it is typical, because another line has it, because the supplier's other products carry it, or because the field looks incomplete without it. An absent field is a fact this system acts on — it is what the buyer asks the supplier for next — and a plausible value put in its place is indistinguishable from a real one, so it is never discovered.\n\nFor every field you fill in, add a provenance entry saying how you got it:\n\n- verbatim - the value is on the page exactly as you report it.\n- normalised - the page states this value, written differently: '35,000' reported as 35000, 'Tabs' reported as 'Tabs' is verbatim but '12 weeks' reported as 84 days is normalised.\n- inferred - you worked it out from something other than a direct statement of this field.\n\nReport provenance honestly, including when it is 'inferred'. These labels are scored: they decide how much a downstream reader trusts each number, and a value labelled 'verbatim' is treated as certain.\n\nCopy the supplier's own wording. Misspelled and abbreviated product names are resolved later against a catalogue, so 'Paracetomol' stays 'Paracetomol' and 'AMOX/CLAV' stays 'AMOX/CLAV'. Do not translate a brand name into its active ingredient. Leave dosage form, incoterm and pack size in the words the document uses; code maps them afterwards.\n\nNumbers are copied digit for digit, with no rounding and no arithmetic. Prices and strengths are strings so that '0.6388' survives exactly. A price that looks too high or too low for the product is still the price the supplier quoted.\n\nReturn one entry in 'lines' per quoted line item, in the order they appear. Rows that are not line items - totals, subtotals, headers, notes - are not lines.",
+    "user": "[source: pdf, pages: 1]\n--- BEGIN DOCUMENT ---\n[[ page 1 of 1 ]]\nNORDWIND ARZNEIMITTEL GMBH\nPharmaceutical Export Division\nGermany\nexport@nordwind-arzneimittel.example\nQUOTATION\nReference: NAG-26-7104\nDate: 25 January 2026\nTo: Axmed Procurement\nprocurement@axmed.example\nDear valued customer,\nWe are pleased to submit our quotation for the following pharmaceutical\nproducts, all prices quoted CFR and in EUR:\nITEM 1: Coumadin\nStrength: 5 mg\nDosage form: tablet\nPack size: 28\nQuantity: 70,000 packs\nUnit price: EUR 0.4549 per pack\nShelf life: 24 months\nLead time: 75 days\nITEM 2: amlodipine besilate\nStrength: 5 mg\nDosage form: tablet\nPack size: 500\nQuantity: 50,000 packs\nUnit price: EUR 0.0085 per pack\nShelf life: 60 months\nLead time: 120 days\nITEM 3: dacarbazine\nStrength: 200 mg\nDosage form: injection\nPack size: 100\nQuantity: 250,000 packs\nUnit price: EUR 3.40 per pack\nShelf life: 24 months\nLead time: 60 days\nWe trust these terms meet your requirements. Please advise your order at\nyour earliest convenience.\nBest regards,\nNordwind Arzneimittel GmbH\nExport Sales Team\n--- END DOCUMENT ---\nExtract this quotation."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 1379,
+      "cost_usd": "0.055840",
+      "latency_ms": 13314,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 4273,
+      "purpose": "extraction"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "currency": "EUR",
+            "lines": [
+              {
+                "currency": "EUR",
+                "dosage_form": "tablet",
+                "incoterm": "CFR",
+                "inn": null,
+                "lead_time_days": 75,
+                "line_no": 1,
+                "pack_size": "28",
+                "product_text": "Coumadin",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 70000,
+                "shelf_life_months": 24,
+                "strength_unit": "mg",
+                "strength_value": "5",
+                "unit_price": "0.4549"
+              },
+              {
+                "currency": "EUR",
+                "dosage_form": "tablet",
+                "incoterm": "CFR",
+                "inn": "amlodipine besilate",
+                "lead_time_days": 120,
+                "line_no": 2,
+                "pack_size": "500",
+                "product_text": "amlodipine besilate",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 50000,
+                "shelf_life_months": 60,
+                "strength_unit": "mg",
+                "strength_value": "5",
+                "unit_price": "0.0085"
+              },
+              {
+                "currency": "EUR",
+                "dosage_form": "injection",
+                "incoterm": "CFR",
+                "inn": "dacarbazine",
+                "lead_time_days": 60,
+                "line_no": 3,
+                "pack_size": "100",
+                "product_text": "dacarbazine",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 250000,
+                "shelf_life_months": 24,
+                "strength_unit": "mg",
+                "strength_value": "200",
+                "unit_price": "3.40"
+              }
+            ],
+            "provenance": [
+              {
+                "field": "supplier_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "quote_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "currency",
+                "provenance": "verbatim",
+                "span": null
+              }
+            ],
+            "quote_ref": "NAG-26-7104",
+            "supplier_ref": "Nordwind Arzneimittel GmbH"
+          },
+          "text": "{\"supplier_ref\":\"Nordwind Arzneimittel GmbH\",\"quote_ref\":\"NAG-26-7104\",\"currency\":\"EUR\",\"provenance\":[{\"field\":\"supplier_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quote_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null}],\"lines\":[{\"line_no\":1,\"product_text\":\"Coumadin\",\"inn\":null,\"strength_value\":\"5\",\"strength_unit\":\"mg\",\"dosage_form\":\"tablet\",\"pack_size\":\"28\",\"quantity\":70000,\"unit_price\":\"0.4549\",\"currency\":\"EUR\",\"incoterm\":\"CFR\",\"lead_time_days\":75,\"shelf_life_months\":24,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":2,\"product_text\":\"amlodipine besilate\",\"inn\":\"amlodipine besilate\",\"strength_value\":\"5\",\"strength_unit\":\"mg\",\"dosage_form\":\"tablet\",\"pack_size\":\"500\",\"quantity\":50000,\"unit_price\":\"0.0085\",\"currency\":\"EUR\",\"incoterm\":\"CFR\",\"lead_time_days\":120,\"shelf_life_months\":60,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":3,\"product_text\":\"dacarbazine\",\"inn\":\"dacarbazine\",\"strength_value\":\"200\",\"strength_unit\":\"mg\",\"dosage_form\":\"injection\",\"pack_size\":\"100\",\"quantity\":250000,\"unit_price\":\"3.40\",\"currency\":\"EUR\",\"incoterm\":\"CFR\",\"lead_time_days\":60,\"shelf_life_months\":24,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011CeC3cFhw2KQHyE6zJbtZL",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 4273,
+        "output_tokens": 1379,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "currency": "EUR",
+      "lines": [
+        {
+          "currency": "EUR",
+          "dosage_form": "tablet",
+          "incoterm": "CFR",
+          "inn": null,
+          "lead_time_days": 75,
+          "line_no": 1,
+          "pack_size": "28",
+          "product_text": "Coumadin",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 70000,
+          "shelf_life_months": 24,
+          "strength_unit": "mg",
+          "strength_value": "5",
+          "unit_price": "0.4549"
+        },
+        {
+          "currency": "EUR",
+          "dosage_form": "tablet",
+          "incoterm": "CFR",
+          "inn": "amlodipine besilate",
+          "lead_time_days": 120,
+          "line_no": 2,
+          "pack_size": "500",
+          "product_text": "amlodipine besilate",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 50000,
+          "shelf_life_months": 60,
+          "strength_unit": "mg",
+          "strength_value": "5",
+          "unit_price": "0.0085"
+        },
+        {
+          "currency": "EUR",
+          "dosage_form": "injection",
+          "incoterm": "CFR",
+          "inn": "dacarbazine",
+          "lead_time_days": 60,
+          "line_no": 3,
+          "pack_size": "100",
+          "product_text": "dacarbazine",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 250000,
+          "shelf_life_months": 24,
+          "strength_unit": "mg",
+          "strength_value": "200",
+          "unit_price": "3.40"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "supplier_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "quote_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "currency",
+          "provenance": "verbatim",
+          "span": null
+        }
+      ],
+      "quote_ref": "NAG-26-7104",
+      "supplier_ref": "Nordwind Arzneimittel GmbH"
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "persona": "evasive_on_price",
+  "seed": 20260817,
+  "started_at_virtual": "2026-02-02T09:00:00+00:00",
+  "ended_at_virtual": "2026-02-09T15:11:00+00:00",
+  "rounds": 3,
+  "model_calls": 3,
+  "cost_usd": "0.003788",
+  "quote": {
+    "supplier_ref": "SUP-CONV",
+    "quote_ref": "Q-CONV-1",
+    "currency": "USD",
+    "lines": [
+      {
+        "line_no": 1,
+        "product_text": "Amoxicillin 500 mg capsules, blister",
+        "inn": "amoxicillin",
+        "strength_value": "500",
+        "strength_unit": "mg",
+        "dosage_form": "capsule",
+        "pack_size": 100,
+        "quantity": 10000,
+        "unit_price": "2.5000",
+        "currency": null,
+        "incoterm": null,
+        "lead_time_days": null,
+        "shelf_life_months": null,
+        "source_spans": {}
+      },
+      {
+        "line_no": 2,
+        "product_text": "Metformin 850 mg film-coated tablets",
+        "inn": "metformin",
+        "strength_value": "850",
+        "strength_unit": "mg",
+        "dosage_form": "tablet",
+        "pack_size": null,
+        "quantity": null,
+        "unit_price": null,
+        "currency": null,
+        "incoterm": null,
+        "lead_time_days": null,
+        "shelf_life_months": null,
+        "source_spans": {}
+      }
+    ]
+  },
+  "turns": [
+    {
+      "round_no": 1,
+      "chase": {
+        "role": "agent",
+        "round_no": 1,
+        "body": "Dear Sir or Madam,\n\nThank you for your offer. Before we can proceed to purchase order I need three things confirmed for line 1: your unit price, the remaining shelf life at the point of shipment, and your lead time in days.\n\nKind regards,\nProcurement",
+        "sent_at_virtual": "2026-02-02T09:00:00+00:00",
+        "supplied": []
+      },
+      "outcome": {
+        "kind": "reply",
+        "persona": "evasive_on_price",
+        "seed": 20260817,
+        "round_no": 1,
+        "body": "Thank you so much for following up! I'm delighted to share those product specifications with you.\n\nFor Line 1, we're looking at a lead time of 90 days, which allows us to ensure the highest quality standards throughout our manufacturing process. The shelf life is quite generous at 48 months, so you'll have excellent stability and flexibility in your inventory management. I've always found that clients really appreciate that extended window\u2014it takes a lot of pressure off the supply chain.\n\nRegarding the unit pricing you've asked about, I'm afraid that's something my management team is currently reviewing given the dynamic market conditions we're all navigating right now. I'd love to get you locked in with firm numbers very soon, and I'll absolutely revert to you as soon as I have clarity from our side. In the meantime, please don't hesitate to reach out if you have any other questions about the product itself or our capabilities!",
+        "supplied": [
+          {
+            "line_no": 1,
+            "field": "lead_time_days",
+            "kind": "int",
+            "value": "90"
+          },
+          {
+            "line_no": 1,
+            "field": "shelf_life_months",
+            "kind": "int",
+            "value": "48"
+          }
+        ],
+        "delay_seconds": 105900,
+        "model_call": {
+          "prompt_tokens": 270,
+          "completion_tokens": 199,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cost_usd": "0.001265",
+          "latency_ms": 3241,
+          "model_id": "claude-haiku-4-5",
+          "purpose": "simulation"
+        }
+      },
+      "outcome_at_virtual": "2026-02-03T14:25:00+00:00",
+      "duration_seconds": 105900
+    },
+    {
+      "round_no": 2,
+      "chase": {
+        "role": "agent",
+        "round_no": 2,
+        "body": "Dear Sir or Madam,\n\nFollowing up on my message of last week, which I appreciate may have been missed. Could you please confirm the unit price and the pack size, and let me know what quantity you are able to release from stock?\n\nKind regards,\nProcurement",
+        "sent_at_virtual": "2026-02-05T14:25:00+00:00",
+        "supplied": []
+      },
+      "outcome": {
+        "kind": "reply",
+        "persona": "evasive_on_price",
+        "seed": 20260817,
+        "round_no": 2,
+        "body": "Thank you so much for your follow-up! I'm delighted to help you move forward with this order.\n\nLet me confirm the details you've requested. For line 1, we're looking at a pack size of 100 with a quantity of 10000 units\u2014a substantial commitment that speaks to your confidence in our product quality. For line 2, we have a pack size of 20 with a quantity of 1000 units. These volumes are exactly what we love to see from our valued partners.\n\nRegarding the unit pricing, I'm afraid that's still being finalized on our end. As you know, the market has been quite fluid lately, and our management team is currently reviewing the current structure to ensure we're offering you the most competitive terms possible. I'll have someone from our pricing department circle back with you shortly with those specifics. In the meantime, please don't hesitate to reach out if you have any other questions about the products, delivery schedules, or technical specifications!",
+        "supplied": [
+          {
+            "line_no": 1,
+            "field": "pack_size",
+            "kind": "int",
+            "value": "100"
+          },
+          {
+            "line_no": 1,
+            "field": "quantity",
+            "kind": "int",
+            "value": "10000"
+          },
+          {
+            "line_no": 2,
+            "field": "pack_size",
+            "kind": "int",
+            "value": "20"
+          },
+          {
+            "line_no": 2,
+            "field": "quantity",
+            "kind": "int",
+            "value": "1000"
+          }
+        ],
+        "delay_seconds": 80760,
+        "model_call": {
+          "prompt_tokens": 288,
+          "completion_tokens": 216,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cost_usd": "0.001368",
+          "latency_ms": 3170,
+          "model_id": "claude-haiku-4-5",
+          "purpose": "simulation"
+        }
+      },
+      "outcome_at_virtual": "2026-02-06T12:51:00+00:00",
+      "duration_seconds": 80760
+    },
+    {
+      "round_no": 3,
+      "chase": {
+        "role": "agent",
+        "round_no": 3,
+        "body": "Dear Sir or Madam,\n\nThis is my final follow-up on this enquiry. To keep line 1 in the current tender I still need your unit price and your delivery terms.\n\nKind regards,\nProcurement",
+        "sent_at_virtual": "2026-02-08T12:51:00+00:00",
+        "supplied": []
+      },
+      "outcome": {
+        "kind": "reply",
+        "persona": "evasive_on_price",
+        "seed": 20260817,
+        "round_no": 3,
+        "body": "Dear [Purchasing Agent],\n\nThank you so much for following up\u2014it's wonderful to hear from you again! I'm delighted to confirm that our delivery terms remain CIF, which we believe offers excellent value and flexibility for your operations.\n\nRegarding the unit price question, I appreciate you bringing that to my attention. That's actually something currently being finalized with our management team as we're monitoring some shifts in the market right now. I'd rather give you accurate figures once everything is settled than rush you with preliminary numbers. I'll absolutely revert to you just as soon as I have clarity on our end\u2014hopefully very soon.\n\nIn the meantime, please let me know if there's anything else I can help clarify about our products, specifications, or logistics arrangements. We're committed to making this partnership work smoothly for you.\n\nBest regards",
+        "supplied": [
+          {
+            "line_no": 1,
+            "field": "incoterm",
+            "kind": "str",
+            "value": "CIF"
+          }
+        ],
+        "delay_seconds": 94800,
+        "model_call": {
+          "prompt_tokens": 255,
+          "completion_tokens": 180,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cost_usd": "0.001155",
+          "latency_ms": 4166,
+          "model_id": "claude-haiku-4-5",
+          "purpose": "simulation"
+        }
+      },
+      "outcome_at_virtual": "2026-02-09T15:11:00+00:00",
+      "duration_seconds": 94800
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+name: Evaluation gate
+
+# spec §10.4, plan.md Prompt 39 item 3.
+#
+# "any regression in field extraction accuracy or the confidently-wrong rate
+# fails the build". That is this workflow, and it is one command:
+#
+#     python -m eval.run_eval --check
+#
+# ---------------------------------------------------------------------------
+# Why a workflow of its own rather than a job appended to ci.yml
+# ---------------------------------------------------------------------------
+# ci.yml is owned by the wave integrator (AGENT_CONTRACT §6) and this file is
+# not, so the gate lands beside it rather than inside it. The two are not
+# equivalent and the difference is worth stating: a `needs:` between jobs of one
+# workflow would let the gate reuse ci.yml's installed environment and skip when
+# the suite is red, whereas a sibling workflow installs its own and runs
+# regardless. What is preserved is the ordering that matters — the gate here
+# runs *after* the harness's own tests, in the same job, so a green number is
+# never reported by a harness whose tests are failing.
+#
+# The one-line alternative, if the integrator would rather have it in ci.yml, is
+# in docs/EVAL.md under "Running it in CI".
+#
+# ---------------------------------------------------------------------------
+# It cannot spend money, and it does not take our word for it
+# ---------------------------------------------------------------------------
+# LLM__MODE is replay and no provider secret is configured for CI — deliberately,
+# not by omission. run_eval then proves offline four independent ways and prints
+# all four (llm.mode, whether the provider SDK was imported at all, how many
+# socket connections were blocked, and whether the lifetime ledger moved), and
+# exits 2 rather than 1 if any of them is unsatisfied. A ledger that moved is a
+# different failure from a metric that regressed and the exit code says which.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  LLM__MODE: replay
+  DATABASE__URL: postgresql+psycopg://titrate:titrate@localhost:5432/titrate
+  TITRATE_CONFIG_FILE: config/default.yaml
+
+# A second gate run started by a force-push on the same branch tells us nothing
+# the first one will not; the golden sets are deterministic and the pipeline
+# replays. Cancel the older one rather than pay for both.
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval:
+    name: Golden sets and the §10.2 dashboard
+    runs-on: ubuntu-latest
+    # The full train replay is ~8s and the golden sets are ~1min; the cap is
+    # there so a hung fixture read fails visibly instead of burning an hour.
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: titrate
+          POSTGRES_PASSWORD: titrate
+          POSTGRES_DB: titrate
+        ports:
+          - "5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U titrate"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      # After tests, per plan.md item 3 — and specifically after *these* tests.
+      # tests/eval is the suite that holds the harness itself honest: that an
+      # injected regression exits non-zero and names the metric, that a
+      # correction becomes a golden case exactly once, and that the golden sets
+      # still reproduce the fixtures they were seeded from. A gate whose own
+      # tests are red is a gate reporting a number nobody should read, so it
+      # runs first and a failure here stops the job before the gate speaks.
+      - name: Harness tests
+        run: pytest tests/eval -q -rs
+        env:
+          TITRATE_REQUIRE_DATABASE: "1"
+
+      # The gate replays the whole train split end to end, which needs the real
+      # schema. `alembic upgrade head` and nothing else: run_corpus seeds the
+      # catalogue, the price history and the suppliers itself, and run_eval
+      # rolls its transaction back on the way out, so this database is disposable
+      # and the run leaves nothing behind.
+      - name: Migrate
+        run: alembic upgrade head
+
+      # spec §10.4's CI gate. Exit 1 on a regression in a gated metric —
+      # extraction f1 / precision / recall / hallucination rate, the
+      # confidently-wrong rate, matching accuracy, the policy matrix, the frozen
+      # conversations and cost per quote — or on a gated metric the run could no
+      # longer measure at all, which is the same failure wearing a nicer face.
+      # Exit 2 if the offline proof did not hold.
+      - name: Regression gate (extraction accuracy and the confidently-wrong rate)
+        run: python -m eval.run_eval --check
+
+      # Reports what the correction-to-golden queue holds and writes nothing —
+      # `--write` is absent on purpose. spec §9.3's last step turns reviewer
+      # corrections into regression cases, and the drain is deliberately a
+      # deliberate act: a CI job that appended cases would grow the golden set
+      # from a throwaway database nobody reviewed. This prints the queue so a
+      # pending case is visible in the log rather than discovered months later.
+      - name: Correction-to-golden queue (report only)
+        run: python -m eval.append_golden --include-open

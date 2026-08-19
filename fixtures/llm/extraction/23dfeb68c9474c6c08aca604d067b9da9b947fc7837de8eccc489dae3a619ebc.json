@@ -1,0 +1,1009 @@
+{
+  "hash": "23dfeb68c9474c6c08aca604d067b9da9b947fc7837de8eccc489dae3a619ebc",
+  "request": {
+    "effort": "low",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "extraction",
+    "schema_name": "RawExtraction",
+    "system": "You read supplier quotations for pharmaceutical products and return their contents as structured data.\n\nExtract only what the document literally says. You are transcribing, not interpreting: if the page does not state a value, the field is null. Do not supply a value because it is typical, because another line has it, because the supplier's other products carry it, or because the field looks incomplete without it. An absent field is a fact this system acts on — it is what the buyer asks the supplier for next — and a plausible value put in its place is indistinguishable from a real one, so it is never discovered.\n\nFor every field you fill in, add a provenance entry saying how you got it:\n\n- verbatim - the value is on the page exactly as you report it.\n- normalised - the page states this value, written differently: '35,000' reported as 35000, 'Tabs' reported as 'Tabs' is verbatim but '12 weeks' reported as 84 days is normalised.\n- inferred - you worked it out from something other than a direct statement of this field.\n\nReport provenance honestly, including when it is 'inferred'. These labels are scored: they decide how much a downstream reader trusts each number, and a value labelled 'verbatim' is treated as certain.\n\nCopy the supplier's own wording. Misspelled and abbreviated product names are resolved later against a catalogue, so 'Paracetomol' stays 'Paracetomol' and 'AMOX/CLAV' stays 'AMOX/CLAV'. Do not translate a brand name into its active ingredient. Leave dosage form, incoterm and pack size in the words the document uses; code maps them afterwards.\n\nNumbers are copied digit for digit, with no rounding and no arithmetic. Prices and strengths are strings so that '0.6388' survives exactly. A price that looks too high or too low for the product is still the price the supplier quoted.\n\nReturn one entry in 'lines' per quoted line item, in the order they appear. Rows that are not line items - totals, subtotals, headers, notes - are not lines.",
+    "user": "[source: email]\nFrom: Amazonia Farmaceutica Ltda <comercial@amazonia-farma.example>\nTo: Axmed Procurement <procurement@axmed.example>\nSubject: Quotation AFL-26-4234\nDate: Sun, 04 Jan 2026 02:00:00 +0000\n--- BEGIN DOCUMENT ---\nAMAZONIA FARMACEUTICA LTDA\nSao Paulo, Brazil\ncomercial@amazonia-farma.example\n\n4 January 2026\n\nAxmed Procurement\nprocurement@axmed.example\n\nQUOTATION REFERENCE: AFL-26-4234\n\nDear Procurement Team,\n\nThank you for your enquiry. We are pleased to offer the following\npharmaceutical products for your consideration, all available ex works\nour facility in Brazil and shipped FOB to your port of destination.\n\nPRODUCT QUOTATION\n\nProduct                Strength    Form       Pack   Quantity  Unit Price\n                                                Size\n-----------------------------------------------------------------------\nCOAL/TAR              5 %         ointment   6      120       GBP 2.66\nempagliflozin         10 mg       tablet     30     7,500     GBP 0.3945\nvecuronium bromide    10 mg       injection  5      1,250     GBP 13.32\nethosuximide          250 mg      capsule    14     35,000    GBP 0.1754\nSALB/SUL              5 mg/ml     inhaler    6      6,000     GBP 0.6550\nnystatin              100000 IU   tablet     1000   5,000,000 GBP 0.0234\n\nDELIVERY SCHEDULE\n\nAll items are subject to the following lead times and shelf life\nguarantees from date of shipment:\n\nCOAL/TAR: 21 days lead time, 24 months shelf life\nempagliflozin: 21 days lead time, 24 months shelf life\nvecuronium bromide: 28 days lead time, 60 months shelf life\nethosuximide: 30 days lead time, 42 months shelf life\nSALB/SUL: 75 days lead time, 24 months shelf life\nnystatin: 120 days lead time, 24 months shelf life\n\nWe look forward to receiving your purchase order and confirmation\nof your delivery requirements. Should you require any clarification,\nplease do not hesitate to contact us.\n\nBest regards,\n\nAmazonia Farmaceutica Ltda\nCommercial Division\n--- END DOCUMENT ---\nExtract this quotation."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 2626,
+      "cost_usd": "0.088355",
+      "latency_ms": 25122,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 4541,
+      "purpose": "extraction"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "citations": null,
+          "parsed_output": {
+            "currency": "GBP",
+            "lines": [
+              {
+                "currency": "GBP",
+                "dosage_form": "ointment",
+                "incoterm": "FOB",
+                "inn": null,
+                "lead_time_days": 21,
+                "line_no": null,
+                "pack_size": "6",
+                "product_text": "COAL/TAR",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 120,
+                "shelf_life_months": 24,
+                "strength_unit": "%",
+                "strength_value": "5",
+                "unit_price": "2.66"
+              },
+              {
+                "currency": "GBP",
+                "dosage_form": "tablet",
+                "incoterm": "FOB",
+                "inn": "empagliflozin",
+                "lead_time_days": 21,
+                "line_no": null,
+                "pack_size": "30",
+                "product_text": "empagliflozin",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 7500,
+                "shelf_life_months": 24,
+                "strength_unit": "mg",
+                "strength_value": "10",
+                "unit_price": "0.3945"
+              },
+              {
+                "currency": "GBP",
+                "dosage_form": "injection",
+                "incoterm": "FOB",
+                "inn": "vecuronium bromide",
+                "lead_time_days": 28,
+                "line_no": null,
+                "pack_size": "5",
+                "product_text": "vecuronium bromide",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 1250,
+                "shelf_life_months": 60,
+                "strength_unit": "mg",
+                "strength_value": "10",
+                "unit_price": "13.32"
+              },
+              {
+                "currency": "GBP",
+                "dosage_form": "capsule",
+                "incoterm": "FOB",
+                "inn": "ethosuximide",
+                "lead_time_days": 30,
+                "line_no": null,
+                "pack_size": "14",
+                "product_text": "ethosuximide",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 35000,
+                "shelf_life_months": 42,
+                "strength_unit": "mg",
+                "strength_value": "250",
+                "unit_price": "0.1754"
+              },
+              {
+                "currency": "GBP",
+                "dosage_form": "inhaler",
+                "incoterm": "FOB",
+                "inn": null,
+                "lead_time_days": 75,
+                "line_no": null,
+                "pack_size": "6",
+                "product_text": "SALB/SUL",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 6000,
+                "shelf_life_months": 24,
+                "strength_unit": "mg/ml",
+                "strength_value": "5",
+                "unit_price": "0.6550"
+              },
+              {
+                "currency": "GBP",
+                "dosage_form": "tablet",
+                "incoterm": "FOB",
+                "inn": "nystatin",
+                "lead_time_days": 120,
+                "line_no": null,
+                "pack_size": "1000",
+                "product_text": "nystatin",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 5000000,
+                "shelf_life_months": 24,
+                "strength_unit": "IU",
+                "strength_value": "100000",
+                "unit_price": "0.0234"
+              }
+            ],
+            "provenance": [
+              {
+                "field": "supplier_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "quote_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "currency",
+                "provenance": "verbatim",
+                "span": null
+              }
+            ],
+            "quote_ref": "AFL-26-4234",
+            "supplier_ref": "AMAZONIA FARMACEUTICA LTDA"
+          },
+          "text": "{\"supplier_ref\":\"AMAZONIA FARMACEUTICA LTDA\",\"quote_ref\":\"AFL-26-4234\",\"currency\":\"GBP\",\"provenance\":[{\"field\":\"supplier_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quote_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null}],\"lines\":[{\"line_no\":null,\"product_text\":\"COAL/TAR\",\"inn\":null,\"strength_value\":\"5\",\"strength_unit\":\"%\",\"dosage_form\":\"ointment\",\"pack_size\":\"6\",\"quantity\":120,\"unit_price\":\"2.66\",\"currency\":\"GBP\",\"incoterm\":\"FOB\",\"lead_time_days\":21,\"shelf_life_months\":24,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":null,\"product_text\":\"empagliflozin\",\"inn\":\"empagliflozin\",\"strength_value\":\"10\",\"strength_unit\":\"mg\",\"dosage_form\":\"tablet\",\"pack_size\":\"30\",\"quantity\":7500,\"unit_price\":\"0.3945\",\"currency\":\"GBP\",\"incoterm\":\"FOB\",\"lead_time_days\":21,\"shelf_life_months\":24,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":null,\"product_text\":\"vecuronium bromide\",\"inn\":\"vecuronium bromide\",\"strength_value\":\"10\",\"strength_unit\":\"mg\",\"dosage_form\":\"injection\",\"pack_size\":\"5\",\"quantity\":1250,\"unit_price\":\"13.32\",\"currency\":\"GBP\",\"incoterm\":\"FOB\",\"lead_time_days\":28,\"shelf_life_months\":60,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":null,\"product_text\":\"ethosuximide\",\"inn\":\"ethosuximide\",\"strength_value\":\"250\",\"strength_unit\":\"mg\",\"dosage_form\":\"capsule\",\"pack_size\":\"14\",\"quantity\":35000,\"unit_price\":\"0.1754\",\"currency\":\"GBP\",\"incoterm\":\"FOB\",\"lead_time_days\":30,\"shelf_life_months\":42,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":null,\"product_text\":\"SALB/SUL\",\"inn\":null,\"strength_value\":\"5\",\"strength_unit\":\"mg/ml\",\"dosage_form\":\"inhaler\",\"pack_size\":\"6\",\"quantity\":6000,\"unit_price\":\"0.6550\",\"currency\":\"GBP\",\"incoterm\":\"FOB\",\"lead_time_days\":75,\"shelf_life_months\":24,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":null,\"product_text\":\"nystatin\",\"inn\":\"nystatin\",\"strength_value\":\"100000\",\"strength_unit\":\"IU\",\"dosage_form\":\"tablet\",\"pack_size\":\"1000\",\"quantity\":5000000,\"unit_price\":\"0.0234\",\"currency\":\"GBP\",\"incoterm\":\"FOB\",\"lead_time_days\":120,\"shelf_life_months\":24,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011CeC34xLJBfeHDSsrfK1fj",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 4541,
+        "output_tokens": 2626,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "currency": "GBP",
+      "lines": [
+        {
+          "currency": "GBP",
+          "dosage_form": "ointment",
+          "incoterm": "FOB",
+          "inn": null,
+          "lead_time_days": 21,
+          "line_no": null,
+          "pack_size": "6",
+          "product_text": "COAL/TAR",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 120,
+          "shelf_life_months": 24,
+          "strength_unit": "%",
+          "strength_value": "5",
+          "unit_price": "2.66"
+        },
+        {
+          "currency": "GBP",
+          "dosage_form": "tablet",
+          "incoterm": "FOB",
+          "inn": "empagliflozin",
+          "lead_time_days": 21,
+          "line_no": null,
+          "pack_size": "30",
+          "product_text": "empagliflozin",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 7500,
+          "shelf_life_months": 24,
+          "strength_unit": "mg",
+          "strength_value": "10",
+          "unit_price": "0.3945"
+        },
+        {
+          "currency": "GBP",
+          "dosage_form": "injection",
+          "incoterm": "FOB",
+          "inn": "vecuronium bromide",
+          "lead_time_days": 28,
+          "line_no": null,
+          "pack_size": "5",
+          "product_text": "vecuronium bromide",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 1250,
+          "shelf_life_months": 60,
+          "strength_unit": "mg",
+          "strength_value": "10",
+          "unit_price": "13.32"
+        },
+        {
+          "currency": "GBP",
+          "dosage_form": "capsule",
+          "incoterm": "FOB",
+          "inn": "ethosuximide",
+          "lead_time_days": 30,
+          "line_no": null,
+          "pack_size": "14",
+          "product_text": "ethosuximide",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 35000,
+          "shelf_life_months": 42,
+          "strength_unit": "mg",
+          "strength_value": "250",
+          "unit_price": "0.1754"
+        },
+        {
+          "currency": "GBP",
+          "dosage_form": "inhaler",
+          "incoterm": "FOB",
+          "inn": null,
+          "lead_time_days": 75,
+          "line_no": null,
+          "pack_size": "6",
+          "product_text": "SALB/SUL",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 6000,
+          "shelf_life_months": 24,
+          "strength_unit": "mg/ml",
+          "strength_value": "5",
+          "unit_price": "0.6550"
+        },
+        {
+          "currency": "GBP",
+          "dosage_form": "tablet",
+          "incoterm": "FOB",
+          "inn": "nystatin",
+          "lead_time_days": 120,
+          "line_no": null,
+          "pack_size": "1000",
+          "product_text": "nystatin",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 5000000,
+          "shelf_life_months": 24,
+          "strength_unit": "IU",
+          "strength_value": "100000",
+          "unit_price": "0.0234"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "supplier_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "quote_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "currency",
+          "provenance": "verbatim",
+          "span": null
+        }
+      ],
+      "quote_ref": "AFL-26-4234",
+      "supplier_ref": "AMAZONIA FARMACEUTICA LTDA"
+    }
+  }
+}

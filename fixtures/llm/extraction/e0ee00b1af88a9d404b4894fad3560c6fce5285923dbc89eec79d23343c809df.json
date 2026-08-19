@@ -1,0 +1,962 @@
+{
+  "hash": "e0ee00b1af88a9d404b4894fad3560c6fce5285923dbc89eec79d23343c809df",
+  "request": {
+    "effort": "low",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "extraction",
+    "schema_name": "RawExtraction",
+    "system": "You read supplier quotations for pharmaceutical products and return their contents as structured data.\n\nExtract only what the document literally says. You are transcribing, not interpreting: if the page does not state a value, the field is null. Do not supply a value because it is typical, because another line has it, because the supplier's other products carry it, or because the field looks incomplete without it. An absent field is a fact this system acts on — it is what the buyer asks the supplier for next — and a plausible value put in its place is indistinguishable from a real one, so it is never discovered.\n\nFor every field you fill in, add a provenance entry saying how you got it:\n\n- verbatim - the value is on the page exactly as you report it.\n- normalised - the page states this value, written differently: '35,000' reported as 35000, 'Tabs' reported as 'Tabs' is verbatim but '12 weeks' reported as 84 days is normalised.\n- inferred - you worked it out from something other than a direct statement of this field.\n\nReport provenance honestly, including when it is 'inferred'. These labels are scored: they decide how much a downstream reader trusts each number, and a value labelled 'verbatim' is treated as certain.\n\nCopy the supplier's own wording. Misspelled and abbreviated product names are resolved later against a catalogue, so 'Paracetomol' stays 'Paracetomol' and 'AMOX/CLAV' stays 'AMOX/CLAV'. Do not translate a brand name into its active ingredient. Leave dosage form, incoterm and pack size in the words the document uses; code maps them afterwards.\n\nNumbers are copied digit for digit, with no rounding and no arithmetic. Prices and strengths are strings so that '0.6388' survives exactly. A price that looks too high or too low for the product is still the price the supplier quoted.\n\nReturn one entry in 'lines' per quoted line item, in the order they appear. Rows that are not line items - totals, subtotals, headers, notes - are not lines.",
+    "user": "[source: pdf, pages: 1]\n--- BEGIN DOCUMENT ---\n[[ page 1 of 1 ]]\nANATOLIA ILAC SANAYI AS\nTurkiye | ihracat@anatolia-ilac.example\nQUOTATION Ref: AIS-26-7791\nDate: 12 January 2026\nAttn: Axmed Procurement\nCurrency: GBP\nIncoterms: EXW\n# Description Pack Quantity Unit price Shelf life Lead time\n--- ---------------------------------------------- ------ --------- ------------- ---------- ---------\n1 PERM 5 % 1 500 GBP 1.37 30 months 28 days\n2 artemether 80 mg/ml injection 50 1,000 GBP 2.84 36 months 28 days\n3 RIBA 200 mg capsule 10 500 GBP 0.0239 42 months 60 days\n4 TRAS 440 mg injection 25 25,000 GBP 0.4966 36 months 30 days\nPlease confirm by return so that we may reserve production capacity.\nWith best regards,\nExport Sales Desk\nAnatolia Ilac Sanayi AS\n--- END DOCUMENT ---\nExtract this quotation."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 2249,
+      "cost_usd": "0.076840",
+      "latency_ms": 19946,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 4123,
+      "purpose": "extraction"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "signature": "CAISyQIKhwEIEBgCKkA4nX6ykvqpuNMHfQD3g7Sgi43bmVSXwMTxOlZZScoAnAY0ANKLnEZQ5bUNrWcmlr7OriQHBTSej+qZZ5WooIBRMg1jbGF1ZGUtb3B1cy01OAFCCHRoaW5raW5nWiRhY2Q3MjY4YS01ZGJhLTRmYjgtYTAzYS01MWY1NDYzYjU2NGYSDMMQ0OVkCd36rHWlRhoMiNjQGwespzy9TC6vIjA6KeI5KfvHt3DAnH4V1oLLcq9cOhJ7J6Yr2ktwdKmfERuuM/eztcsfQjOKK/omMboqb2o1xTvxZcj5qrMqcvz59Kc89ffRl4P1Dks/uAaEFpVW3usipY/C/LFG+bgkpg7mb51Ac0sJfBu9Wy2QcSziuyEOlZxA3e46PFLP7Dvqzyr1Pq1Tm723tuW6Olw7onr9XxdiHmAUB8wedBJB4aEYBBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "parsed_output": {
+            "currency": "GBP",
+            "lines": [
+              {
+                "currency": "GBP",
+                "dosage_form": null,
+                "incoterm": "EXW",
+                "inn": null,
+                "lead_time_days": 28,
+                "line_no": 1,
+                "pack_size": "1",
+                "product_text": "PERM 5 %",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 280,
+                      "start": 272
+                    }
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 278,
+                      "start": 277
+                    }
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 280,
+                      "start": 279
+                    }
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 282,
+                      "start": 281
+                    }
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 286,
+                      "start": 283
+                    }
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 295,
+                      "start": 291
+                    }
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 290,
+                      "start": 287
+                    }
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 175,
+                      "start": 172
+                    }
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 308,
+                      "start": 306
+                    }
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 298,
+                      "start": 296
+                    }
+                  }
+                ],
+                "quantity": 500,
+                "shelf_life_months": 30,
+                "strength_unit": "%",
+                "strength_value": "5",
+                "unit_price": "1.37"
+              },
+              {
+                "currency": "GBP",
+                "dosage_form": "injection",
+                "incoterm": "EXW",
+                "inn": "artemether",
+                "lead_time_days": 28,
+                "line_no": 2,
+                "pack_size": "50",
+                "product_text": "artemether 80 mg/ml injection",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 347,
+                      "start": 318
+                    }
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 328,
+                      "start": 318
+                    }
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 331,
+                      "start": 329
+                    }
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 337,
+                      "start": 332
+                    }
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 347,
+                      "start": 338
+                    }
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 350,
+                      "start": 348
+                    }
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": {
+                      "end": 356,
+                      "start": 351
+                    }
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 365,
+                      "start": 361
+                    }
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 360,
+                      "start": 357
+                    }
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 175,
+                      "start": 172
+                    }
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 368,
+                      "start": 366
+                    }
+                  }
+                ],
+                "quantity": 1000,
+                "shelf_life_months": 36,
+                "strength_unit": "mg/ml",
+                "strength_value": "80",
+                "unit_price": "2.84"
+              },
+              {
+                "currency": "GBP",
+                "dosage_form": "capsule",
+                "incoterm": "EXW",
+                "inn": null,
+                "lead_time_days": 60,
+                "line_no": 3,
+                "pack_size": "10",
+                "product_text": "RIBA 200 mg capsule",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 409,
+                      "start": 390
+                    }
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 398,
+                      "start": 395
+                    }
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 401,
+                      "start": 399
+                    }
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 409,
+                      "start": 402
+                    }
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 412,
+                      "start": 410
+                    }
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 416,
+                      "start": 413
+                    }
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 427,
+                      "start": 421
+                    }
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 420,
+                      "start": 417
+                    }
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 175,
+                      "start": 172
+                    }
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 434,
+                      "start": 432
+                    }
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 430,
+                      "start": 428
+                    }
+                  }
+                ],
+                "quantity": 500,
+                "shelf_life_months": 42,
+                "strength_unit": "mg",
+                "strength_value": "200",
+                "unit_price": "0.0239"
+              },
+              {
+                "currency": "GBP",
+                "dosage_form": "injection",
+                "incoterm": "EXW",
+                "inn": null,
+                "lead_time_days": 30,
+                "line_no": 4,
+                "pack_size": "25",
+                "product_text": "TRAS 440 mg injection",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 465,
+                      "start": 444
+                    }
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 452,
+                      "start": 449
+                    }
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 455,
+                      "start": 453
+                    }
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 465,
+                      "start": 456
+                    }
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 468,
+                      "start": 466
+                    }
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": {
+                      "end": 475,
+                      "start": 469
+                    }
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 486,
+                      "start": 480
+                    }
+                  },
+                  {
+                    "field": "currency",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 479,
+                      "start": 476
+                    }
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 175,
+                      "start": 172
+                    }
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 493,
+                      "start": 491
+                    }
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": {
+                      "end": 489,
+                      "start": 487
+                    }
+                  }
+                ],
+                "quantity": 25000,
+                "shelf_life_months": 36,
+                "strength_unit": "mg",
+                "strength_value": "440",
+                "unit_price": "0.4966"
+              }
+            ],
+            "provenance": [
+              {
+                "field": "supplier_ref",
+                "provenance": "verbatim",
+                "span": {
+                  "end": 38,
+                  "start": 14
+                }
+              },
+              {
+                "field": "quote_ref",
+                "provenance": "verbatim",
+                "span": {
+                  "end": 108,
+                  "start": 97
+                }
+              },
+              {
+                "field": "currency",
+                "provenance": "verbatim",
+                "span": {
+                  "end": 157,
+                  "start": 154
+                }
+              }
+            ],
+            "quote_ref": "AIS-26-7791",
+            "supplier_ref": "ANATOLIA ILAC SANAYI AS"
+          },
+          "text": "{\"supplier_ref\":\"ANATOLIA ILAC SANAYI AS\",\"quote_ref\":\"AIS-26-7791\",\"currency\":\"GBP\",\"provenance\":[{\"field\":\"supplier_ref\",\"provenance\":\"verbatim\",\"span\":{\"start\":14,\"end\":38}},{\"field\":\"quote_ref\",\"provenance\":\"verbatim\",\"span\":{\"start\":97,\"end\":108}},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":{\"start\":154,\"end\":157}}],\"lines\":[{\"line_no\":1,\"product_text\":\"PERM 5 %\",\"inn\":null,\"strength_value\":\"5\",\"strength_unit\":\"%\",\"dosage_form\":null,\"pack_size\":\"1\",\"quantity\":500,\"unit_price\":\"1.37\",\"currency\":\"GBP\",\"incoterm\":\"EXW\",\"lead_time_days\":28,\"shelf_life_months\":30,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":{\"start\":272,\"end\":280}},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":{\"start\":277,\"end\":278}},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":{\"start\":279,\"end\":280}},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":{\"start\":281,\"end\":282}},{\"field\":\"quantity\",\"provenance\":\"verbatim\",\"span\":{\"start\":283,\"end\":286}},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":{\"start\":291,\"end\":295}},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":{\"start\":287,\"end\":290}},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":{\"start\":172,\"end\":175}},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":{\"start\":306,\"end\":308}},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":{\"start\":296,\"end\":298}}]},{\"line_no\":2,\"product_text\":\"artemether 80 mg/ml injection\",\"inn\":\"artemether\",\"strength_value\":\"80\",\"strength_unit\":\"mg/ml\",\"dosage_form\":\"injection\",\"pack_size\":\"50\",\"quantity\":1000,\"unit_price\":\"2.84\",\"currency\":\"GBP\",\"incoterm\":\"EXW\",\"lead_time_days\":28,\"shelf_life_months\":36,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":{\"start\":318,\"end\":347}},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":{\"start\":318,\"end\":328}},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":{\"start\":329,\"end\":331}},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":{\"start\":332,\"end\":337}},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":{\"start\":338,\"end\":347}},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":{\"start\":348,\"end\":350}},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":{\"start\":351,\"end\":356}},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":{\"start\":361,\"end\":365}},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":{\"start\":357,\"end\":360}},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":{\"start\":172,\"end\":175}},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":{\"start\":366,\"end\":368}}]},{\"line_no\":3,\"product_text\":\"RIBA 200 mg capsule\",\"inn\":null,\"strength_value\":\"200\",\"strength_unit\":\"mg\",\"dosage_form\":\"capsule\",\"pack_size\":\"10\",\"quantity\":500,\"unit_price\":\"0.0239\",\"currency\":\"GBP\",\"incoterm\":\"EXW\",\"lead_time_days\":60,\"shelf_life_months\":42,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":{\"start\":390,\"end\":409}},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":{\"start\":395,\"end\":398}},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":{\"start\":399,\"end\":401}},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":{\"start\":402,\"end\":409}},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":{\"start\":410,\"end\":412}},{\"field\":\"quantity\",\"provenance\":\"verbatim\",\"span\":{\"start\":413,\"end\":416}},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":{\"start\":421,\"end\":427}},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":{\"start\":417,\"end\":420}},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":{\"start\":172,\"end\":175}},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":{\"start\":432,\"end\":434}},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":{\"start\":428,\"end\":430}}]},{\"line_no\":4,\"product_text\":\"TRAS 440 mg injection\",\"inn\":null,\"strength_value\":\"440\",\"strength_unit\":\"mg\",\"dosage_form\":\"injection\",\"pack_size\":\"25\",\"quantity\":25000,\"unit_price\":\"0.4966\",\"currency\":\"GBP\",\"incoterm\":\"EXW\",\"lead_time_days\":30,\"shelf_life_months\":36,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":{\"start\":444,\"end\":465}},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":{\"start\":449,\"end\":452}},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":{\"start\":453,\"end\":455}},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":{\"start\":456,\"end\":465}},{\"field\":\"pack_size\",\"provenance\":\"verbatim\",\"span\":{\"start\":466,\"end\":468}},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":{\"start\":469,\"end\":475}},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":{\"start\":480,\"end\":486}},{\"field\":\"currency\",\"provenance\":\"verbatim\",\"span\":{\"start\":476,\"end\":479}},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":{\"start\":172,\"end\":175}},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":{\"start\":491,\"end\":493}},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":{\"start\":487,\"end\":489}}]}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011CeC3Yr3KDvcb6LDYRnRm8",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 4123,
+        "output_tokens": 2249,
+        "output_tokens_details": {
+          "thinking_tokens": 52
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "currency": "GBP",
+      "lines": [
+        {
+          "currency": "GBP",
+          "dosage_form": null,
+          "incoterm": "EXW",
+          "inn": null,
+          "lead_time_days": 28,
+          "line_no": 1,
+          "pack_size": "1",
+          "product_text": "PERM 5 %",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": {
+                "end": 280,
+                "start": 272
+              }
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": {
+                "end": 278,
+                "start": 277
+              }
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": {
+                "end": 280,
+                "start": 279
+              }
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": {
+                "end": 282,
+                "start": 281
+              }
+            },
+            {
+              "field": "quantity",
+              "provenance": "verbatim",
+              "span": {
+                "end": 286,
+                "start": 283
+              }
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": {
+                "end": 295,
+                "start": 291
+              }
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": {
+                "end": 290,
+                "start": 287
+              }
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": {
+                "end": 175,
+                "start": 172
+              }
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": {
+                "end": 308,
+                "start": 306
+              }
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": {
+                "end": 298,
+                "start": 296
+              }
+            }
+          ],
+          "quantity": 500,
+          "shelf_life_months": 30,
+          "strength_unit": "%",
+          "strength_value": "5",
+          "unit_price": "1.37"
+        },
+        {
+          "currency": "GBP",
+          "dosage_form": "injection",
+          "incoterm": "EXW",
+          "inn": "artemether",
+          "lead_time_days": 28,
+          "line_no": 2,
+          "pack_size": "50",
+          "product_text": "artemether 80 mg/ml injection",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": {
+                "end": 347,
+                "start": 318
+              }
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": {
+                "end": 328,
+                "start": 318
+              }
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": {
+                "end": 331,
+                "start": 329
+              }
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": {
+                "end": 337,
+                "start": 332
+              }
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": {
+                "end": 347,
+                "start": 338
+              }
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": {
+                "end": 350,
+                "start": 348
+              }
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": {
+                "end": 356,
+                "start": 351
+              }
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": {
+                "end": 365,
+                "start": 361
+              }
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": {
+                "end": 360,
+                "start": 357
+              }
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": {
+                "end": 175,
+                "start": 172
+              }
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": {
+                "end": 368,
+                "start": 366
+              }
+            }
+          ],
+          "quantity": 1000,
+          "shelf_life_months": 36,
+          "strength_unit": "mg/ml",
+          "strength_value": "80",
+          "unit_price": "2.84"
+        },
+        {
+          "currency": "GBP",
+          "dosage_form": "capsule",
+          "incoterm": "EXW",
+          "inn": null,
+          "lead_time_days": 60,
+          "line_no": 3,
+          "pack_size": "10",
+          "product_text": "RIBA 200 mg capsule",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": {
+                "end": 409,
+                "start": 390
+              }
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": {
+                "end": 398,
+                "start": 395
+              }
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": {
+                "end": 401,
+                "start": 399
+              }
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": {
+                "end": 409,
+                "start": 402
+              }
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": {
+                "end": 412,
+                "start": 410
+              }
+            },
+            {
+              "field": "quantity",
+              "provenance": "verbatim",
+              "span": {
+                "end": 416,
+                "start": 413
+              }
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": {
+                "end": 427,
+                "start": 421
+              }
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": {
+                "end": 420,
+                "start": 417
+              }
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": {
+                "end": 175,
+                "start": 172
+              }
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": {
+                "end": 434,
+                "start": 432
+              }
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": {
+                "end": 430,
+                "start": 428
+              }
+            }
+          ],
+          "quantity": 500,
+          "shelf_life_months": 42,
+          "strength_unit": "mg",
+          "strength_value": "200",
+          "unit_price": "0.0239"
+        },
+        {
+          "currency": "GBP",
+          "dosage_form": "injection",
+          "incoterm": "EXW",
+          "inn": null,
+          "lead_time_days": 30,
+          "line_no": 4,
+          "pack_size": "25",
+          "product_text": "TRAS 440 mg injection",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": {
+                "end": 465,
+                "start": 444
+              }
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": {
+                "end": 452,
+                "start": 449
+              }
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": {
+                "end": 455,
+                "start": 453
+              }
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": {
+                "end": 465,
+                "start": 456
+              }
+            },
+            {
+              "field": "pack_size",
+              "provenance": "verbatim",
+              "span": {
+                "end": 468,
+                "start": 466
+              }
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": {
+                "end": 475,
+                "start": 469
+              }
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": {
+                "end": 486,
+                "start": 480
+              }
+            },
+            {
+              "field": "currency",
+              "provenance": "verbatim",
+              "span": {
+                "end": 479,
+                "start": 476
+              }
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": {
+                "end": 175,
+                "start": 172
+              }
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": {
+                "end": 493,
+                "start": 491
+              }
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": {
+                "end": 489,
+                "start": 487
+              }
+            }
+          ],
+          "quantity": 25000,
+          "shelf_life_months": 36,
+          "strength_unit": "mg",
+          "strength_value": "440",
+          "unit_price": "0.4966"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "supplier_ref",
+          "provenance": "verbatim",
+          "span": {
+            "end": 38,
+            "start": 14
+          }
+        },
+        {
+          "field": "quote_ref",
+          "provenance": "verbatim",
+          "span": {
+            "end": 108,
+            "start": 97
+          }
+        },
+        {
+          "field": "currency",
+          "provenance": "verbatim",
+          "span": {
+            "end": 157,
+            "start": 154
+          }
+        }
+      ],
+      "quote_ref": "AIS-26-7791",
+      "supplier_ref": "ANATOLIA ILAC SANAYI AS"
+    }
+  }
+}

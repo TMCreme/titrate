@@ -16,7 +16,9 @@ endif
 .PHONY: help up down test lint typecheck migrate revision seed corpus shell cost \
         extract score score-commit record-extraction record-prose \
         match score-matching record-matching score-risk score-risk-commit \
-        score-consensus record-consensus conversations record-conversations
+        score-consensus record-consensus conversations record-conversations \
+        eval eval-check eval-golden eval-commit golden golden-append \
+        demo demo-commit holdout-dry
 
 help:  ## List targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -207,3 +209,63 @@ ui-corpus:  ## Populate a database with the whole train split so the UI has some
 
 serve:  ## Run the API and the spec §9 review/approvals/metrics/alerts pages on :8000
 	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) -m titrate.main serve --reload
+
+# --- the evaluation harness -------------------------------------------------
+#
+# spec §10.4 / plan.md Prompts 38 and 39. All six targets below are FREE and
+# structurally incapable of billing: run_eval forces LLM__MODE=replay before
+# settings load, asserts the provider SDK was never imported, blocks every
+# socket but the database, and prints the lifetime ledger before and after.
+# `eval-check` is what .github/workflows/eval.yml runs on every push.
+#
+# They need a database migrated to head (`make migrate`). Without one, pass
+# --no-database: the four golden sets still gate, the ten dashboard metrics
+# cannot be produced, and the run says so and names each one it could not make.
+
+eval:  ## Golden sets + the train split end to end, replay only (free)
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) -m eval.run_eval
+
+eval-check:  ## The CI gate: exit 1 on a regression, 2 if it cannot prove it was offline
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) -m eval.run_eval --check
+
+eval-golden:  ## The four golden sets alone, no database and no pipeline (free)
+	$(PY) -m eval.run_eval --golden-only --no-database
+
+# Rewrites eval/baselines/eval.json. Behind a typed-in-full confirmation,
+# refused on a run with regressions, and refused on the holdout split by
+# eval.score_extraction.ensure_committable — one rule in one place.
+eval-commit:  ## Move the eval baseline to what this run measured
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) -m eval.run_eval --commit
+
+# Regenerates eval/golden/**/cases.json from fixtures/quotes/ and the committed
+# conversations. Filters on split == "train" and refuses every holdout record.
+golden:  ## Rebuild the golden sets from the fixtures they are seeded from
+	$(PY) -m eval.golden.build
+
+# Reports the correction-to-golden queue and writes nothing. Add --write to
+# append; the drain is deliberately a deliberate act, so no CI job passes it.
+golden-append:  ## What reviewer corrections are waiting to become regression cases
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) -m eval.append_golden --include-open
+
+# --- the demo ---------------------------------------------------------------
+#
+# spec §14 / plan.md Prompt 40. One seeded world, three narrated threads in
+# virtual time, ~2s, $0.00 — only ReplayLLMClient is ever constructed. Needs
+# `alembic upgrade head` and nothing else; it seeds the catalogue, the price
+# history and the suppliers itself.
+
+demo:  ## The narrated end-to-end demo (free, ~2s, leaves no rows)
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) scripts/demo.py
+
+demo-commit:  ## Same, keeping the rows so `make serve` can show them
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) scripts/demo.py --commit
+
+# --- the holdout ------------------------------------------------------------
+#
+# THE HOLDOUT IS SPENT. It ran once, in Wave 8, for $1.959510, and $0.015445
+# remains of the $10.00 ceiling — less than one extraction call. There is
+# deliberately NO target here that records: the dry run is all that is left, and
+# it dispatches nothing. See docs/HOLDOUT.md for what it measured.
+
+holdout-dry:  ## Project what a holdout recording would cost. Dispatches nothing (free)
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) scripts/record_holdout.py --dry-run

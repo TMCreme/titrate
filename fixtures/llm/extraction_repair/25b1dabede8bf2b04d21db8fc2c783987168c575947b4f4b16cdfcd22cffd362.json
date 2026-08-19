@@ -1,0 +1,656 @@
+{
+  "hash": "25b1dabede8bf2b04d21db8fc2c783987168c575947b4f4b16cdfcd22cffd362",
+  "request": {
+    "effort": "medium",
+    "method": "structured",
+    "model_id": "claude-opus-5",
+    "purpose": "extraction_repair",
+    "schema_name": "RawExtraction",
+    "system": "You are correcting a structured extraction of a supplier quotation that failed validation.\n\nYou are given the source document, the extraction that was produced from it, and the specific problems found in that extraction. Return a corrected extraction of the whole document.\n\nFix only what the problems name, plus anything you can see is wrong by reading the document. Every rule from a first-pass extraction still holds, and the strongest one holds hardest here: a field the document does not state stays null. Do not resolve a problem by inventing the missing value — if a line has a price and the document names no currency anywhere, the currency is null and the line stays as it is. It is better to return the same value again with an honest provenance than to satisfy a check with a value that was never on the page.\n\nProvenance rules are unchanged: verbatim for values on the page as reported, normalised for values the page states in different words, inferred for anything you worked out.",
+    "user": "[source: email]\nFrom: Anatolia Ilac Sanayi AS <ihracat@anatolia-ilac.example>\nTo: Axmed Procurement <procurement@axmed.example>\nSubject: Quotation AIS-26-1148\nDate: Fri, 16 Jan 2026 02:00:00 +0000\n--- BEGIN DOCUMENT ---\nAnatolia Ilac Sanayi AS\nTurkiye\nihracat@anatolia-ilac.example\n\n16 January 2026\n\nAxmed Procurement\nprocurement@axmed.example\n\nDear Sir or Madam,\n\nThank you for your interest in our pharmaceutical products. We are pleased to\nsubmit the following quotation for your consideration.\n\nQuotation Reference: AIS-26-1148\n\nCALC/CAR 500 mg tablet, pack of 30 units. Quantity required: 7,500 packs.\nUnit price 0.6711. Shelf life 42 months. Lead time 28 days.\n\nsalbutamol sulfate 100 mcg/dose inhaler, pack of 6 units. Quantity required:\n600 packs. Unit price 0.5177. Shelf life 36 months. Lead time 120 days.\n\nONDA/HYD 4 mg tablet, pack of 10 units. Quantity required: 500 packs. Unit\nprice 0.0179. Shelf life 24 months. Lead time 75 days.\n\nfurosemyde 10 mg/ml injection, pack of 25 units. Quantity required: 500\npacks. Unit price 12.14. Shelf life 60 months. Lead time 28 days.\n\nAll prices are quoted EXW.\n\nWe look forward to receiving your purchase order at your earliest convenience.\n\nBest regards,\n\nAnatolia Ilac Sanayi AS\nExport Sales Department\n--- END DOCUMENT ---\nExtract this quotation.\n\n--- BEGIN REJECTED EXTRACTION ---\n{\n  \"currency\": null,\n  \"lines\": [\n    {\n      \"currency\": null,\n      \"dosage_form\": \"tablet\",\n      \"incoterm\": \"EXW\",\n      \"inn\": null,\n      \"lead_time_days\": 28,\n      \"line_no\": null,\n      \"pack_size\": \"30\",\n      \"product_text\": \"CALC/CAR 500 mg tablet, pack of 30 units\",\n      \"provenance\": [\n        {\n          \"field\": \"product_text\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"strength_value\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"strength_unit\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"dosage_form\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"pack_size\",\n          \"provenance\": \"normalised\",\n          \"span\": null\n        },\n        {\n          \"field\": \"quantity\",\n          \"provenance\": \"normalised\",\n          \"span\": null\n        },\n        {\n          \"field\": \"unit_price\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"incoterm\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"lead_time_days\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"shelf_life_months\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        }\n      ],\n      \"quantity\": 7500,\n      \"shelf_life_months\": 42,\n      \"strength_unit\": \"mg\",\n      \"strength_value\": \"500\",\n      \"unit_price\": \"0.6711\"\n    },\n    {\n      \"currency\": null,\n      \"dosage_form\": \"inhaler\",\n      \"incoterm\": \"EXW\",\n      \"inn\": \"salbutamol sulfate\",\n      \"lead_time_days\": 120,\n      \"line_no\": null,\n      \"pack_size\": \"6\",\n      \"product_text\": \"salbutamol sulfate 100 mcg/dose inhaler, pack of 6 units\",\n      \"provenance\": [\n        {\n          \"field\": \"product_text\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"inn\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"strength_value\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"strength_unit\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"dosage_form\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"pack_size\",\n          \"provenance\": \"normalised\",\n          \"span\": null\n        },\n        {\n          \"field\": \"quantity\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"unit_price\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"incoterm\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"lead_time_days\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"shelf_life_months\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        }\n      ],\n      \"quantity\": 600,\n      \"shelf_life_months\": 36,\n      \"strength_unit\": \"mcg/dose\",\n      \"strength_value\": \"100\",\n      \"unit_price\": \"0.5177\"\n    },\n    {\n      \"currency\": null,\n      \"dosage_form\": \"tablet\",\n      \"incoterm\": \"EXW\",\n      \"inn\": null,\n      \"lead_time_days\": 75,\n      \"line_no\": null,\n      \"pack_size\": \"10\",\n      \"product_text\": \"ONDA/HYD 4 mg tablet, pack of 10 units\",\n      \"provenance\": [\n        {\n          \"field\": \"product_text\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"strength_value\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"strength_unit\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"dosage_form\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"pack_size\",\n          \"provenance\": \"normalised\",\n          \"span\": null\n        },\n        {\n          \"field\": \"quantity\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"unit_price\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"incoterm\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"lead_time_days\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"shelf_life_months\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        }\n      ],\n      \"quantity\": 500,\n      \"shelf_life_months\": 24,\n      \"strength_unit\": \"mg\",\n      \"strength_value\": \"4\",\n      \"unit_price\": \"0.0179\"\n    },\n    {\n      \"currency\": null,\n      \"dosage_form\": \"injection\",\n      \"incoterm\": \"EXW\",\n      \"inn\": \"furosemyde\",\n      \"lead_time_days\": 28,\n      \"line_no\": null,\n      \"pack_size\": \"25\",\n      \"product_text\": \"furosemyde 10 mg/ml injection, pack of 25 units\",\n      \"provenance\": [\n        {\n          \"field\": \"product_text\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"inn\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"strength_value\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"strength_unit\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"dosage_form\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"pack_size\",\n          \"provenance\": \"normalised\",\n          \"span\": null\n        },\n        {\n          \"field\": \"quantity\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"unit_price\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"incoterm\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"lead_time_days\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        },\n        {\n          \"field\": \"shelf_life_months\",\n          \"provenance\": \"verbatim\",\n          \"span\": null\n        }\n      ],\n      \"quantity\": 500,\n      \"shelf_life_months\": 60,\n      \"strength_unit\": \"mg/ml\",\n      \"strength_value\": \"10\",\n      \"unit_price\": \"12.14\"\n    }\n  ],\n  \"provenance\": [\n    {\n      \"field\": \"supplier_ref\",\n      \"provenance\": \"verbatim\",\n      \"span\": null\n    },\n    {\n      \"field\": \"quote_ref\",\n      \"provenance\": \"verbatim\",\n      \"span\": null\n    }\n  ],\n  \"quote_ref\": \"AIS-26-1148\",\n  \"supplier_ref\": \"Anatolia Ilac Sanayi AS\"\n}\n--- END REJECTED EXTRACTION ---\n\nProblems found in that extraction:\n- lines[0]: unit_price is 0.6711 but no currency is stated on the line or on the document, so the price has no unit\n- lines[1]: unit_price is 0.5177 but no currency is stated on the line or on the document, so the price has no unit\n- lines[2]: unit_price is 0.0179 but no currency is stated on the line or on the document, so the price has no unit\n- lines[3]: unit_price is 12.1400 but no currency is stated on the line or on the document, so the price has no unit\n\nReturn a corrected extraction of the whole document."
+  },
+  "response": {
+    "call": {
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "completion_tokens": 1779,
+      "cost_usd": "0.077745",
+      "latency_ms": 16242,
+      "model_id": "claude-opus-5",
+      "prompt_tokens": 6654,
+      "purpose": "extraction_repair"
+    },
+    "raw": {
+      "container": null,
+      "content": [
+        {
+          "signature": "CAIS8wIKhwEIEBgCKkATMghTam4wFrqelK2q+gYTB8AG9k/vnOPxmbcyt7b43h7EjG7snaEk/WlITiycczTWXrNXozYbzzH0Yv8NTnF2Mg1jbGF1ZGUtb3B1cy01OAFCCHRoaW5raW5nWiRhY2Q3MjY4YS01ZGJhLTRmYjgtYTAzYS01MWY1NDYzYjU2NGYSDCE6vblGenCyzITvwxoMS3DRd5GcFq/NSqBmIjA5BSNK0bRViUfnowPgC3b6mfJ+jR82j7kEiTLTjXmfvee2TrwVvEQ3lqpW8H46oCAqmAGhG8NwA8Lpx15YNG+IEuc27xP1jd3AJHM3MCqUNQxRgIMCxSiiyWOEfs0m7IwDDmDj5tcc2oNIrFT+9aNOxQMmeug8wxl9gggK5ne7SnAQlziUpvf5T66Jb1HeMlnUxNausSLKUc+7jIMYxX92yPuh2Z8/5zpsrEpIcFEACt2e49Rh6wviZBPL0EIfiFAFhexj0+pO/SGftRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "parsed_output": {
+            "currency": null,
+            "lines": [
+              {
+                "currency": null,
+                "dosage_form": "tablet",
+                "incoterm": "EXW",
+                "inn": null,
+                "lead_time_days": 28,
+                "line_no": null,
+                "pack_size": "30",
+                "product_text": "CALC/CAR 500 mg tablet, pack of 30 units",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 7500,
+                "shelf_life_months": 42,
+                "strength_unit": "mg",
+                "strength_value": "500",
+                "unit_price": "0.6711"
+              },
+              {
+                "currency": null,
+                "dosage_form": "inhaler",
+                "incoterm": "EXW",
+                "inn": "salbutamol sulfate",
+                "lead_time_days": 120,
+                "line_no": null,
+                "pack_size": "6",
+                "product_text": "salbutamol sulfate 100 mcg/dose inhaler, pack of 6 units",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 600,
+                "shelf_life_months": 36,
+                "strength_unit": "mcg/dose",
+                "strength_value": "100",
+                "unit_price": "0.5177"
+              },
+              {
+                "currency": null,
+                "dosage_form": "tablet",
+                "incoterm": "EXW",
+                "inn": null,
+                "lead_time_days": 75,
+                "line_no": null,
+                "pack_size": "10",
+                "product_text": "ONDA/HYD 4 mg tablet, pack of 10 units",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 500,
+                "shelf_life_months": 24,
+                "strength_unit": "mg",
+                "strength_value": "4",
+                "unit_price": "0.0179"
+              },
+              {
+                "currency": null,
+                "dosage_form": "injection",
+                "incoterm": "EXW",
+                "inn": "furosemyde",
+                "lead_time_days": 28,
+                "line_no": null,
+                "pack_size": "25",
+                "product_text": "furosemyde 10 mg/ml injection, pack of 25 units",
+                "provenance": [
+                  {
+                    "field": "product_text",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "inn",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_value",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "strength_unit",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "dosage_form",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "pack_size",
+                    "provenance": "normalised",
+                    "span": null
+                  },
+                  {
+                    "field": "quantity",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "unit_price",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "incoterm",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "lead_time_days",
+                    "provenance": "verbatim",
+                    "span": null
+                  },
+                  {
+                    "field": "shelf_life_months",
+                    "provenance": "verbatim",
+                    "span": null
+                  }
+                ],
+                "quantity": 500,
+                "shelf_life_months": 60,
+                "strength_unit": "mg/ml",
+                "strength_value": "10",
+                "unit_price": "12.14"
+              }
+            ],
+            "provenance": [
+              {
+                "field": "supplier_ref",
+                "provenance": "verbatim",
+                "span": null
+              },
+              {
+                "field": "quote_ref",
+                "provenance": "verbatim",
+                "span": null
+              }
+            ],
+            "quote_ref": "AIS-26-1148",
+            "supplier_ref": "Anatolia Ilac Sanayi AS"
+          },
+          "text": "{\"supplier_ref\":\"Anatolia Ilac Sanayi AS\",\"quote_ref\":\"AIS-26-1148\",\"currency\":null,\"provenance\":[{\"field\":\"supplier_ref\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"quote_ref\",\"provenance\":\"verbatim\",\"span\":null}],\"lines\":[{\"line_no\":null,\"product_text\":\"CALC/CAR 500 mg tablet, pack of 30 units\",\"inn\":null,\"strength_value\":\"500\",\"strength_unit\":\"mg\",\"dosage_form\":\"tablet\",\"pack_size\":\"30\",\"quantity\":7500,\"unit_price\":\"0.6711\",\"currency\":null,\"incoterm\":\"EXW\",\"lead_time_days\":28,\"shelf_life_months\":42,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":null,\"product_text\":\"salbutamol sulfate 100 mcg/dose inhaler, pack of 6 units\",\"inn\":\"salbutamol sulfate\",\"strength_value\":\"100\",\"strength_unit\":\"mcg/dose\",\"dosage_form\":\"inhaler\",\"pack_size\":\"6\",\"quantity\":600,\"unit_price\":\"0.5177\",\"currency\":null,\"incoterm\":\"EXW\",\"lead_time_days\":120,\"shelf_life_months\":36,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":null,\"product_text\":\"ONDA/HYD 4 mg tablet, pack of 10 units\",\"inn\":null,\"strength_value\":\"4\",\"strength_unit\":\"mg\",\"dosage_form\":\"tablet\",\"pack_size\":\"10\",\"quantity\":500,\"unit_price\":\"0.0179\",\"currency\":null,\"incoterm\":\"EXW\",\"lead_time_days\":75,\"shelf_life_months\":24,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]},{\"line_no\":null,\"product_text\":\"furosemyde 10 mg/ml injection, pack of 25 units\",\"inn\":\"furosemyde\",\"strength_value\":\"10\",\"strength_unit\":\"mg/ml\",\"dosage_form\":\"injection\",\"pack_size\":\"25\",\"quantity\":500,\"unit_price\":\"12.14\",\"currency\":null,\"incoterm\":\"EXW\",\"lead_time_days\":28,\"shelf_life_months\":60,\"provenance\":[{\"field\":\"product_text\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"inn\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_value\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"strength_unit\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"dosage_form\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"pack_size\",\"provenance\":\"normalised\",\"span\":null},{\"field\":\"quantity\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"unit_price\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"incoterm\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"lead_time_days\",\"provenance\":\"verbatim\",\"span\":null},{\"field\":\"shelf_life_months\",\"provenance\":\"verbatim\",\"span\":null}]}]}",
+          "type": "text"
+        }
+      ],
+      "id": "msg_011CeC3WRxAj2tXMUzuSsn8B",
+      "model": "claude-opus-5",
+      "role": "assistant",
+      "stop_details": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 6654,
+        "output_tokens": 1779,
+        "output_tokens_details": {
+          "thinking_tokens": 46
+        },
+        "server_tool_use": null,
+        "service_tier": "standard"
+      }
+    },
+    "value": {
+      "currency": null,
+      "lines": [
+        {
+          "currency": null,
+          "dosage_form": "tablet",
+          "incoterm": "EXW",
+          "inn": null,
+          "lead_time_days": 28,
+          "line_no": null,
+          "pack_size": "30",
+          "product_text": "CALC/CAR 500 mg tablet, pack of 30 units",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 7500,
+          "shelf_life_months": 42,
+          "strength_unit": "mg",
+          "strength_value": "500",
+          "unit_price": "0.6711"
+        },
+        {
+          "currency": null,
+          "dosage_form": "inhaler",
+          "incoterm": "EXW",
+          "inn": "salbutamol sulfate",
+          "lead_time_days": 120,
+          "line_no": null,
+          "pack_size": "6",
+          "product_text": "salbutamol sulfate 100 mcg/dose inhaler, pack of 6 units",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 600,
+          "shelf_life_months": 36,
+          "strength_unit": "mcg/dose",
+          "strength_value": "100",
+          "unit_price": "0.5177"
+        },
+        {
+          "currency": null,
+          "dosage_form": "tablet",
+          "incoterm": "EXW",
+          "inn": null,
+          "lead_time_days": 75,
+          "line_no": null,
+          "pack_size": "10",
+          "product_text": "ONDA/HYD 4 mg tablet, pack of 10 units",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 500,
+          "shelf_life_months": 24,
+          "strength_unit": "mg",
+          "strength_value": "4",
+          "unit_price": "0.0179"
+        },
+        {
+          "currency": null,
+          "dosage_form": "injection",
+          "incoterm": "EXW",
+          "inn": "furosemyde",
+          "lead_time_days": 28,
+          "line_no": null,
+          "pack_size": "25",
+          "product_text": "furosemyde 10 mg/ml injection, pack of 25 units",
+          "provenance": [
+            {
+              "field": "product_text",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "inn",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_value",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "strength_unit",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "dosage_form",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "pack_size",
+              "provenance": "normalised",
+              "span": null
+            },
+            {
+              "field": "quantity",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "unit_price",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "incoterm",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "lead_time_days",
+              "provenance": "verbatim",
+              "span": null
+            },
+            {
+              "field": "shelf_life_months",
+              "provenance": "verbatim",
+              "span": null
+            }
+          ],
+          "quantity": 500,
+          "shelf_life_months": 60,
+          "strength_unit": "mg/ml",
+          "strength_value": "10",
+          "unit_price": "12.14"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "supplier_ref",
+          "provenance": "verbatim",
+          "span": null
+        },
+        {
+          "field": "quote_ref",
+          "provenance": "verbatim",
+          "span": null
+        }
+      ],
+      "quote_ref": "AIS-26-1148",
+      "supplier_ref": "Anatolia Ilac Sanayi AS"
+    }
+  }
+}

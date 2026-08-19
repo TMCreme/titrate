@@ -76,7 +76,7 @@ no reviewer decision is ever recorded without the sentence that justifies it.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation
@@ -134,6 +134,7 @@ from titrate.telemetry.events import (
 
 __all__ = [
     "CARRIED_RULE_CODES",
+    "GOLDEN_APPEND_HOOK",
     "REVIEWER_CONFIDENCE",
     "TIER_FLOOR",
     "URLENCODED",
@@ -144,6 +145,13 @@ __all__ = [
 ]
 
 router = APIRouter(tags=["review"])
+
+#: plan.md Prompt 39 item 2. Set by a caller that wants the correction-to-golden
+#: drain to run in-process; ``None`` otherwise, because the durable queue IS the
+#: ``correction`` table and ``python -m eval.append_golden --write`` is what
+#: reads it. Never import ``eval`` from this module: it is not part of the
+#: distribution, and layer 6 importing the harness would invert the dependency.
+GOLDEN_APPEND_HOOK: Callable[[Session, UUID], None] | None = None
 
 #: What a field a person read out of the source document and typed in is worth.
 #: Above every provenance score in spec §7.3, and deliberately so — see the
@@ -1017,6 +1025,18 @@ async def correct(
         at=now,
     )
     session.commit()
+
+    # plan.md Prompt 39 item 2 / spec §9.3 step 5. The correction is durable
+    # and, if the loop re-entered, the task is RESOLVED — which is the whole of
+    # the queue's ready condition (eval/append_golden.py). The append itself
+    # happens out of process: a web handler must not write to a committed file.
+    # This hook is the eager trigger and is optional by construction; its
+    # absence is not an error. The RESOLVED guard is deliberately duplicated
+    # here even though drain() enforces it — a hook that fired on a PENDING task
+    # would be a caller with a reason to disagree, and this is the site where
+    # the guard is legible.
+    if GOLDEN_APPEND_HOOK is not None and task.status == ReviewStatus.RESOLVED.value:
+        GOLDEN_APPEND_HOOK(session, task.id)
 
     return _result(
         request,

@@ -88,7 +88,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT / "src") not in sys.path:  # run straight from a checkout
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from sqlalchemy import Table, create_engine, func, inspect, select  # noqa: E402
+from sqlalchemy import create_engine, func, select  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
 from titrate.domain.agent_run_model import AgentRun  # noqa: E402
@@ -463,24 +463,12 @@ def load_split(split: str) -> tuple[dict[str, Any], ...]:
     return tuple(sorted(quotes, key=lambda quote: str(quote["path"])))
 
 
-def ensure_task_tables(session: Session) -> bool:
-    """Create ``approval_task``/``review_task`` if migration 0007 has not landed yet.
-
-    **A stand-in, and it is reported as one.** ``domain/task_models.py`` declares
-    both tables and AGENT_CONTRACT §6 forbids a build agent authoring the
-    migration, so between the two waves the models exist and the schema does
-    not. Creating them here rather than skipping the run means the end-to-end
-    result is available now; ``True`` is returned when it had to act, and the
-    caller prints it, because a schema this script invented is not a schema the
-    project has.
-    """
-    bind = session.get_bind()
-    inspector = inspect(bind)
-    tables = [cast(Table, ApprovalTask.__table__), cast(Table, ReviewTask.__table__)]
-    missing = [table for table in tables if not inspector.has_table(table.name)]
-    for table in missing:
-        table.create(bind=bind, checkfirst=True)
-    return bool(missing)
+# ``ensure_task_tables`` lived here until Wave 8. It created
+# ``approval_task``/``review_task`` out of band when migration 0007 was still
+# owed, and it was harmful once 0007 landed: a database it had touched carried
+# the tables without the alembic revision, and ``alembic upgrade head`` then
+# failed on ``DuplicateTable``. The schema is Alembic's, and only Alembic's —
+# run ``alembic upgrade head`` before this script.
 
 
 def build_client(settings: Settings, *, replay_only: bool, max_spend: Decimal) -> CorpusClient:
@@ -649,8 +637,14 @@ async def run_corpus(
             )
         except ReplayMissError as error:
             session.rollback()
-            run.skipped.append((path, f"no extraction fixture: {error}"))
-            print(f"{path:<22} SKIPPED (no extraction fixture)", file=out, flush=True)
+            # The purpose comes off the error rather than being assumed to be
+            # extraction. A quotation whose tier-4 adjudication was never
+            # recorded raises here too, and labelling that "no extraction
+            # fixture" sent a Wave 8 reader looking for a file that was never
+            # missing.
+            purpose = getattr(error, "purpose", None) or "unknown"
+            run.skipped.append((path, f"no {purpose} fixture: {error}"))
+            print(f"{path:<22} SKIPPED (no {purpose} fixture)", file=out, flush=True)
             continue
         except SupplierNotIdentified as error:
             session.rollback()
@@ -988,13 +982,6 @@ async def run(argv: Sequence[str] | None = None, *, stdout: TextIO | None = None
         bind=connection, join_transaction_mode="create_savepoint", expire_on_commit=False
     )
     try:
-        if ensure_task_tables(session):
-            print(
-                "[run_corpus] approval_task/review_task were missing and have been created "
-                "from domain/task_models.py. Alembic migration 0007 is still owed — see the "
-                "wave report's HANDOFF.",
-                file=sys.stderr,
-            )
         before = BudgetLedger().spent_by_purpose()
         result = await run_corpus(
             session,

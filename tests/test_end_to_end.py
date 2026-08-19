@@ -45,7 +45,7 @@ from types import ModuleType
 from typing import Any, cast
 
 import pytest
-from sqlalchemy import Engine, Table, select
+from sqlalchemy import Engine, Table, inspect, select
 from sqlalchemy.orm import Session
 
 from titrate.domain.agent_run_model import AgentRun, AgentRunState
@@ -168,34 +168,30 @@ def _as_pass(run: tuple[Any, Any]) -> Pass:
 
 @pytest.fixture(scope="module")
 def task_tables(db_engine: Engine) -> None:
-    """Create ``approval_task``/``review_task`` **once, committed**, before any test opens one.
+    """Assert ``approval_task``/``review_task`` are in the migrated schema. It issues no DDL.
 
-    This is the fix for a self-deadlock, and the mechanism is worth stating
-    because the obvious version of this file hangs forever rather than failing.
+    This fixture used to *create* both tables, because ``domain/task_models.py``
+    declared them a wave before migration 0007 existed. That stopgap is gone and
+    the reason it is gone is worth keeping: creating them here issued
+    ``CREATE TABLE`` on a connection a module-scoped fixture then held open, and
+    a later test's ``db_session`` — a **different** connection — blocked forever
+    on the first transaction's ``transactionid`` lock. pytest is
+    single-threaded, so the holder could not reach its rollback until the
+    blocked test returned, and the blocked test could not return until the
+    holder rolled back. No ``lock_timeout`` is set: the suite hung with no
+    output and no failing test.
 
-    ``domain/task_models.py`` declares both tables and Alembic migration 0007 is
-    still owed (AGENT_CONTRACT §6 forbids a build agent authoring it), so
-    between the two waves something has to create them. Doing that with
-    ``runner.ensure_task_tables(session)`` *inside a test's transaction* — which
-    is what this module used to do in three places — issues
-    ``CREATE TABLE approval_task`` on a connection that then stays open. The
-    module-scoped ``corpus`` fixture holds exactly such a transaction for the
-    life of the module, so when a later test's ``db_session`` (a **different**
-    connection) reaches its own ``CREATE TABLE``, PostgreSQL blocks it on the
-    first transaction's ``transactionid`` lock. pytest is single-threaded, so
-    the holder cannot reach its rollback until the blocked test returns, and the
-    blocked test cannot return until the holder rolls back. No timeout is set,
-    so it waits forever: the suite hangs with no output and no failing test.
-
-    Committing the DDL up front removes the lock before any test transaction
-    exists, and every ``ensure_task_tables`` call downstream becomes the
-    ``has_table`` no-op it was always meant to be. The tables outlive the module
-    — ``_reset_schema`` drops them at the next session — while the *rows* every
-    test writes are still rolled back by the ordinary fixtures.
+    Now that 0007 has landed there is nothing to create, and this asserts rather
+    than creates — a schema this file invented is not a schema the project has,
+    and the difference must fail loudly if the migration is ever lost.
     """
-    with db_engine.begin() as connection:
-        for model in (ApprovalTask, ReviewTask):
-            cast("Table", model.__table__).create(bind=connection, checkfirst=True)
+    inspector = inspect(db_engine)
+    for model in (ApprovalTask, ReviewTask):
+        name = cast("Table", model.__table__).name
+        assert inspector.has_table(name), (
+            f"{name} is missing from the migrated schema; run `alembic upgrade head`. "
+            "This fixture no longer creates it — see migration 0007."
+        )
 
 
 @pytest.fixture(scope="module")
@@ -591,19 +587,24 @@ class TestWhatTheIntegrationSurfaced:
         assert run.next_wake_virtual is None
 
 
-def test_no_test_transaction_issues_ddl_for_the_task_tables(
+def test_the_corpus_runner_creates_no_schema_of_its_own(
     db_session: Session, task_tables: None
 ) -> None:
-    """The deadlock guard. It fails fast where the bug it replaces hung forever.
+    """The deadlock guard, and now also the out-of-band-DDL guard.
 
-    ``ensure_task_tables`` must find both tables already there and issue no
-    ``CREATE TABLE``. If it ever returns ``True`` inside a test transaction,
-    that transaction is holding DDL locks that the next connection's identical
-    ``CREATE TABLE`` will block on, with no ``lock_timeout`` to end the wait —
-    the failure mode is a silent hang, so it is asserted here rather than
-    discovered by a suite that never finishes.
+    ``scripts/run_corpus.py`` carried an ``ensure_task_tables`` stopgap until
+    Wave 8. Two things went wrong with it and both are asserted against here.
+    Inside a test transaction it issued ``CREATE TABLE`` on a connection that
+    stayed open, and the next connection's identical DDL blocked on it with no
+    ``lock_timeout`` — a silent hang rather than a failure. And in a real
+    database it created tables that migration 0007 then could not, leaving
+    ``alembic upgrade head`` failing on ``DuplicateTable`` for ever.
+
+    The schema is Alembic's. This asserts the runner defines no way to make one.
     """
-    assert runner.ensure_task_tables(db_session) is False
+    assert not hasattr(runner, "ensure_task_tables")
+    assert inspect(db_session.get_bind()).has_table("approval_task")
+    assert inspect(db_session.get_bind()).has_table("review_task")
 
 
 def test_the_corpus_client_cannot_reach_a_provider(module_settings: Settings) -> None:

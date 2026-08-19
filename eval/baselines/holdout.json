@@ -1,0 +1,1794 @@
+{
+  "note": "THIS IS A RECORD OF A ONE-TIME MEASUREMENT, NOT A GATE. plan.md L1 spends the holdout once, before any tuning. Nothing may be tuned against these numbers and no CI check reads this file: eval/run_eval.py gates against eval/baselines/eval.json, which is measured over the train split. eval.score_extraction.ensure_committable still refuses --commit on the holdout, and this file was not written through it.",
+  "split": "holdout",
+  "run": {
+    "command": "python scripts/record_holdout.py --split holdout",
+    "llm_mode": "record",
+    "model": "claude-opus-5",
+    "effort": "low",
+    "quotes_in_split": 30,
+    "quotes_extracted": 26,
+    "quotes_not_extracted": [
+      "holdout/quote_096.txt",
+      "holdout/quote_034.pdf",
+      "holdout/quote_013.txt",
+      "holdout/quote_043.pdf"
+    ],
+    "reason_not_extracted": "the recording budget ran out. The ceiling is $10.00 and $1.974955 remained; the 30 holdout quotes projected $2.001170 of extraction because the holdout carries 4.00 lines per quote against the train split's 3.57. Quotes were dispatched most-expensive-first so a shortfall would cost the fewest lines.",
+    "truth_lines_in_split": 120,
+    "truth_lines_extracted": 116
+  },
+  "cost": {
+    "ledger_before_usd": "8.025045",
+    "ledger_after_usd": "9.984555",
+    "run_usd": "1.959510",
+    "extraction_usd": "1.881765",
+    "extraction_repair_usd": "0.077745",
+    "adjudication_usd": "0",
+    "adjudication_note": "tier 4 was never asked on this split: it did not fit the budget. The 40 lines the cheap tiers left unresolved are reported as unresolved-at-tier-4, not as tier NONE, because no model was ever consulted about them.",
+    "cost_per_quote_usd": "0.075366",
+    "ceiling_usd": "10.00",
+    "ceiling_headroom_left_usd": "0.015445"
+  },
+  "coverage_per_quote": [
+    {
+      "quote_id": "66f7a2ce-3a36-5f9a-836f-003467336c73",
+      "path": "holdout/quote_009.txt",
+      "truth_lines": 6,
+      "extracted": true,
+      "predicted_cost_usd": "0.088985",
+      "actual_cost_usd": "0.088355",
+      "prompt_tokens": 4541,
+      "completion_tokens": 2626,
+      "latency_ms": 25122,
+      "fixture": "23dfeb68c9474c6c08aca604d067b9da9b947fc7837de8eccc489dae3a619ebc.json"
+    },
+    {
+      "quote_id": "99f459d8-7c85-5119-9d52-21f79c5895d4",
+      "path": "holdout/quote_045.txt",
+      "truth_lines": 6,
+      "extracted": true,
+      "predicted_cost_usd": "0.088420",
+      "actual_cost_usd": "0.088515",
+      "prompt_tokens": 4453,
+      "completion_tokens": 2650,
+      "latency_ms": 22563,
+      "fixture": "bea15210bc8ec43f638439ae1af003ac1c1141c7d952fa9cd25e4660e662f58e.json"
+    },
+    {
+      "quote_id": "40ad9aec-fb98-502a-88ef-1c03139b744c",
+      "path": "holdout/quote_020.txt",
+      "truth_lines": 6,
+      "extracted": true,
+      "predicted_cost_usd": "0.088400",
+      "actual_cost_usd": "0.091715",
+      "prompt_tokens": 4598,
+      "completion_tokens": 2749,
+      "latency_ms": 23884,
+      "fixture": "cee9a1dd7532c49528c5103566b8bfccffdc1ffc21bafcbababe246f59c2178e.json"
+    },
+    {
+      "quote_id": "d12589d4-e24f-5ee5-8cd2-582007e22b78",
+      "path": "holdout/quote_028.pdf",
+      "truth_lines": 6,
+      "extracted": true,
+      "predicted_cost_usd": "0.088250",
+      "actual_cost_usd": "0.092180",
+      "prompt_tokens": 4526,
+      "completion_tokens": 2782,
+      "latency_ms": 24002,
+      "fixture": "735d225e32931503e334113f44290632efecd4f67a719a80821b7b73166b0d83.json"
+    },
+    {
+      "quote_id": "86b652d6-8864-5519-abeb-616c708d7bfb",
+      "path": "holdout/quote_118.txt",
+      "truth_lines": 6,
+      "extracted": true,
+      "predicted_cost_usd": "0.088250",
+      "actual_cost_usd": "0.090535",
+      "prompt_tokens": 4542,
+      "completion_tokens": 2713,
+      "latency_ms": 24102,
+      "fixture": "3561361f0a4f3037bb29813dec3a3e758d4905e629bdfe6d85b2ca809b50fce6.json"
+    },
+    {
+      "quote_id": "01280b15-289d-5cdf-9b4a-ce19bcf98298",
+      "path": "holdout/quote_001.txt",
+      "truth_lines": 6,
+      "extracted": true,
+      "predicted_cost_usd": "0.088135",
+      "actual_cost_usd": "0.089995",
+      "prompt_tokens": 4504,
+      "completion_tokens": 2699,
+      "latency_ms": 23912,
+      "fixture": "0b3b81e778285229bcd2d390cb31e38b03b28989a6f0fe81cbcf3ed941bef4d9.json"
+    },
+    {
+      "quote_id": "5126d4e2-2947-537c-bc2b-74645b7f8492",
+      "path": "holdout/quote_083.txt",
+      "truth_lines": 6,
+      "extracted": true,
+      "predicted_cost_usd": "0.087960",
+      "actual_cost_usd": "0.090330",
+      "prompt_tokens": 4516,
+      "completion_tokens": 2710,
+      "latency_ms": 23521,
+      "fixture": "ce71fb18b7692784f0e8cf5307bd3b974ba219f97254c0fe4d636a04b4fd4d68.json"
+    },
+    {
+      "quote_id": "b8cd5fbe-715b-51e2-9760-04ccefd412b7",
+      "path": "holdout/quote_116.pdf",
+      "truth_lines": 6,
+      "extracted": true,
+      "predicted_cost_usd": "0.087860",
+      "actual_cost_usd": "0.090065",
+      "prompt_tokens": 4503,
+      "completion_tokens": 2702,
+      "latency_ms": 24675,
+      "fixture": "c3095cab244ecc782acd26ab3dfd020c0b9cccf68f39c997dba0be89379aee60.json"
+    },
+    {
+      "quote_id": "5a013366-f3d7-5ff3-8373-330ec9f76bb3",
+      "path": "holdout/quote_084.pdf",
+      "truth_lines": 6,
+      "extracted": true,
+      "predicted_cost_usd": "0.087495",
+      "actual_cost_usd": "0.084475",
+      "prompt_tokens": 4340,
+      "completion_tokens": 2511,
+      "latency_ms": 21587,
+      "fixture": "de34a3c15f2724369fa6de5714b8e47c79566bf68a367fbcd7ee9d1e435863fc.json"
+    },
+    {
+      "quote_id": "c7524873-5f06-5b22-a16f-7abedfa12fbc",
+      "path": "holdout/quote_075.pdf",
+      "truth_lines": 6,
+      "extracted": true,
+      "predicted_cost_usd": "0.086740",
+      "actual_cost_usd": "0.083830",
+      "prompt_tokens": 4241,
+      "completion_tokens": 2505,
+      "latency_ms": 21698,
+      "fixture": "ffcdbc5ddba817af68c2ee6c66363c33d1c818423e2e37ac46adb346e7146183.json"
+    },
+    {
+      "quote_id": "2270adf3-32f7-5acd-bc3b-915279330f27",
+      "path": "holdout/quote_058.pdf",
+      "truth_lines": 5,
+      "extracted": true,
+      "predicted_cost_usd": "0.077555",
+      "actual_cost_usd": "0.079675",
+      "prompt_tokens": 4455,
+      "completion_tokens": 2296,
+      "latency_ms": 20615,
+      "fixture": "2ed3a20cce80c70f7b1aec9ce2fd6968f8c744fd8373b96807c4a440cce0f0cd.json"
+    },
+    {
+      "quote_id": "7a95c08d-03bc-541b-b414-e033a0f2c4a3",
+      "path": "holdout/quote_038.pdf",
+      "truth_lines": 5,
+      "extracted": true,
+      "predicted_cost_usd": "0.077300",
+      "actual_cost_usd": "0.075235",
+      "prompt_tokens": 4447,
+      "completion_tokens": 2120,
+      "latency_ms": 19997,
+      "fixture": "fb6554efbf74aaf018d9bf0e823b9e932bf62c68635479bddb19df66c6dcccd6.json"
+    },
+    {
+      "quote_id": "027e0952-c8ec-5243-bb7d-9427744ffa39",
+      "path": "holdout/quote_036.pdf",
+      "truth_lines": 5,
+      "extracted": true,
+      "predicted_cost_usd": "0.077165",
+      "actual_cost_usd": "0.075950",
+      "prompt_tokens": 4360,
+      "completion_tokens": 2166,
+      "latency_ms": 19638,
+      "fixture": "308c70f8acd10e44846506d13ec1aad2a74da0eb71269149c497592af43952f1.json"
+    },
+    {
+      "quote_id": "a8d36315-64a3-58cd-9fee-4fef612829e1",
+      "path": "holdout/quote_059.txt",
+      "truth_lines": 4,
+      "extracted": true,
+      "predicted_cost_usd": "0.067050",
+      "actual_cost_usd": "0.065010",
+      "prompt_tokens": 4442,
+      "completion_tokens": 1712,
+      "latency_ms": 17772,
+      "fixture": "80e26a749818ab43b580da2d1d8af1ca08e4a557c21c93991e3e02ab4ce9ed1c.json"
+    },
+    {
+      "quote_id": "a7fa8219-7a67-5675-ac85-6a3baaa675cd",
+      "path": "holdout/quote_048.pdf",
+      "truth_lines": 4,
+      "extracted": true,
+      "predicted_cost_usd": "0.066880",
+      "actual_cost_usd": "0.065970",
+      "prompt_tokens": 4339,
+      "completion_tokens": 1771,
+      "latency_ms": 16278,
+      "fixture": "711877c85ad6512e84574e4352bcc265a86f11c42c43dcc2ef99014d4e941bc5.json"
+    },
+    {
+      "quote_id": "40eaf273-6d10-529f-9f0e-17f7c20fc0aa",
+      "path": "holdout/quote_103.txt",
+      "truth_lines": 4,
+      "extracted": true,
+      "predicted_cost_usd": "0.066720",
+      "actual_cost_usd": "0.064965",
+      "prompt_tokens": 4328,
+      "completion_tokens": 1733,
+      "latency_ms": 15871,
+      "fixture": "3ab5869b1959c3c5235cede4d38a0b09aa03caafb453ea8a47d124816ac00ba8.json"
+    },
+    {
+      "quote_id": "7ebb5d3c-f9f1-5491-864c-5bea9a7ff65c",
+      "path": "holdout/quote_039.pdf",
+      "truth_lines": 4,
+      "extracted": true,
+      "predicted_cost_usd": "0.065920",
+      "actual_cost_usd": "0.065945",
+      "prompt_tokens": 4169,
+      "completion_tokens": 1804,
+      "latency_ms": 16558,
+      "fixture": "82ff4d47b139cc40fc268e66d194054b9ba9e86e7a582cef4a9c5dec6aa3e6c8.json"
+    },
+    {
+      "quote_id": "5f47e499-db46-50b5-8ee4-4145e312e54f",
+      "path": "holdout/quote_012.pdf",
+      "truth_lines": 4,
+      "extracted": true,
+      "predicted_cost_usd": "0.065525",
+      "actual_cost_usd": "0.076840",
+      "prompt_tokens": 4123,
+      "completion_tokens": 2249,
+      "latency_ms": 19946,
+      "fixture": "e0ee00b1af88a9d404b4894fad3560c6fce5285923dbc89eec79d23343c809df.json"
+    },
+    {
+      "quote_id": "4c7a481e-844a-5a89-8903-b80809e878e5",
+      "path": "holdout/quote_078.txt",
+      "truth_lines": 3,
+      "extracted": true,
+      "predicted_cost_usd": "0.056230",
+      "actual_cost_usd": "0.053785",
+      "prompt_tokens": 4217,
+      "completion_tokens": 1308,
+      "latency_ms": 12793,
+      "fixture": "888c695f4eafa396f1315c1aadb05d5353d8f81adaca551fe8fcc05721c5936d.json"
+    },
+    {
+      "quote_id": "d7ceef37-3ba3-5a16-baee-842adc48ef3c",
+      "path": "holdout/quote_047.pdf",
+      "truth_lines": 3,
+      "extracted": true,
+      "predicted_cost_usd": "0.056000",
+      "actual_cost_usd": "0.055280",
+      "prompt_tokens": 4281,
+      "completion_tokens": 1355,
+      "latency_ms": 13365,
+      "fixture": "c4f54126d8f03555a69f99e1ca3af660b080dbec0f5787debd792ae17c895cb7.json"
+    },
+    {
+      "quote_id": "d455ad90-d699-566d-b41f-dbcad93a734d",
+      "path": "holdout/quote_049.pdf",
+      "truth_lines": 3,
+      "extracted": true,
+      "predicted_cost_usd": "0.055980",
+      "actual_cost_usd": "0.055840",
+      "prompt_tokens": 4273,
+      "completion_tokens": 1379,
+      "latency_ms": 13314,
+      "fixture": "0defb93a0839d706ccbe4bf8c74629024af93f8b998c5826109e95d989fd8388.json"
+    },
+    {
+      "quote_id": "c2941c37-37be-560c-8aea-bdb351adf3e9",
+      "path": "holdout/quote_076.pdf",
+      "truth_lines": 3,
+      "extracted": true,
+      "predicted_cost_usd": "0.055930",
+      "actual_cost_usd": "0.064580",
+      "prompt_tokens": 4226,
+      "completion_tokens": 1738,
+      "latency_ms": 18881,
+      "fixture": "bc68f032915fefdac8367b886ad7f2b3bc28ed7bb108c3384384125cca67583c.json"
+    },
+    {
+      "quote_id": "8348a00b-2d11-503c-94ea-9a7029680720",
+      "path": "holdout/quote_114.pdf",
+      "truth_lines": 3,
+      "extracted": true,
+      "predicted_cost_usd": "0.055445",
+      "actual_cost_usd": "0.054760",
+      "prompt_tokens": 4157,
+      "completion_tokens": 1359,
+      "latency_ms": 13971,
+      "fixture": "bc64bb3a13c4ba2e36a1137d10c01febe41c79cf5ef44a4f4a592ca903075743.json"
+    },
+    {
+      "quote_id": "88466d57-1d38-5927-85c7-217277a90626",
+      "path": "holdout/quote_002.pdf",
+      "truth_lines": 2,
+      "extracted": true,
+      "predicted_cost_usd": "0.045645",
+      "actual_cost_usd": "0.046415",
+      "prompt_tokens": 4233,
+      "completion_tokens": 1010,
+      "latency_ms": 10489,
+      "fixture": "57c6b08eec9fd5a56f4d76f24c9dc4d03ce35f8c8b9b252088f09e63ba6750b3.json"
+    },
+    {
+      "quote_id": "6f30db57-81f5-56ae-b3f6-14fb6b999399",
+      "path": "holdout/quote_040.pdf",
+      "truth_lines": 2,
+      "extracted": true,
+      "predicted_cost_usd": "0.045520",
+      "actual_cost_usd": "0.046650",
+      "prompt_tokens": 4165,
+      "completion_tokens": 1033,
+      "latency_ms": 14211,
+      "fixture": "a75cea7d26c3c27020fd6f4eb19d8a1af0d89b59ede6a18c0b92e83ae094a80c.json"
+    },
+    {
+      "quote_id": "c3eeb1ba-6094-5a92-b536-39673fdd97af",
+      "path": "holdout/quote_086.pdf",
+      "truth_lines": 2,
+      "extracted": true,
+      "predicted_cost_usd": "0.044970",
+      "actual_cost_usd": "0.044870",
+      "prompt_tokens": 4119,
+      "completion_tokens": 971,
+      "latency_ms": 10095,
+      "fixture": "291c600d5e14885a9c3eeddddeacaa62ba670e29d5dafd98689492123350d9c7.json"
+    },
+    {
+      "quote_id": "13c9e152-1636-5117-93bc-ba123cd54fdf",
+      "path": "holdout/quote_096.txt",
+      "truth_lines": 1,
+      "extracted": false,
+      "predicted_cost_usd": "0.036125",
+      "actual_cost_usd": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "latency_ms": null,
+      "fixture": null
+    },
+    {
+      "quote_id": "a5114f08-7f25-5a74-9b83-a1b2e69da704",
+      "path": "holdout/quote_034.pdf",
+      "truth_lines": 1,
+      "extracted": false,
+      "predicted_cost_usd": "0.035000",
+      "actual_cost_usd": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "latency_ms": null,
+      "fixture": null
+    },
+    {
+      "quote_id": "48cad054-3fc5-5d28-9e9b-b46e2e4c1ee2",
+      "path": "holdout/quote_013.txt",
+      "truth_lines": 1,
+      "extracted": false,
+      "predicted_cost_usd": "0.034985",
+      "actual_cost_usd": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "latency_ms": null,
+      "fixture": null
+    },
+    {
+      "quote_id": "3363c855-df6e-5f36-91b3-440f2e17b9a7",
+      "path": "holdout/quote_043.pdf",
+      "truth_lines": 1,
+      "extracted": false,
+      "predicted_cost_usd": "0.034730",
+      "actual_cost_usd": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "latency_ms": null,
+      "fixture": null
+    }
+  ],
+  "extraction": {
+    "split": "holdout",
+    "quotes": 26,
+    "min_similarity": 0.75,
+    "numeric_tolerance": "0.001",
+    "overall": {
+      "precision": 0.9229041916167665,
+      "recall": 0.8915401301518439,
+      "f1": 0.906951084957705,
+      "hallucination_rate": 0.0,
+      "correct_values": 1233,
+      "predicted_values": 1336,
+      "truth_values": 1383,
+      "hallucinated_values": 0,
+      "truth_null_values": 9,
+      "truth_lines": 116,
+      "predicted_lines": 116,
+      "aligned_lines": 116,
+      "spurious_lines": 0,
+      "missed_lines": 0,
+      "line_precision": 1.0,
+      "line_recall": 1.0
+    },
+    "fields": [
+      {
+        "field": "product_text",
+        "truth_present": 116,
+        "truth_null": 0,
+        "exact": 60,
+        "wrong": 56,
+        "missed": 0,
+        "hallucinated": 0,
+        "exact_match_rate": 0.5172413793103449,
+        "miss_rate": 0.0,
+        "hallucination_rate": null
+      },
+      {
+        "field": "inn",
+        "truth_present": 115,
+        "truth_null": 1,
+        "exact": 22,
+        "wrong": 46,
+        "missed": 47,
+        "hallucinated": 0,
+        "exact_match_rate": 0.19130434782608696,
+        "miss_rate": 0.40869565217391307,
+        "hallucination_rate": 0.0
+      },
+      {
+        "field": "strength_value",
+        "truth_present": 115,
+        "truth_null": 1,
+        "exact": 115,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "exact_match_rate": 1.0,
+        "miss_rate": 0.0,
+        "hallucination_rate": 0.0
+      },
+      {
+        "field": "strength_unit",
+        "truth_present": 115,
+        "truth_null": 1,
+        "exact": 115,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "exact_match_rate": 1.0,
+        "miss_rate": 0.0,
+        "hallucination_rate": 0.0
+      },
+      {
+        "field": "dosage_form",
+        "truth_present": 114,
+        "truth_null": 2,
+        "exact": 114,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "exact_match_rate": 1.0,
+        "miss_rate": 0.0,
+        "hallucination_rate": 0.0
+      },
+      {
+        "field": "pack_size",
+        "truth_present": 116,
+        "truth_null": 0,
+        "exact": 116,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "exact_match_rate": 1.0,
+        "miss_rate": 0.0,
+        "hallucination_rate": null
+      },
+      {
+        "field": "quantity",
+        "truth_present": 116,
+        "truth_null": 0,
+        "exact": 116,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "exact_match_rate": 1.0,
+        "miss_rate": 0.0,
+        "hallucination_rate": null
+      },
+      {
+        "field": "unit_price",
+        "truth_present": 116,
+        "truth_null": 0,
+        "exact": 116,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "exact_match_rate": 1.0,
+        "miss_rate": 0.0,
+        "hallucination_rate": null
+      },
+      {
+        "field": "currency",
+        "truth_present": 112,
+        "truth_null": 4,
+        "exact": 112,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "exact_match_rate": 1.0,
+        "miss_rate": 0.0,
+        "hallucination_rate": 0.0
+      },
+      {
+        "field": "incoterm",
+        "truth_present": 116,
+        "truth_null": 0,
+        "exact": 116,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "exact_match_rate": 1.0,
+        "miss_rate": 0.0,
+        "hallucination_rate": null
+      },
+      {
+        "field": "lead_time_days",
+        "truth_present": 116,
+        "truth_null": 0,
+        "exact": 115,
+        "wrong": 1,
+        "missed": 0,
+        "hallucinated": 0,
+        "exact_match_rate": 0.9913793103448276,
+        "miss_rate": 0.0,
+        "hallucination_rate": null
+      },
+      {
+        "field": "shelf_life_months",
+        "truth_present": 116,
+        "truth_null": 0,
+        "exact": 116,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "exact_match_rate": 1.0,
+        "miss_rate": 0.0,
+        "hallucination_rate": null
+      }
+    ],
+    "per_quote": [
+      {
+        "quote_id": "01280b15-289d-5cdf-9b4a-ce19bcf98298",
+        "precision": 0.8571428571428571,
+        "recall": 0.8333333333333334,
+        "f1": 0.8450704225352113,
+        "hallucination_rate": null,
+        "correct_values": 60,
+        "predicted_values": 70,
+        "truth_values": 72,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 6,
+        "predicted_lines": 6,
+        "aligned_lines": 6,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "88466d57-1d38-5927-85c7-217277a90626",
+        "precision": 0.9583333333333334,
+        "recall": 0.9583333333333334,
+        "f1": 0.9583333333333334,
+        "hallucination_rate": null,
+        "correct_values": 23,
+        "predicted_values": 24,
+        "truth_values": 24,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 2,
+        "predicted_lines": 2,
+        "aligned_lines": 2,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "66f7a2ce-3a36-5f9a-836f-003467336c73",
+        "precision": 0.9857142857142858,
+        "recall": 0.9583333333333334,
+        "f1": 0.971830985915493,
+        "hallucination_rate": null,
+        "correct_values": 69,
+        "predicted_values": 70,
+        "truth_values": 72,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 6,
+        "predicted_lines": 6,
+        "aligned_lines": 6,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "5f47e499-db46-50b5-8ee4-4145e312e54f",
+        "precision": 0.9090909090909091,
+        "recall": 0.851063829787234,
+        "f1": 0.8791208791208791,
+        "hallucination_rate": 0.0,
+        "correct_values": 40,
+        "predicted_values": 44,
+        "truth_values": 47,
+        "hallucinated_values": 0,
+        "truth_null_values": 1,
+        "truth_lines": 4,
+        "predicted_lines": 4,
+        "aligned_lines": 4,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "40ad9aec-fb98-502a-88ef-1c03139b744c",
+        "precision": 0.8472222222222222,
+        "recall": 0.8472222222222222,
+        "f1": 0.8472222222222222,
+        "hallucination_rate": null,
+        "correct_values": 61,
+        "predicted_values": 72,
+        "truth_values": 72,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 6,
+        "predicted_lines": 6,
+        "aligned_lines": 6,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "d12589d4-e24f-5ee5-8cd2-582007e22b78",
+        "precision": 0.8611111111111112,
+        "recall": 0.8611111111111112,
+        "f1": 0.8611111111111112,
+        "hallucination_rate": null,
+        "correct_values": 62,
+        "predicted_values": 72,
+        "truth_values": 72,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 6,
+        "predicted_lines": 6,
+        "aligned_lines": 6,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "027e0952-c8ec-5243-bb7d-9427744ffa39",
+        "precision": 0.9649122807017544,
+        "recall": 0.9649122807017544,
+        "f1": 0.9649122807017544,
+        "hallucination_rate": 0.0,
+        "correct_values": 55,
+        "predicted_values": 57,
+        "truth_values": 57,
+        "hallucinated_values": 0,
+        "truth_null_values": 3,
+        "truth_lines": 5,
+        "predicted_lines": 5,
+        "aligned_lines": 5,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "7a95c08d-03bc-541b-b414-e033a0f2c4a3",
+        "precision": 0.9818181818181818,
+        "recall": 0.9,
+        "f1": 0.9391304347826087,
+        "hallucination_rate": null,
+        "correct_values": 54,
+        "predicted_values": 55,
+        "truth_values": 60,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 5,
+        "predicted_lines": 5,
+        "aligned_lines": 5,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "7ebb5d3c-f9f1-5491-864c-5bea9a7ff65c",
+        "precision": 0.9574468085106383,
+        "recall": 0.9375,
+        "f1": 0.9473684210526315,
+        "hallucination_rate": null,
+        "correct_values": 45,
+        "predicted_values": 47,
+        "truth_values": 48,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 4,
+        "predicted_lines": 4,
+        "aligned_lines": 4,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "6f30db57-81f5-56ae-b3f6-14fb6b999399",
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "hallucination_rate": null,
+        "correct_values": 21,
+        "predicted_values": 24,
+        "truth_values": 24,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 2,
+        "predicted_lines": 2,
+        "aligned_lines": 2,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "99f459d8-7c85-5119-9d52-21f79c5895d4",
+        "precision": 0.971830985915493,
+        "recall": 0.9583333333333334,
+        "f1": 0.965034965034965,
+        "hallucination_rate": null,
+        "correct_values": 69,
+        "predicted_values": 71,
+        "truth_values": 72,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 6,
+        "predicted_lines": 6,
+        "aligned_lines": 6,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "d7ceef37-3ba3-5a16-baee-842adc48ef3c",
+        "precision": 0.9705882352941176,
+        "recall": 0.9166666666666666,
+        "f1": 0.9428571428571428,
+        "hallucination_rate": null,
+        "correct_values": 33,
+        "predicted_values": 34,
+        "truth_values": 36,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 3,
+        "predicted_lines": 3,
+        "aligned_lines": 3,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "a7fa8219-7a67-5675-ac85-6a3baaa675cd",
+        "precision": 0.9565217391304348,
+        "recall": 0.9166666666666666,
+        "f1": 0.9361702127659574,
+        "hallucination_rate": null,
+        "correct_values": 44,
+        "predicted_values": 46,
+        "truth_values": 48,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 4,
+        "predicted_lines": 4,
+        "aligned_lines": 4,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "d455ad90-d699-566d-b41f-dbcad93a734d",
+        "precision": 0.9714285714285714,
+        "recall": 0.9444444444444444,
+        "f1": 0.9577464788732395,
+        "hallucination_rate": null,
+        "correct_values": 34,
+        "predicted_values": 35,
+        "truth_values": 36,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 3,
+        "predicted_lines": 3,
+        "aligned_lines": 3,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "2270adf3-32f7-5acd-bc3b-915279330f27",
+        "precision": 0.864406779661017,
+        "recall": 0.85,
+        "f1": 0.8571428571428572,
+        "hallucination_rate": null,
+        "correct_values": 51,
+        "predicted_values": 59,
+        "truth_values": 60,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 5,
+        "predicted_lines": 5,
+        "aligned_lines": 5,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "a8d36315-64a3-58cd-9fee-4fef612829e1",
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "hallucination_rate": null,
+        "correct_values": 44,
+        "predicted_values": 44,
+        "truth_values": 48,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 4,
+        "predicted_lines": 4,
+        "aligned_lines": 4,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "c7524873-5f06-5b22-a16f-7abedfa12fbc",
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "hallucination_rate": null,
+        "correct_values": 66,
+        "predicted_values": 66,
+        "truth_values": 72,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 6,
+        "predicted_lines": 6,
+        "aligned_lines": 6,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "c2941c37-37be-560c-8aea-bdb351adf3e9",
+        "precision": 0.9117647058823529,
+        "recall": 0.8611111111111112,
+        "f1": 0.8857142857142858,
+        "hallucination_rate": null,
+        "correct_values": 31,
+        "predicted_values": 34,
+        "truth_values": 36,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 3,
+        "predicted_lines": 3,
+        "aligned_lines": 3,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "4c7a481e-844a-5a89-8903-b80809e878e5",
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "hallucination_rate": null,
+        "correct_values": 33,
+        "predicted_values": 33,
+        "truth_values": 36,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 3,
+        "predicted_lines": 3,
+        "aligned_lines": 3,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "5126d4e2-2947-537c-bc2b-74645b7f8492",
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.8333333333333334,
+        "hallucination_rate": null,
+        "correct_values": 60,
+        "predicted_values": 72,
+        "truth_values": 72,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 6,
+        "predicted_lines": 6,
+        "aligned_lines": 6,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "5a013366-f3d7-5ff3-8373-330ec9f76bb3",
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "hallucination_rate": null,
+        "correct_values": 66,
+        "predicted_values": 66,
+        "truth_values": 72,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 6,
+        "predicted_lines": 6,
+        "aligned_lines": 6,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "c3eeb1ba-6094-5a92-b536-39673fdd97af",
+        "precision": 0.9130434782608695,
+        "recall": 0.875,
+        "f1": 0.8936170212765957,
+        "hallucination_rate": null,
+        "correct_values": 21,
+        "predicted_values": 23,
+        "truth_values": 24,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 2,
+        "predicted_lines": 2,
+        "aligned_lines": 2,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "40eaf273-6d10-529f-9f0e-17f7c20fc0aa",
+        "precision": 0.8571428571428571,
+        "recall": 0.8181818181818182,
+        "f1": 0.8372093023255814,
+        "hallucination_rate": 0.0,
+        "correct_values": 36,
+        "predicted_values": 42,
+        "truth_values": 44,
+        "hallucinated_values": 0,
+        "truth_null_values": 4,
+        "truth_lines": 4,
+        "predicted_lines": 4,
+        "aligned_lines": 4,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "8348a00b-2d11-503c-94ea-9a7029680720",
+        "precision": 0.9705882352941176,
+        "recall": 0.9428571428571428,
+        "f1": 0.9565217391304348,
+        "hallucination_rate": 0.0,
+        "correct_values": 33,
+        "predicted_values": 34,
+        "truth_values": 35,
+        "hallucinated_values": 0,
+        "truth_null_values": 1,
+        "truth_lines": 3,
+        "predicted_lines": 3,
+        "aligned_lines": 3,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "b8cd5fbe-715b-51e2-9760-04ccefd412b7",
+        "precision": 0.8732394366197183,
+        "recall": 0.8611111111111112,
+        "f1": 0.8671328671328671,
+        "hallucination_rate": null,
+        "correct_values": 62,
+        "predicted_values": 71,
+        "truth_values": 72,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 6,
+        "predicted_lines": 6,
+        "aligned_lines": 6,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      },
+      {
+        "quote_id": "86b652d6-8864-5519-abeb-616c708d7bfb",
+        "precision": 0.8450704225352113,
+        "recall": 0.8333333333333334,
+        "f1": 0.8391608391608393,
+        "hallucination_rate": null,
+        "correct_values": 60,
+        "predicted_values": 71,
+        "truth_values": 72,
+        "hallucinated_values": 0,
+        "truth_null_values": 0,
+        "truth_lines": 6,
+        "predicted_lines": 6,
+        "aligned_lines": 6,
+        "spurious_lines": 0,
+        "missed_lines": 0,
+        "line_precision": 1.0,
+        "line_recall": 1.0
+      }
+    ]
+  },
+  "matching_tiers_1_to_3": {
+    "split": "holdout",
+    "quotes": 26,
+    "lines": 116,
+    "distribution": [
+      {
+        "tier": "exact",
+        "lines": 74,
+        "share": 0.6379310344827587,
+        "scored": 74,
+        "correct": 74,
+        "accuracy": 1.0,
+        "unaligned": 0
+      },
+      {
+        "tier": "fuzzy",
+        "lines": 1,
+        "share": 0.008620689655172414,
+        "scored": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "unaligned": 0
+      },
+      {
+        "tier": "embedding",
+        "lines": 1,
+        "share": 0.008620689655172414,
+        "scored": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "unaligned": 0
+      },
+      {
+        "tier": "llm",
+        "lines": 0,
+        "share": 0.0,
+        "scored": 0,
+        "correct": 0,
+        "accuracy": null,
+        "unaligned": 0
+      },
+      {
+        "tier": "none",
+        "lines": 40,
+        "share": 0.3448275862068966,
+        "scored": 40,
+        "correct": 1,
+        "accuracy": 0.025,
+        "unaligned": 0
+      }
+    ],
+    "accuracy": {
+      "scored_lines": 116,
+      "correct_lines": 76,
+      "accuracy": 0.6551724137931034,
+      "unaligned_lines": 0
+    },
+    "economics": {
+      "model_free_lines": 75,
+      "model_free_share": 0.646551724137931,
+      "lines_with_a_model_call": 0,
+      "model_calls": 0,
+      "model_calls_per_quote": 0.0,
+      "cost_usd": "0",
+      "cost_per_quote_usd": "0.000000",
+      "by_purpose": []
+    },
+    "latency_ms": {
+      "note": "cascade wall clock per line, excluding the provider round trip (the model call is replayed from a fixture)",
+      "p50": 1,
+      "p95": 8,
+      "max": 10
+    },
+    "model_latency_ms": {
+      "note": "provider latency as recorded at call time, per model call",
+      "calls": 0,
+      "p50": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "per_quote": [
+      {
+        "quote_id": "01280b15-289d-5cdf-9b4a-ce19bcf98298",
+        "lines": 6,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 4,
+          "none": 2
+        }
+      },
+      {
+        "quote_id": "88466d57-1d38-5927-85c7-217277a90626",
+        "lines": 2,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 2
+        }
+      },
+      {
+        "quote_id": "66f7a2ce-3a36-5f9a-836f-003467336c73",
+        "lines": 6,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 5,
+          "none": 1
+        }
+      },
+      {
+        "quote_id": "5f47e499-db46-50b5-8ee4-4145e312e54f",
+        "lines": 4,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 1,
+          "none": 3
+        }
+      },
+      {
+        "quote_id": "40ad9aec-fb98-502a-88ef-1c03139b744c",
+        "lines": 6,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 4,
+          "none": 2
+        }
+      },
+      {
+        "quote_id": "d12589d4-e24f-5ee5-8cd2-582007e22b78",
+        "lines": 6,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 5,
+          "none": 1
+        }
+      },
+      {
+        "quote_id": "027e0952-c8ec-5243-bb7d-9427744ffa39",
+        "lines": 5,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 4,
+          "fuzzy": 1
+        }
+      },
+      {
+        "quote_id": "7a95c08d-03bc-541b-b414-e033a0f2c4a3",
+        "lines": 5,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 2,
+          "embedding": 1,
+          "none": 2
+        }
+      },
+      {
+        "quote_id": "7ebb5d3c-f9f1-5491-864c-5bea9a7ff65c",
+        "lines": 4,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 3,
+          "none": 1
+        }
+      },
+      {
+        "quote_id": "6f30db57-81f5-56ae-b3f6-14fb6b999399",
+        "lines": 2,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 2
+        }
+      },
+      {
+        "quote_id": "99f459d8-7c85-5119-9d52-21f79c5895d4",
+        "lines": 6,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 5,
+          "none": 1
+        }
+      },
+      {
+        "quote_id": "d7ceef37-3ba3-5a16-baee-842adc48ef3c",
+        "lines": 3,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 1,
+          "none": 2
+        }
+      },
+      {
+        "quote_id": "a7fa8219-7a67-5675-ac85-6a3baaa675cd",
+        "lines": 4,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 2,
+          "none": 2
+        }
+      },
+      {
+        "quote_id": "d455ad90-d699-566d-b41f-dbcad93a734d",
+        "lines": 3,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 3
+        }
+      },
+      {
+        "quote_id": "2270adf3-32f7-5acd-bc3b-915279330f27",
+        "lines": 5,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 4,
+          "none": 1
+        }
+      },
+      {
+        "quote_id": "a8d36315-64a3-58cd-9fee-4fef612829e1",
+        "lines": 4,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 1,
+          "none": 3
+        }
+      },
+      {
+        "quote_id": "c7524873-5f06-5b22-a16f-7abedfa12fbc",
+        "lines": 6,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 3,
+          "none": 3
+        }
+      },
+      {
+        "quote_id": "c2941c37-37be-560c-8aea-bdb351adf3e9",
+        "lines": 3,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 1,
+          "none": 2
+        }
+      },
+      {
+        "quote_id": "4c7a481e-844a-5a89-8903-b80809e878e5",
+        "lines": 3,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 2,
+          "none": 1
+        }
+      },
+      {
+        "quote_id": "5126d4e2-2947-537c-bc2b-74645b7f8492",
+        "lines": 6,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 2,
+          "none": 4
+        }
+      },
+      {
+        "quote_id": "5a013366-f3d7-5ff3-8373-330ec9f76bb3",
+        "lines": 6,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 5,
+          "none": 1
+        }
+      },
+      {
+        "quote_id": "c3eeb1ba-6094-5a92-b536-39673fdd97af",
+        "lines": 2,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 1,
+          "none": 1
+        }
+      },
+      {
+        "quote_id": "40eaf273-6d10-529f-9f0e-17f7c20fc0aa",
+        "lines": 4,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 2,
+          "none": 2
+        }
+      },
+      {
+        "quote_id": "8348a00b-2d11-503c-94ea-9a7029680720",
+        "lines": 3,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 1,
+          "none": 2
+        }
+      },
+      {
+        "quote_id": "b8cd5fbe-715b-51e2-9760-04ccefd412b7",
+        "lines": 6,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 5,
+          "none": 1
+        }
+      },
+      {
+        "quote_id": "86b652d6-8864-5519-abeb-616c708d7bfb",
+        "lines": 6,
+        "model_calls": 0,
+        "cost_usd": "0",
+        "tiers": {
+          "exact": 4,
+          "none": 2
+        }
+      }
+    ],
+    "configuration": {
+      "stop_after": "embedding",
+      "fuzzy_threshold": "0.88",
+      "embedding_threshold": "0.82",
+      "ambiguity_delta": "0.03",
+      "embedding_provider": "hashing",
+      "embedding_model_id": "hashing-char-tfidf-v1",
+      "adjudication_model": "claude-opus-5",
+      "adjudication_effort": "low"
+    }
+  },
+  "comparison_with_train": {
+    "note": "the train baselines were measured over 90 quotes / 321 lines with the full four-tier cascade; the holdout numbers below are over the quotes that fitted the budget, with tier 4 never asked.",
+    "overall": [
+      {
+        "metric": "precision",
+        "train": 0.9166892808683853,
+        "holdout": 0.9229041916167665,
+        "delta": 0.006215
+      },
+      {
+        "metric": "recall",
+        "train": 0.8812940255674406,
+        "holdout": 0.8915401301518439,
+        "delta": 0.010246
+      },
+      {
+        "metric": "f1",
+        "train": 0.8986432561851556,
+        "holdout": 0.906951084957705,
+        "delta": 0.008308
+      },
+      {
+        "metric": "hallucination_rate",
+        "train": 0.05263157894736842,
+        "holdout": 0.0,
+        "delta": -0.052632
+      },
+      {
+        "metric": "line_precision",
+        "train": 0.9968847352024922,
+        "holdout": 1.0,
+        "delta": 0.003115
+      },
+      {
+        "metric": "line_recall",
+        "train": 0.9968847352024922,
+        "holdout": 1.0,
+        "delta": 0.003115
+      }
+    ],
+    "per_field_exact_match": [
+      {
+        "field": "product_text",
+        "train_exact_match_rate": 0.471875,
+        "holdout_exact_match_rate": 0.5172413793103449,
+        "delta": 0.045366,
+        "train_miss_rate": 0.0,
+        "holdout_miss_rate": 0.0,
+        "train_hallucinated": 0,
+        "holdout_hallucinated": 0
+      },
+      {
+        "field": "inn",
+        "train_exact_match_rate": 0.13836477987421383,
+        "holdout_exact_match_rate": 0.19130434782608696,
+        "delta": 0.05294,
+        "train_miss_rate": 0.46855345911949686,
+        "holdout_miss_rate": 0.40869565217391307,
+        "train_hallucinated": 1,
+        "holdout_hallucinated": 0
+      },
+      {
+        "field": "strength_value",
+        "train_exact_match_rate": 1.0,
+        "holdout_exact_match_rate": 1.0,
+        "delta": 0.0,
+        "train_miss_rate": 0.0,
+        "holdout_miss_rate": 0.0,
+        "train_hallucinated": 0,
+        "holdout_hallucinated": 0
+      },
+      {
+        "field": "strength_unit",
+        "train_exact_match_rate": 1.0,
+        "holdout_exact_match_rate": 1.0,
+        "delta": 0.0,
+        "train_miss_rate": 0.0,
+        "holdout_miss_rate": 0.0,
+        "train_hallucinated": 0,
+        "holdout_hallucinated": 0
+      },
+      {
+        "field": "dosage_form",
+        "train_exact_match_rate": 1.0,
+        "holdout_exact_match_rate": 1.0,
+        "delta": 0.0,
+        "train_miss_rate": 0.0,
+        "holdout_miss_rate": 0.0,
+        "train_hallucinated": 0,
+        "holdout_hallucinated": 0
+      },
+      {
+        "field": "pack_size",
+        "train_exact_match_rate": 1.0,
+        "holdout_exact_match_rate": 1.0,
+        "delta": 0.0,
+        "train_miss_rate": 0.0,
+        "holdout_miss_rate": 0.0,
+        "train_hallucinated": 0,
+        "holdout_hallucinated": 0
+      },
+      {
+        "field": "quantity",
+        "train_exact_match_rate": 1.0,
+        "holdout_exact_match_rate": 1.0,
+        "delta": 0.0,
+        "train_miss_rate": 0.0,
+        "holdout_miss_rate": 0.0,
+        "train_hallucinated": 0,
+        "holdout_hallucinated": 0
+      },
+      {
+        "field": "unit_price",
+        "train_exact_match_rate": 1.0,
+        "holdout_exact_match_rate": 1.0,
+        "delta": 0.0,
+        "train_miss_rate": 0.0,
+        "holdout_miss_rate": 0.0,
+        "train_hallucinated": 0,
+        "holdout_hallucinated": 0
+      },
+      {
+        "field": "currency",
+        "train_exact_match_rate": 1.0,
+        "holdout_exact_match_rate": 1.0,
+        "delta": 0.0,
+        "train_miss_rate": 0.0,
+        "holdout_miss_rate": 0.0,
+        "train_hallucinated": 0,
+        "holdout_hallucinated": 0
+      },
+      {
+        "field": "incoterm",
+        "train_exact_match_rate": 1.0,
+        "holdout_exact_match_rate": 1.0,
+        "delta": 0.0,
+        "train_miss_rate": 0.0,
+        "holdout_miss_rate": 0.0,
+        "train_hallucinated": 0,
+        "holdout_hallucinated": 0
+      },
+      {
+        "field": "lead_time_days",
+        "train_exact_match_rate": 1.0,
+        "holdout_exact_match_rate": 0.9913793103448276,
+        "delta": -0.008621,
+        "train_miss_rate": 0.0,
+        "holdout_miss_rate": 0.0,
+        "train_hallucinated": 0,
+        "holdout_hallucinated": 0
+      },
+      {
+        "field": "shelf_life_months",
+        "train_exact_match_rate": 1.0,
+        "holdout_exact_match_rate": 1.0,
+        "delta": 0.0,
+        "train_miss_rate": 0.0,
+        "holdout_miss_rate": 0.0,
+        "train_hallucinated": 0,
+        "holdout_hallucinated": 0
+      }
+    ],
+    "cascade_tiers_1_to_3": {
+      "note": "like for like: both splits with the cascade truncated after the embedding tier, which is the only comparison available because tier 4 was never funded on the holdout. Reproduce with `python -m eval.score_matching --split <split> --stop-after embedding`.",
+      "train": {
+        "lines": 321,
+        "distribution": [
+          {
+            "tier": "exact",
+            "lines": 214,
+            "share": 0.6666666666666666,
+            "scored": 213,
+            "correct": 213,
+            "accuracy": 1.0,
+            "unaligned": 1
+          },
+          {
+            "tier": "fuzzy",
+            "lines": 8,
+            "share": 0.024922118380062305,
+            "scored": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "unaligned": 0
+          },
+          {
+            "tier": "embedding",
+            "lines": 1,
+            "share": 0.003115264797507788,
+            "scored": 1,
+            "correct": 1,
+            "accuracy": 1.0,
+            "unaligned": 0
+          },
+          {
+            "tier": "llm",
+            "lines": 0,
+            "share": 0.0,
+            "scored": 0,
+            "correct": 0,
+            "accuracy": null,
+            "unaligned": 0
+          },
+          {
+            "tier": "none",
+            "lines": 98,
+            "share": 0.3052959501557632,
+            "scored": 98,
+            "correct": 2,
+            "accuracy": 0.02040816326530612,
+            "unaligned": 0
+          }
+        ],
+        "accuracy": {
+          "scored_lines": 320,
+          "correct_lines": 224,
+          "accuracy": 0.7,
+          "unaligned_lines": 1
+        },
+        "model_free_share": 0.6915887850467289
+      },
+      "holdout": {
+        "lines": 116,
+        "distribution": [
+          {
+            "tier": "exact",
+            "lines": 74,
+            "share": 0.6379310344827587,
+            "scored": 74,
+            "correct": 74,
+            "accuracy": 1.0,
+            "unaligned": 0
+          },
+          {
+            "tier": "fuzzy",
+            "lines": 1,
+            "share": 0.008620689655172414,
+            "scored": 1,
+            "correct": 1,
+            "accuracy": 1.0,
+            "unaligned": 0
+          },
+          {
+            "tier": "embedding",
+            "lines": 1,
+            "share": 0.008620689655172414,
+            "scored": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "unaligned": 0
+          },
+          {
+            "tier": "llm",
+            "lines": 0,
+            "share": 0.0,
+            "scored": 0,
+            "correct": 0,
+            "accuracy": null,
+            "unaligned": 0
+          },
+          {
+            "tier": "none",
+            "lines": 40,
+            "share": 0.3448275862068966,
+            "scored": 40,
+            "correct": 1,
+            "accuracy": 0.025,
+            "unaligned": 0
+          }
+        ],
+        "accuracy": {
+          "scored_lines": 116,
+          "correct_lines": 76,
+          "accuracy": 0.6551724137931034,
+          "unaligned_lines": 0
+        },
+        "model_free_share": 0.646551724137931
+      }
+    },
+    "tier_by_naming_style": {
+      "note": "tiers 1-3 only, both splits. Rows are how the line named its product, columns are the tier that resolved it; 'none' means the line would have gone to tier 4, which was never asked on the holdout. Abbreviations are the entire tier-4 workload; misspellings resolve at tier 1 because the extractor normalises them before the matcher ever sees them.",
+      "train": {
+        "abbreviation": {
+          "none": 81,
+          "fuzzy": 2
+        },
+        "inn": {
+          "exact": 72,
+          "none": 2
+        },
+        "misspelling": {
+          "exact": 82,
+          "fuzzy": 5
+        },
+        "brand": {
+          "exact": 59,
+          "none": 15,
+          "embedding": 1,
+          "fuzzy": 1
+        },
+        "unaligned": {
+          "exact": 1
+        }
+      },
+      "holdout": {
+        "abbreviation": {
+          "none": 37,
+          "exact": 1,
+          "embedding": 1
+        },
+        "inn": {
+          "exact": 29,
+          "none": 1
+        },
+        "brand": {
+          "exact": 15,
+          "none": 2
+        },
+        "misspelling": {
+          "fuzzy": 1,
+          "exact": 29
+        }
+      }
+    },
+    "train_full_cascade_for_reference": {
+      "note": "the committed train baseline, measured with all four tiers. It is here for context only: the holdout has no four-tier number to compare it to.",
+      "lines": 321,
+      "distribution": [
+        {
+          "tier": "exact",
+          "lines": 214,
+          "share": 0.6666666666666666,
+          "scored": 213,
+          "correct": 213,
+          "accuracy": 1.0,
+          "unaligned": 1
+        },
+        {
+          "tier": "fuzzy",
+          "lines": 8,
+          "share": 0.024922118380062305,
+          "scored": 8,
+          "correct": 8,
+          "accuracy": 1.0,
+          "unaligned": 0
+        },
+        {
+          "tier": "embedding",
+          "lines": 1,
+          "share": 0.003115264797507788,
+          "scored": 1,
+          "correct": 1,
+          "accuracy": 1.0,
+          "unaligned": 0
+        },
+        {
+          "tier": "llm",
+          "lines": 79,
+          "share": 0.24610591900311526,
+          "scored": 79,
+          "correct": 78,
+          "accuracy": 0.9873417721518988,
+          "unaligned": 0
+        },
+        {
+          "tier": "none",
+          "lines": 19,
+          "share": 0.059190031152647975,
+          "scored": 19,
+          "correct": 1,
+          "accuracy": 0.05263157894736842,
+          "unaligned": 0
+        }
+      ],
+      "accuracy": {
+        "scored_lines": 320,
+        "correct_lines": 301,
+        "accuracy": 0.940625,
+        "unaligned_lines": 1
+      }
+    }
+  }
+}

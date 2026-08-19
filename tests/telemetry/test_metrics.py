@@ -1286,8 +1286,26 @@ async def _run_traced(session: Session, path: str, *, settings: Settings) -> UUI
 
 
 @pytest.fixture(scope="module")
+def ledger_before_the_run() -> Decimal:
+    """Lifetime spend as it stood before this module ran anything.
+
+    A *snapshot*, deliberately, and not the absolute total it used to be. This
+    fixture replaced ``assert ledger.spent() == Decimal("8.025045")``, which was
+    a true statement about Wave 7 and became a false one the moment Wave 8's
+    holdout run legitimately moved the ledger to $9.984555. The claim the test
+    is making is "this suite replays and never records" — that is a claim about
+    the *delta*, and pinning an absolute re-arms the same trap after every
+    future recording.
+    """
+    return BudgetLedger(REPO_ROOT / "fixtures" / "llm" / ".ledger.json").spent()
+
+
+@pytest.fixture(scope="module")
 def real_run(
-    db_engine: Engine, settings: Settings, prepared_schema: None
+    db_engine: Engine,
+    settings: Settings,
+    prepared_schema: None,
+    ledger_before_the_run: Decimal,
 ) -> Iterator[tuple[Session, dict[str, UUID]]]:
     """Two quotations, run once on a transaction that is rolled back at the end."""
     connection = db_engine.connect()
@@ -1481,9 +1499,17 @@ class TestTheDashboardOnTheRealRun:
         assert response.status_code == 400
         assert "expected one of" in response.json()["detail"]
 
-    def test_nothing_here_spent_a_penny(self, real_run: tuple[Session, dict[str, UUID]]) -> None:
-        """Replay only. The ledger is the arbiter, and it must not have moved."""
+    def test_nothing_here_spent_a_penny(
+        self,
+        real_run: tuple[Session, dict[str, UUID]],
+        ledger_before_the_run: Decimal,
+    ) -> None:
+        """Replay only. The ledger is the arbiter, and it must not have MOVED.
+
+        The delta, not the total: see ``ledger_before_the_run``.
+        """
         ledger = BudgetLedger(REPO_ROOT / "fixtures" / "llm" / ".ledger.json")
-        assert ledger.spent() == Decimal("8.025045"), (
-            "the ledger moved; this suite replays and must never record"
+        assert ledger.spent() == ledger_before_the_run, (
+            f"the ledger moved by "
+            f"${ledger.spent() - ledger_before_the_run}; this suite replays and must never record"
         )

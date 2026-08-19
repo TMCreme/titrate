@@ -1,0 +1,80 @@
+{
+  "set": "conversations",
+  "version": 1,
+  "split": "train",
+  "seeded_from": "fixtures/conversations/ \u2014 the seven committed recordings, copied in",
+  "note": "Copied rather than referenced, which is the opposite of the extraction set and for the opposite reason: a re-recording rewrites fixtures/conversations/ in place, and a harness that read the same file the system replays could never notice.",
+  "count": 7,
+  "cases": [
+    {
+      "case_id": "contradictory_20260817",
+      "persona": "contradictory",
+      "seed": 20260817,
+      "filename": "contradictory_20260817.json",
+      "rounds": 3,
+      "replies": 3,
+      "silences": 0,
+      "fields_supplied": 11
+    },
+    {
+      "case_id": "cooperative_20260817",
+      "persona": "cooperative",
+      "seed": 20260817,
+      "filename": "cooperative_20260817.json",
+      "rounds": 3,
+      "replies": 3,
+      "silences": 0,
+      "fields_supplied": 11
+    },
+    {
+      "case_id": "evasive_on_price_20260817",
+      "persona": "evasive_on_price",
+      "seed": 20260817,
+      "filename": "evasive_on_price_20260817.json",
+      "rounds": 3,
+      "replies": 3,
+      "silences": 0,
+      "fields_supplied": 7
+    },
+    {
+      "case_id": "misunderstands_20260817",
+      "persona": "misunderstands",
+      "seed": 20260817,
+      "filename": "misunderstands_20260817.json",
+      "rounds": 3,
+      "replies": 3,
+      "silences": 0,
+      "fields_supplied": 4
+    },
+    {
+      "case_id": "partial_20260817",
+      "persona": "partial",
+      "seed": 20260817,
+      "filename": "partial_20260817.json",
+      "rounds": 3,
+      "replies": 3,
+      "silences": 0,
+      "fields_supplied": 4
+    },
+    {
+      "case_id": "silent_20260817",
+      "persona": "silent",
+      "seed": 20260817,
+      "filename": "silent_20260817.json",
+      "rounds": 3,
+      "replies": 0,
+      "silences": 3,
+      "fields_supplied": 0
+    },
+    {
+      "case_id": "verbose_20260817",
+      "persona": "verbose",
+      "seed": 20260817,
+      "filename": "verbose_20260817.json",
+      "rounds": 3,
+      "replies": 3,
+      "silences": 0,
+      "fields_supplied": 11
+    }
+  ]
+}

@@ -168,21 +168,25 @@ Development recording runs against a real key. The ceiling for total lifetime sp
 | **Spent** | **229** | **$6.33** | |
 | **Remaining of $10.00** | | **$3.67** | |
 
-**The extraction estimate was wrong by 2.4×, and the reason is worth recording: `claude-opus-5` runs adaptive thinking when the `thinking` parameter is omitted.** Measured cost is **$0.063/quote** — roughly $0.023 fixed plus $0.0107 per line. Disabling thinking was probed on the same three quotes and rejected: `thinking_tokens == 0` on every adaptive call, so there was nothing to save (0.8% cheaper) and quality was worse.
+**The extraction estimate was wrong by 2.4×, and the cause is output tokens, which scale with LINES — not with quotes.** Wave 3 attributed the miss to `claude-opus-5`'s adaptive thinking; **that was probed on three quotes and disproved** (`thinking_tokens == 0` on every adaptive call; disabling it saved 0.8% and made quality worse). Measured cost is **$0.0174/line on train and $0.0162/line on the holdout** — nearly constant — against $0.062/quote on train and $0.072/quote on the holdout, which is not.
 
-Budget any future per-quote model work at **$0.063**, not at the pre-Wave-3 guesses.
+**Budget any future per-quote model work at $0.0165 PER LINE, not $0.063 per quote.** Wave 8 is the worked example: §3.1 reserved 30 × $0.063 = $1.89 for the holdout, the holdout carries 4.00 lines per quote against train's 3.57, extraction projected $2.001170 against $1.974955 remaining, and the run measured 26 of 30 quotes rather than 30. The denominator cost four quotations.
 
-**What remains must fit $3.67:**
+**FINAL POSITION, end of Wave 8 — the budget is closed. Read `scripts/show_cost.py`, which is the ledger and not this table.**
 
-| Purpose | Est. | Note |
-|---|---:|---|
-| `adjudication` (tier-4 only) | $0.41 | Fires on a minority of lines |
-| `simulation` (~80 replies) | $0.26 | Haiku |
-| `drafting` (~80 drafts) | $0.40 | Moved to Sonnet, from $1.00 on Opus |
-| Wave 8 holdout run (30 quotes) | $1.89 | 30 × $0.063. **Non-negotiable** — it is the one honest measurement the project gets |
-| **Total** | **≈ $2.96** | leaving ≈$0.70 |
+| Purpose | Calls | Actual |
+|---|---:|---:|
+| `extraction` (90 train + 26 holdout + probes) | 124 | **$7.977205** |
+| `adjudication` (tier-4, train only) | 116 | **$0.745005** |
+| `consensus` (20 train quotes) | 20 | **$0.417120** |
+| `generation` (120-quote corpus) | 133 | **$0.401055** |
+| `drafting` (Sonnet) | 64 | **$0.300099** |
+| `extraction_repair` | 2 | **$0.127845** |
+| `simulation` | 17 | **$0.016226** |
+| **Spent** | **476** | **$9.984555** |
+| **Remaining of $10.00** | | **$0.015445** |
 
-`drafting` moved to Sonnet specifically to buy that margin. If a wave needs to spend more, the money comes from `adjudication` (cheaper tier-4 model) or `simulation` — **never** from the holdout run.
+**NOTHING FURTHER CAN BE RECORDED.** One extraction call is $0.062 and $0.015445 remains. The holdout ran once, for $1.959510 against the $1.89 reserved here, and reached 26 of 30 quotes; tier-4 adjudication on the holdout (~$0.273) was never funded and its 40 unresolved lines are reported as unresolved-at-tier-4, never as tier `none`. `drafting` moved to Sonnet to buy the margin that made the holdout affordable at all, and it was still $0.026 short.
 
 Treat fixtures as expensive artefacts: commit them in the same commit as the code that produced them (`plan.md` §Recording discipline) so they are never silently invalidated.
 

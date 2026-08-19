@@ -81,7 +81,7 @@ from titrate.infra.llm.factory import build_llm_client
 from titrate.orchestration.demo_driver import DEFAULT_MAX_ITERATIONS, DemoDriver
 from titrate.orchestration.drafting import ChaseDrafter
 from titrate.orchestration.executor import AgentExecutor, Drafter, RoundOutcome
-from titrate.orchestration.scheduler import Scheduler, SimulatedSupplier
+from titrate.orchestration.scheduler import ChaseSource, Scheduler, SimulatedSupplier
 from titrate.simulation.recording import ConversationSource
 from titrate.simulation.simulator import SupplierSimulator
 
@@ -218,16 +218,26 @@ def build_scheduler(
     settings: Settings,
     executor: AgentExecutor,
     supplier: ConversationSource | None = None,
+    chases: ChaseSource | None = None,
     batch_limit: int | None = None,
 ) -> Scheduler:
     """The sweep, wired to a simulated supplier — WAVE_5_REPORT §7.1 seams 4 and 6.
 
-    ``chases``, ``ingest`` and ``history`` are all the executor: it satisfies
+    ``chases``, ``ingest`` and ``history`` default to the executor: it satisfies
     ``ChaseSource`` (the chase prose lives on ``approval_task``, which is the
     only place we wrote it down), ``ReplyIngestor`` (``ingest_reply`` is spec
     §4.6's merge), and ``thread_for`` reconstructs the correspondence the
     ``contradictory`` persona needs in order to revise a price it can only know
     about from its own earlier turn.
+
+    ``chases`` is a parameter and not a hardcoded ``executor`` because
+    ``dispatch.ApprovedChaseSource`` is the *other* implementation and it is the
+    one that makes spec §4.5's approval step load-bearing: it returns ``None``
+    for a draft nobody approved, so the simulated supplier is never asked.
+    ``scripts/demo.py`` builds a ``Scheduler`` by hand today for want of this
+    parameter. The default is unchanged, deliberately — swapping it invalidates
+    ``fixtures/conversations/``, which is a re-recording decision with a price
+    on it (WAVE_7_REPORT §5.3).
 
     ``supplier`` defaults to ``SupplierSimulator(llm=None)`` — the free path.
     The persona's *structure* is seeded RNG (seam I7) and only the wording comes
@@ -243,7 +253,7 @@ def build_scheduler(
         rounds=executor,
         gateway=SimulatedSupplier(
             source,
-            chases=executor,
+            chases=chases if chases is not None else executor,
             ingest=executor,
             history=executor.thread_for,
         ),
