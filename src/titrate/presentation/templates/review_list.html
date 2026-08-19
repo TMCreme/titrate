@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}review queue ({{ rows | length }}){% endblock %}
+
+{% block subtitle %}
+  <span class="muted">
+    {{ rows | length }} open task{{ "" if rows | length == 1 else "s" }} ·
+    virtual now {{ now_virtual }}
+  </span>
+{% endblock %}
+
+{% block content %}
+<p class="filters">
+  reason code:
+  <a href="/review" class="{{ 'active' if not reason_code else '' }}">all</a>
+  {% for reason in reasons %}
+    <a href="/review?reason_code={{ reason }}"
+       class="{{ 'active' if reason_code == reason else '' }}">{{ reason }}</a>
+  {% endfor %}
+  {% if reason_code %}<span class="muted">filtered by {{ reason_code }}</span>{% endif %}
+</p>
+
+{% if not rows %}
+  <p class="empty">
+    No open review tasks{% if reason_code %} with reason code {{ reason_code }}{% endif %}.
+  </p>
+{% else %}
+<table class="queue">
+  <thead>
+    <tr>
+      <th>quote ref</th>
+      <th>quote</th>
+      <th>supplier</th>
+      <th>reason code</th>
+      {# Age on the VIRTUAL clock (spec §6): the business timeline is the
+         simulated one, so wall time would be the wrong number here. #}
+      <th>age (virtual)</th>
+      <th>escalated at (virtual)</th>
+      <th>flagged fields</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td><a href="/review/{{ row.task_id }}">{{ row.quote_ref }}</a></td>
+      <td class="muted mono">{{ row.quote_short_id }}</td>
+      <td>{{ row.supplier }}</td>
+      <td class="reason">{{ row.reason_code }}</td>
+      <td>{{ row.age }}</td>
+      <td class="mono">{{ row.created_at_virtual }}</td>
+      <td class="num">{{ row.flagged_field_count }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

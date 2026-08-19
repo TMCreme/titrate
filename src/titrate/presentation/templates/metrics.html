@@ -1,0 +1,299 @@
+{# The spec §10.2 dashboard. Plain tables, no chart, no script — §10.2 says so
+   and §9.2's ugly-UI rule applies here too. Every denominator is printed beside
+   its rate: a percentage whose basis is hidden is a percentage nobody can
+   argue with. #}
+{% extends "base.html" %}
+{% block title %}titrate metrics ({{ dashboard.window.value }}){% endblock %}
+
+{% block subtitle %}
+  <span class="muted">
+    {{ dashboard.events }} event{{ "" if dashboard.events == 1 else "s" }} ·
+    {{ dashboard.quotes }} quotation{{ "" if dashboard.quotes == 1 else "s" }} ·
+    virtual now {{ dashboard.now }}
+  </span>
+{% endblock %}
+
+{% block content %}
+<p class="filters">
+  window:
+  {% for option in windows %}
+    <a href="/metrics?window={{ option.value }}"
+       class="{{ 'active' if option.active else '' }}">{{ option.label }}</a>
+  {% endfor %}
+  {# Measured on the virtual clock (spec §6). A wall-clock window over a corpus
+     that replays in seconds would select either everything or nothing. #}
+  <span class="muted">measured on the virtual clock</span>
+</p>
+
+{% if dashboard.events == 0 %}
+  <p class="empty">
+    No events in this window. Nothing here is zero — it is unmeasured;
+    widen the window or run the loop.
+  </p>
+{% endif %}
+
+<h2>summary</h2>
+<table class="metrics">
+  <thead>
+    <tr><th>metric</th><th>value</th><th>basis</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>field extraction accuracy</td>
+      <td class="num">{{ dashboard.extraction_accuracy.overall.percent }}</td>
+      <td class="muted">
+        {{ dashboard.extraction_accuracy.overall.numerator }} of
+        {{ dashboard.extraction_accuracy.judged }} field(s) left standing on
+        {{ dashboard.extraction_accuracy.quotes_with_ground_truth }} reviewed quotation(s)
+      </td>
+    </tr>
+    <tr>
+      <td>escalation rate</td>
+      <td class="num">{{ dashboard.escalation.percent }}</td>
+      <td class="muted">
+        {{ dashboard.escalation.numerator }} of {{ dashboard.escalation.denominator }} quotation(s)
+      </td>
+    </tr>
+    <tr class="{{ 'severity-blocking' if dashboard.confidently_wrong.occurrences else '' }}">
+      <td><strong>confidently-wrong rate</strong></td>
+      <td class="num">{{ dashboard.confidently_wrong.rate.percent }}</td>
+      <td class="muted">
+        {{ dashboard.confidently_wrong.occurrences | length }} of
+        {{ dashboard.confidently_wrong.confident_fields }} field(s) scored ≥
+        {{ auto_accept_min }} were corrected
+      </td>
+    </tr>
+    <tr>
+      <td>mean rounds to resolution</td>
+      <td class="num">{{ dashboard.rounds.mean_rounds if dashboard.rounds.mean_rounds is not none else "—" }}</td>
+      <td class="muted">
+        {{ dashboard.rounds.decisions }} decision(s) over
+        {{ dashboard.rounds.resolved_quotes }} settled quotation(s)
+      </td>
+    </tr>
+    <tr>
+      <td>mean chases to resolution</td>
+      <td class="num">{{ dashboard.rounds.mean_chases if dashboard.rounds.mean_chases is not none else "—" }}</td>
+      <td class="muted">{{ dashboard.rounds.chases }} chase(s)</td>
+    </tr>
+    <tr>
+      <td>cost per quote</td>
+      <td class="num">{{ ("$" ~ dashboard.cost.per_quote) if dashboard.cost.per_quote is not none else "—" }}</td>
+      <td class="muted">
+        ${{ dashboard.cost.total }} over {{ dashboard.cost.quotes }} quotation(s),
+        {{ dashboard.cost.calls }} model call(s)
+      </td>
+    </tr>
+    <tr>
+      <td>p50 latency (excl. supplier wait)</td>
+      <td class="num">{{ dashboard.latency.p50_ms | duration }}</td>
+      <td class="muted">
+        {{ dashboard.latency.p50_ms if dashboard.latency.p50_ms is not none else "—" }} ms
+        on the {{ dashboard.latency.clock }} clock, over {{ dashboard.latency.quotes }} quotation(s)
+      </td>
+    </tr>
+    <tr>
+      <td>p95 latency (excl. supplier wait)</td>
+      <td class="num">{{ dashboard.latency.p95_ms | duration }}</td>
+      <td class="muted">
+        {{ dashboard.latency.p95_ms if dashboard.latency.p95_ms is not none else "—" }} ms
+        on the {{ dashboard.latency.clock }} clock
+      </td>
+    </tr>
+    <tr>
+      <td>abandonment rate</td>
+      <td class="num">{{ dashboard.abandonment.percent }}</td>
+      <td class="muted">
+        {{ dashboard.abandonment.numerator }} of
+        {{ dashboard.abandonment.denominator }} quotation(s)
+      </td>
+    </tr>
+    <tr>
+      <td>approval edit rate</td>
+      <td class="num">{{ dashboard.approvals.rate.percent }}</td>
+      <td class="muted">
+        {{ dashboard.approvals.edited }} edited of {{ dashboard.approvals.approved }} approved,
+        {{ dashboard.approvals.rejected }} rejected
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="muted">
+  Every rate above reads <strong>—</strong> when its denominator is empty. That is
+  not zero: an unmeasured rate and a rate of zero are different facts, and spec
+  §10.3 exists because the second one is what a failing system looks like.
+</p>
+
+<h2>confidently wrong — fields scored ≥ {{ auto_accept_min }} that a reviewer corrected</h2>
+<p class="muted">
+  Joined on the confidence recorded <strong>at extraction time</strong>, carried on
+  the CORRECTION event. Joining to the line's current confidence would read the
+  reviewer's certainty instead of the agent's and report zero for ever.
+  {{ dashboard.confidently_wrong.corrections_total }} correction(s) in this window,
+  {{ dashboard.confidently_wrong.corrections_without_confidence }} of them with no
+  extraction-time confidence recorded and therefore not judgeable either way.
+</p>
+{% if not dashboard.confidently_wrong.occurrences %}
+  <p class="empty">No confidently-wrong field in this window.</p>
+{% else %}
+<table class="metrics">
+  <thead>
+    <tr>
+      <th>quote</th><th>line</th><th>field</th><th>confidence at extraction</th>
+      <th>agent value</th><th>corrected to</th><th>corrected at (virtual)</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for item in dashboard.confidently_wrong.occurrences %}
+    <tr class="severity-blocking">
+      <td class="mono">{{ item.quote_id }}</td>
+      <td class="num">{{ item.line_no if item.line_no is not none else "—" }}</td>
+      <td>{{ item.field }}</td>
+      <td class="num">{{ item.confidence_at_extraction }}</td>
+      <td>{{ item.from_value if item.from_value is not none else "—" }}</td>
+      <td>{{ item.to_value if item.to_value is not none else "—" }}</td>
+      <td class="mono">{{ item.at_virtual }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>field extraction accuracy</h2>
+<p class="muted">
+  Ground truth is the reviewer: only quotations carrying at least one correction
+  are counted, because a quotation nobody examined asserts nothing about the
+  fields on it. The held-out comparison against the golden set lives in
+  <span class="mono">eval/</span>.
+</p>
+{% if not dashboard.extraction_accuracy.fields %}
+  <p class="empty">No reviewed quotation in this window, so there is no ground truth to score against.</p>
+{% else %}
+<table class="metrics">
+  <thead><tr><th>field</th><th>judged</th><th>corrected</th><th>accuracy</th></tr></thead>
+  <tbody>
+  {% for field in dashboard.extraction_accuracy.fields %}
+    <tr class="{{ 'severity-advisory' if field.corrected else '' }}">
+      <td>{{ field.field }}</td>
+      <td class="num">{{ field.judged }}</td>
+      <td class="num">{{ field.corrected }}</td>
+      <td class="num">{{ field.percent }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>match tier distribution</h2>
+<p class="muted">
+  {{ dashboard.tier_distribution.lines }} line(s) over
+  {{ dashboard.tier_distribution.quotes }} quotation(s), cheapest tier first —
+  this table is the evidence that the cost cascade (spec §7.2) is a cascade.
+</p>
+{% if not dashboard.tier_distribution.tiers %}
+  <p class="empty">No extraction event carrying a match trace in this window.</p>
+{% else %}
+<table class="metrics">
+  <thead><tr><th>tier</th><th>lines</th><th>share</th></tr></thead>
+  <tbody>
+  {% for tier in dashboard.tier_distribution.tiers %}
+    <tr><td>{{ tier.tier }}</td><td class="num">{{ tier.lines }}</td><td class="num">{{ tier.percent }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>cost per quote, by purpose</h2>
+<p class="muted">
+  {{ dashboard.cost.traced_quotes }} quotation(s) measured from MODEL_CALL rows;
+  {{ dashboard.cost.reconstructed_quotes }} reconstructed from model calls nested in
+  other payloads, which is what a quotation processed before the tracing client
+  was wired in leaves behind. A figure that is part measurement and part
+  reconstruction should say which parts.
+</p>
+{% if not dashboard.cost.purposes %}
+  <p class="empty">No model call in this window.</p>
+{% else %}
+<table class="metrics">
+  <thead><tr><th>purpose</th><th>calls</th><th>cost</th><th>per quote</th></tr></thead>
+  <tbody>
+  {% for purpose in dashboard.cost.purposes %}
+    <tr>
+      <td>{{ purpose.purpose }}</td>
+      <td class="num">{{ purpose.calls }}</td>
+      <td class="num">${{ purpose.cost }}</td>
+      <td class="num">{{ ("$" ~ purpose.per_quote) if purpose.per_quote is not none else "—" }}</td>
+    </tr>
+  {% endfor %}
+    <tr>
+      <td><strong>total</strong></td>
+      <td class="num">{{ dashboard.cost.calls }}</td>
+      <td class="num">${{ dashboard.cost.total }}</td>
+      <td class="num">{{ ("$" ~ dashboard.cost.per_quote) if dashboard.cost.per_quote is not none else "—" }}</td>
+    </tr>
+  </tbody>
+</table>
+{% endif %}
+
+<h2>risk rule trigger rate</h2>
+<p class="muted">
+  Per quotation, not per finding: a rule firing on six lines of one quotation has
+  found one problem. {{ dashboard.risk.quotes_assessed }} quotation(s) assessed in
+  this window.
+</p>
+{% if dashboard.risk.quotes_assessed == 0 %}
+  <p class="empty">
+    No quotation in this window was assessed, so no rule had a chance to fire.
+  </p>
+{% elif not dashboard.risk.rules %}
+  {# Not the same statement as the one above, and the difference is the whole
+     point of the page: nothing fired on {{ n }} assessed quotations is a
+     measurement, and no quotation was assessed is an absence of one. #}
+  <p class="empty">
+    No rule fired on any of the {{ dashboard.risk.quotes_assessed }} quotation(s)
+    assessed in this window.
+  </p>
+{% else %}
+<table class="metrics">
+  <thead><tr><th>rule code</th><th>quotes</th><th>rate</th></tr></thead>
+  <tbody>
+  {% for rule in dashboard.risk.rules %}
+    <tr><td>{{ rule.rule_code }}</td><td class="num">{{ rule.quotes }}</td><td class="num">{{ rule.rate.percent }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>latency per quotation, excluding supplier wait</h2>
+<p class="muted">
+  Elapsed time on the <strong>{{ dashboard.latency.clock }}</strong> clock, minus
+  every interval the quotation spent AWAITING_SUPPLIER, read from the
+  STATE_CHANGE chain. The real clock, not the virtual one: the virtual clock does
+  not advance while the agent works, so a virtual reading of this metric is
+  structurally zero for every quotation and measures the simulation rather than
+  the system. Percentiles are nearest-rank, so each one is a value some quotation
+  actually had. {{ dashboard.latency.total_wait_ms | duration }} of supplier wait
+  excluded in total.
+</p>
+{% if not dashboard.latency.per_quote %}
+  <p class="empty">No quotation in this window.</p>
+{% else %}
+<details>
+  <summary>{{ dashboard.latency.quotes }} quotation(s)</summary>
+  <table class="metrics">
+    <thead><tr><th>quote</th><th>elapsed</th><th>supplier wait</th><th>working</th><th>working ms</th></tr></thead>
+    <tbody>
+    {% for item in dashboard.latency.per_quote %}
+      <tr>
+        <td class="mono">{{ item.quote_id }}</td>
+        <td class="num">{{ item.elapsed_ms | duration }}</td>
+        <td class="num">{{ item.supplier_wait_ms | duration }}</td>
+        <td class="num">{{ item.working_ms | duration }}</td>
+        <td class="num mono">{{ item.working_ms }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</details>
+{% endif %}
+{% endblock %}

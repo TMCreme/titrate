@@ -7,7 +7,22 @@ See `docs/spec.md` for the specification, `docs/plan.md` for the build plan, and
 engineering write-up is deliberately deferred to the end of the build (plan
 Chunk L) so it can report measured results rather than intentions.
 
-**Status: Wave 6 — the loop closes, and it runs.** On top of Wave 0's
+**Status: Wave 7 — the human half, and the instruments.** Five server-rendered
+pages now stand on top of the autonomous loop: `GET /review` and its three-pane
+detail (the source document with each field's span highlighted, an editable
+field table, and the risk findings and full agent trace verbatim), `GET
+/approvals` and the draft view where a person approves or rejects a chase,
+`GET /metrics` for all ten of spec §10.2's measures, and `GET /alerts`.
+**A reviewer's correction now closes the loop**: correcting the last outstanding
+field on a real escalated quotation re-enters the agent, which accepts it and
+writes the offer. Behind them: `quote_event` completed to spec §10.1's full
+schema with a typed emitter and a tracing LLM client, the `correction` and
+`alert` tables, and both of spec §10.3's alerts. The UI is deliberately plain —
+one 89-line stylesheet, no JavaScript, no framework, no chart. See
+`docs/WAVE_7_REPORT.md`, whose §2 is the honest checkpoint verdict on how much
+of the wave went to the UI.
+
+On top of Wave 0's
 foundations (configuration, the injected clock, the LLM and embedding seams with
 record/replay, the database and migration layer), Wave 1's domain (the four core
 tables, the pure `QuoteDocument` schemas and normalisers, the `AgentState` and
@@ -21,13 +36,14 @@ deterministic risk rules, provenance-based confidence scoring and selective
 consensus) and Wave 5's agent core (the `agent_run` row, the state builder that
 turns database rows into an `AgentState`, the executor whose decision is durable
 before its execution runs, the `offer` table an `ACCEPT` writes, and the
-seven-persona supplier simulator with its recorded conversations), **this wave
-closes the loop**: chase drafting behind a price-invention guard, spec §4.6 merge
+seven-persona supplier simulator with its recorded conversations) and Wave 6's
+closed loop (chase drafting behind a price-invention guard, spec §4.6 merge
 semantics, the CHASE / ESCALATE / ABANDON branches, the two human-in-the-loop
 tables, the Celery scheduler with a demo driver that runs five virtual days in
 nine seconds, and the first end-to-end autonomous run over the whole training
-split. `docs/WAVE_0_REPORT.md` through `docs/WAVE_6_REPORT.md` record exactly
-what landed in each.
+split), **this wave gives the loop a face and a set of instruments**.
+`docs/WAVE_0_REPORT.md` through `docs/WAVE_7_REPORT.md` record exactly what
+landed in each.
 
 **The agent now runs unattended over all 90 training quotes and settles every
 one of them:**
@@ -113,6 +129,8 @@ make score-consensus      # reproduce the consensus baseline from fixtures (free
 make conversations        # verify the seven recorded persona conversations (free)
 make end-to-end           # the whole autonomous run over all 90 train quotes (free)
 make end-to-end-standin   # the same run on the free stand-in drafter (free)
+make ui-corpus            # the same run, keeping the rows, so the UI has something to show
+make serve                # the API and the spec §9 review/approvals/metrics/alerts pages
 make test                 # pytest
 make lint                 # ruff + the two architectural lint rules
 make typecheck            # mypy
@@ -129,7 +147,26 @@ Postgres is published on **5433**, not 5432, because a natively installed
 PostgreSQL commonly already holds 5432 and a published container port loses that
 race silently. Override with `POSTGRES_PORT`.
 
-## Six decisions worth stating up front
+Once the app is up, the human half of spec §9 is at:
+
+| route | what it is for |
+|---|---|
+| `GET /review` | open escalations, newest first on the virtual clock, filterable by reason code |
+| `GET /review/{task_id}` | the three panes: source document with spans, editable fields, risk findings and the full trace |
+| `POST /review/{task_id}/correct` `/override` `/escalate` `/dismiss` | the reviewer's four acts; a correction can re-enter the loop |
+| `GET /approvals`, `GET /approvals/{id}` | chases waiting for a person, and the draft they approve or reject |
+| `GET /metrics` | all ten of spec §10.2's measures, over a virtual-time window |
+| `GET /alerts` | spec §10.3's alerts, unacknowledged first |
+
+**`make test` can be run twice at once.** Each pytest process derives its own
+database — `titrate_pytest_<pid>_test` — creates it on demand and drops it at
+teardown, so two suites share no schema and take no lock from each other. Two
+full concurrent runs finish in 74s where the same pair against one shared
+database corrupt each other's schema and both fail. Set
+`TITRATE_TEST_DATABASE_URL` to pin a database you want to inspect afterwards; it
+is then used verbatim and never dropped.
+
+## Eight decisions worth stating up front
 
 Each is a place where this build knowingly diverges from what the specification
 assumed, and each is the kind of thing that is dishonest to leave implicit.
@@ -341,6 +378,65 @@ docstring is not one:
    `socket` or `boto3`. The `ACTION` event payload also records `"sent": false`
    explicitly, so a trace reader concludes it from a value rather than from an
    absence.
+
+**Wave 7 gave the project a transport, and there is exactly one.** The approvals
+UI is where sending first becomes necessary, so `orchestration/dispatch.py` is
+the single point of exit and the AST walk changed shape rather than being
+retired: it now asserts that `dispatch.py` is the *only* module of
+`orchestration/` or `presentation/` that defines a send or imports a transport.
+The invariant is stated three ways in descending order of how hard each is to
+defeat. `OutboundMessage.__post_init__` raises unless the message says
+`APPROVED`, so a caller who skips the dispatch function and calls a transport
+directly still cannot construct the argument. `dispatch_chase` has **no `body`
+parameter at all** — the text is derived from the row, so "approve this task but
+send that text" is not expressible. And `ApprovedChaseSource` gates the inbound
+half: a supplier is only ever answered for a round whose draft was approved. The
+default transport delivers nothing and says so; the shipped one hands the chase
+to the simulator.
+
+### The alert worth building is not the one that fires when something crashes
+
+Spec §10.3 asks for two alerts, and the reasoning behind the second is the reason
+the whole telemetry layer exists. A crash is loud and somebody fixes it. The
+failure that costs money in a marketplace is a system that is **confidently
+wrong**: a value the agent scored above `confidence.auto_accept_min`, therefore
+never routed to a person, and wrong. Nothing about it looks like a failure from
+the inside. So `CONFIDENTLY_WRONG` fires **per occurrence and immediately**,
+inside the transaction that writes the correction, and it fires only above the
+threshold — a reviewer fixing a value the agent had already flagged is the system
+working, and an alert there would fire on every correction and be muted within a
+week.
+
+Its join is the detail that matters: the confidence it filters on is the one
+recorded **at extraction time**, carried on the `CORRECTION` event, never the one
+the line holds now. The correction handler necessarily rescores the field it just
+wrote, so the current score is always the *reviewer's* certainty — a metric
+joined to it would report a healthy zero for ever while the failure went on
+happening. `telemetry/metrics.py` computes spec §10.2's confidently-wrong rate
+the same way, and a test builds a stream in which the two scores are swapped and
+asserts *which field* is named, so getting it backwards fails rather than passing
+with a different number.
+
+The drift alert is the aggregate form of the same worry, which is why it fires in
+**both** directions and labels them differently. A rising escalation rate is
+ordinary degradation and is `WARNING`. A *falling* one is `CRITICAL`: the agent
+may simply have become confident, and nobody is looking at the quotations it
+stopped escalating. Severity here ranks by how likely the failure is to go
+unnoticed, not by how loud it is.
+
+### The reviewer UI is deliberately plain, and that was a scheduling decision
+
+Spec §9.2 asks for a working reviewer UI and gives it a hard cap of one working
+day; plan.md makes "after 34" an explicit go/no-go. So there is no CSS framework,
+no JavaScript, no chart, no image and no build step — five server-rendered Jinja2
+pages and one 89-line stylesheet, and the twenty colours in it are all semantic
+(severity, confidence, provenance tier) rather than decorative. Every rate on the
+metrics page renders `—` when its denominator is empty rather than `0.0%`,
+because an unmeasured rate and a rate of zero are different facts and the second
+is what a failing system looks like. The effort went into the panes being
+*correct*: every highlighted span is labelled captured-versus-located with its
+character offsets, and every field that got no highlight is named with the reason
+it could not be highlighted.
 
 ## Determinism and cost
 

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · {{ task.reason_code }}{% endblock %}
+
+{% block subtitle %}
+  <span class="muted">
+    {{ task.reason_code }} · task {{ task.status }} · quote {{ quote.status }}
+  </span>
+{% endblock %}
+
+{# What a reviewer's act did, stated in full. Spec §9.3 calls the loop closing
+   "the single most important thing to demonstrate", so the page's job is to say
+   — on one screen, without a database client — whether it closed and, when it
+   did not, exactly which of the two conditions was not met. #}
+{% block content %}
+<h1>{{ heading }}</h1>
+
+{% if error %}
+  <p class="no-span"><strong>rejected:</strong> {{ error }}</p>
+  <p class="muted">Nothing was written. Go back, fix the request and resubmit.</p>
+{% endif %}
+
+{% if note %}<p class="muted">{{ note }}</p>{% endif %}
+
+{% if applied.changes %}
+<h2>corrections written</h2>
+{# Every column of the correction row, because the two on the right are the ones
+   that cannot be recovered afterwards: the confidence the agent carried, and the
+   tier that resolved its catalogue match. #}
+<table class="fields">
+  <thead>
+    <tr>
+      <th>line</th><th>field</th><th>agent value</th><th>corrected value</th>
+      <th>agent confidence</th><th>match tier</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for change in applied.changes %}
+    <tr>
+      <td class="num">{{ change.line_no }}</td>
+      <td>{{ change.field }}</td>
+      <td class="mono">{{ render(change.agent_value) or "—" }}</td>
+      <td class="mono">
+        {% if change.cleared %}<em>cleared</em>{% else %}{{ render(change.corrected_value) }}{% endif %}
+      </td>
+      <td class="num mono">{{ change.agent_confidence if change.agent_confidence is not none else "—" }}</td>
+      <td>{{ change.match_tier or "—" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if not error %}
+<h2>the quotation now</h2>
+<p>
+  status <strong>{{ quote.status }}</strong> ·
+  complete <strong>{{ "yes" if applied.complete else "no" }}</strong> ·
+  risk-clear <strong>{{ "yes" if applied.risk_clear else "no" }}</strong>
+</p>
+
+<h3>outstanding fields</h3>
+{% if applied.outstanding %}
+<ul>
+  {% for line_no, names in applied.outstanding.items() %}
+    <li>line {{ line_no }} — {{ names | join(", ") }}</li>
+  {% endfor %}
+</ul>
+{% else %}
+  <p class="muted">Nothing is outstanding: every required field is stated.</p>
+{% endif %}
+
+<h3>line confidence</h3>
+<ul>
+  {% for line_no, score in applied.line_confidence.items() %}
+    <li class="mono">line {{ line_no }} — {{ score }}</li>
+  {% endfor %}
+</ul>
+
+<h3>risk after re-evaluation</h3>
+{% if applied.unrepresentable_clear %}
+  {# Stated to the reviewer rather than swallowed: they have done the work and
+     the schema, not their judgement, is what stopped the quotation moving. #}
+  <p class="no-span">
+    <strong>The re-evaluation found nothing, and the agent could not be told.</strong>
+    An evaluation with no findings writes no <code>risk_finding</code> rows, and
+    the agent reads the newest evaluation that has some — so the findings below
+    are the superseded ones and they are still in force for the loop. The
+    RISK_EVAL event written just now records the clean evaluation, so nothing is
+    lost; see this wave's report for the seam.
+  </p>
+{% endif %}
+{% if applied.blocking or applied.advisory %}
+<table class="findings">
+  <thead>
+    <tr><th>rule code</th><th>severity</th><th>observed value</th><th>expected bound</th></tr>
+  </thead>
+  <tbody>
+  {% for finding in applied.blocking %}
+    <tr class="severity-blocking">
+      <td class="mono">{{ finding.rule_code }}</td>
+      <td>{{ finding.severity }}</td>
+      <td class="mono">{{ finding.observed_value }}</td>
+      <td class="mono">{{ finding.expected_bound }}</td>
+    </tr>
+  {% endfor %}
+  {% for finding in applied.advisory %}
+    <tr class="severity-advisory">
+      <td class="mono">{{ finding.rule_code }}</td>
+      <td>{{ finding.severity }}</td>
+      <td class="mono">{{ finding.observed_value }}</td>
+      <td class="mono">{{ finding.expected_bound }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p class="muted">No finding is in force: the quotation is risk-clear.</p>
+{% endif %}
+
+<h2>the agent loop</h2>
+{% if reentry.entered %}
+  <p>
+    <strong>The loop re-entered</strong> — {{ reentry.reason }}. It chose
+    <strong>{{ reentry.action }}</strong> ({{ reentry.action_reason }}); the
+    quotation is now <strong>{{ reentry.quote_status }}</strong>, the run is
+    {{ reentry.run_state }}, and {{ reentry.offers_written }} offer row(s) were
+    written.
+  </p>
+{% else %}
+  <p><strong>The loop did not re-enter</strong> — {{ reentry.reason }}.</p>
+{% endif %}
+{% endif %}
+
+<p>
+  <a href="/review/{{ task.id }}">back to the task</a> ·
+  <a href="/review">back to the queue</a>
+</p>
+{% endblock %}

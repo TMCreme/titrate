@@ -121,3 +121,11 @@ risk:
   price_band_sigma: 2.5
   quantity_multiple_limit: 100
   max_lead_time_days: 180
+
+# spec §10.3. Both alerts always write an `alert` row and always log; the
+# webhook is an extra copy for a deployment that has somewhere to send one.
+# Left unset deliberately — an unconfigured deployment loses no fact, and CI
+# must never open a socket. Override with ALERTS__WEBHOOK_URL.
+alerts:
+  webhook_url: null
+  webhook_timeout_seconds: 5.0

@@ -200,3 +200,10 @@ end-to-end-standin:  ## Same run on the free stand-in drafter, no fixtures neede
 record-end-to-end:  ## SPENDS MONEY: buy a real Sonnet draft for every unrecorded chase
 	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" LLM__MODE=record $(PY) scripts/run_corpus.py \
 		--split train --max-spend 0.25 --commit
+
+ui-corpus:  ## Populate a database with the whole train split so the UI has something to show (free)
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) scripts/run_corpus.py \
+		--split train --replay-only --drafter stand-in --commit --no-reference
+
+serve:  ## Run the API and the spec §9 review/approvals/metrics/alerts pages on :8000
+	DATABASE__URL="$${DATABASE__URL:-$(DB_URL)}" $(PY) -m titrate.main serve --reload

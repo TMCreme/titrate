@@ -30,6 +30,7 @@ from pydantic_settings import (
 
 __all__ = [
     "AgentSettings",
+    "AlertSettings",
     "BudgetSettings",
     "ConfidenceSettings",
     "ConfigurationError",
@@ -222,6 +223,25 @@ class RiskSettings(BaseModel):
     max_lead_time_days: int = 180
 
 
+class AlertSettings(BaseModel):
+    """Where a fired alert goes besides the ``alert`` table (spec §10.3).
+
+    ``webhook_url`` is unset by default and that is the intended production
+    default as well as the CI one: the table is the record and the log is the
+    notification, so an unconfigured deployment loses nothing. A webhook is an
+    addition, never the only copy — :mod:`titrate.telemetry.alerts` writes the
+    row first and fans out afterwards, so a sink that fails loses a
+    notification and never a fact.
+
+    Declared here rather than in ``telemetry/alerts.py`` because configuration
+    is layer 1 and telemetry is layer 6; the detector reads it back by
+    ``getattr`` so it keeps working against a checkout that predates this class.
+    """
+
+    webhook_url: str | None = None
+    webhook_timeout_seconds: float = Field(default=5.0, gt=0)
+
+
 class BudgetSettings(BaseModel):
     """The recording budget's hard ceiling (AGENT_CONTRACT §3.1).
 
@@ -294,6 +314,7 @@ class Settings(BaseSettings):
     agent: AgentSettings = Field(default_factory=AgentSettings)
     confidence: ConfidenceSettings = Field(default_factory=ConfidenceSettings)
     risk: RiskSettings = Field(default_factory=RiskSettings)
+    alerts: AlertSettings = Field(default_factory=AlertSettings)
     budget: BudgetSettings = Field(default_factory=BudgetSettings)
 
     @classmethod

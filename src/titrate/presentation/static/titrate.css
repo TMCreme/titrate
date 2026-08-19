@@ -1,0 +1,89 @@
+/* The one stylesheet. Spec §9.2: "this UI must stay ugly."
+ *
+ * Everything here exists to make one of three things readable — a queue, a
+ * document with highlights, and a table where some cells must be visibly
+ * different from the others. There is no design system, no framework, no
+ * variables and no dark mode, deliberately: this file is judged on whether a
+ * reviewer can see which fields are low-confidence, not on how it looks. */
+
+body {
+  font: 13px/1.45 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  color: #111;
+  background: #fff;
+}
+
+header {
+  padding: 8px 12px;
+  border-bottom: 2px solid #111;
+}
+
+header a { color: #111; font-weight: bold; text-decoration: none; }
+
+main { padding: 12px; }
+
+h2 { font-size: 14px; margin: 12px 0 4px; }
+h3 { font-size: 13px; margin: 10px 0 3px; }
+
+.muted { color: #555; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+.num { text-align: right; }
+.empty { padding: 12px; border: 1px dashed #999; }
+
+table { border-collapse: collapse; margin-bottom: 8px; }
+th, td { border: 1px solid #bbb; padding: 2px 6px; vertical-align: top; }
+th { background: #eee; text-align: left; }
+
+.filters a { margin-right: 8px; }
+.filters a.active { font-weight: bold; text-decoration: none; }
+
+/* Three panes, side by side, wrapping on a narrow window. No grid framework:
+ * flex-wrap is the whole layout. */
+.panes { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.pane { flex: 1 1 32%; min-width: 320px; border: 1px solid #999; padding: 8px; }
+
+/* LEFT — the source document. Wrapped rather than scrolled sideways: a
+ * reviewer reading a quotation should never have to scroll to see the end of a
+ * line they are checking a price against. */
+pre.source {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 6px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* The two origins are coloured differently on purpose: a span the extractor
+ * recorded and a span this UI found by searching are different evidence. */
+mark.span { padding: 0 1px; }
+mark.span-captured { background: #ffe680; border-bottom: 2px solid #b58900; }
+mark.span-located { background: #d8ecff; border-bottom: 2px dotted #2060a0; }
+
+.no-span { color: #7a0000; }
+ul.spans, ul.unlocated { margin: 2px 0 6px 16px; padding: 0; }
+
+/* MIDDLE — the editable table. The marker the spec asks for is a border and a
+ * background, and nothing more. */
+td.cell.low-confidence, tr.low-confidence td { background: #fff0f0; }
+td.cell.low-confidence { border: 2px solid #c00000; }
+td.cell.flagged { outline: 2px dashed #b58900; }
+td.cell.missing input { background: #f3f3f3; }
+input[type="text"] { width: 14em; font-family: inherit; font-size: 12px; }
+.tag { font-size: 10px; background: #ffe680; border: 1px solid #b58900; padding: 0 3px; }
+
+/* RIGHT — findings and trace. */
+tr.severity-blocking td { background: #ffecec; }
+tr.severity-advisory td { background: #fffbe6; }
+tr.message td, tr.payload td { background: #fafafa; color: #333; }
+tr.call td { background: #f0f7ff; }
+details pre {
+  white-space: pre-wrap;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  margin: 2px 0;
+}
+table.trace, table.findings, table.calls, table.queue, table.fields { width: 100%; }

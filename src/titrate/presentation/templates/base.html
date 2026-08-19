@@ -1,0 +1,19 @@
+{# The whole chrome of the reviewer UI. Spec §9.2 asks for ugly and legible;
+   this is the entire layout budget. #}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}titrate review{% endblock %}</title>
+  <link rel="stylesheet" href="/static/titrate.css">
+</head>
+<body>
+  <header>
+    <a href="/review">titrate — review queue</a>
+    {% block subtitle %}{% endblock %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

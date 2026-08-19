@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}approval queue ({{ rows | length }}){% endblock %}
+
+{% block subtitle %}
+  <span class="muted">
+    <a href="/approvals">approvals</a> ·
+    {{ rows | length }} draft{{ "" if rows | length == 1 else "s" }} awaiting approval ·
+    virtual now {{ now_virtual }}
+  </span>
+{% endblock %}
+
+{% block content %}
+{# Spec §4.5, said on the page: nothing on this queue has been sent. A reviewer
+   who does not know that cannot know what approving means. #}
+<p class="muted">
+  Nothing below has been sent. The agent drafted each of these and stopped;
+  a chase leaves this system only when a person approves it here.
+</p>
+
+{% if not rows %}
+  <p class="empty">No chase drafts are waiting for approval.</p>
+{% else %}
+<table class="queue">
+  <thead>
+    <tr>
+      <th>quote ref</th>
+      <th>quote</th>
+      <th>supplier</th>
+      <th>round</th>
+      <th>asking for</th>
+      <th>fields</th>
+      {# Age on the VIRTUAL clock (spec §6). A supplier waiting three simulated
+         days has been waiting three days, whatever wall time says. #}
+      <th>age (virtual)</th>
+      <th>drafted at (virtual)</th>
+      <th>draft cost (USD)</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td><a href="/approvals/{{ row.task_id }}">{{ row.quote_ref }}</a></td>
+      <td class="muted mono">{{ row.quote_short_id }}</td>
+      <td>{{ row.supplier }}</td>
+      <td class="num">{{ row.round_no }}</td>
+      <td>{{ row.asks_for }}</td>
+      <td class="num">{{ row.field_count }}</td>
+      <td>{{ row.age }}</td>
+      <td class="mono">{{ row.created_at_virtual }}</td>
+      {# The whole draft, guard-rejected attempts included — spec §10.2 attributes
+         the cost of the trouble to the stage that had it. #}
+      <td class="num mono">{{ row.cost_usd }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}approval {{ quote_ref }} round {{ task.round_no }}{% endblock %}
+
+{% block subtitle %}
+  <span class="muted">
+    <a href="/approvals">approval queue</a> ·
+    {{ quote_ref }} · {{ supplier.name if supplier else "unknown supplier" }} ·
+    round {{ task.round_no }} · {{ task.status }} · drafted {{ age }} ago (virtual)
+  </span>
+{% endblock %}
+
+{% block content %}
+<div class="panes">
+
+  {# LEFT — the ask. What this chase is for, checked against what the quotation
+     already says. The reviewer is being asked "is this the right question", and
+     that is not answerable from the prose alone. #}
+  <div class="pane">
+    <h2>what this chase asks for</h2>
+    {% if outstanding %}
+      <ul class="spans">
+        {% for row in outstanding %}<li>{{ row.label }}</li>{% endfor %}
+      </ul>
+      <p class="muted">{{ field_count }} field{{ "" if field_count == 1 else "s" }} outstanding.</p>
+    {% else %}
+      <p class="no-span">
+        This draft records no outstanding fields. A chase that asks for nothing
+        cannot make progress — reject it.
+      </p>
+    {% endif %}
+
+    <h3>the quotation as extracted</h3>
+    {% for line in lines %}
+      <h3>line {{ line.line_no }}</h3>
+      <table class="fields">
+        <tbody>
+        {% for name, value in line.values %}
+          <tr>
+            <td>{{ name }}{% if name in line.outstanding %} <span class="tag">asked</span>{% endif %}</td>
+            <td class="mono">{{ value }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% if line.missing %}
+        <p class="no-span">not extracted, and asked for: {{ line.missing | join(", ") }}</p>
+      {% endif %}
+    {% else %}
+      <p class="empty">This quotation has no extracted lines.</p>
+    {% endfor %}
+
+    <h3>source document</h3>
+    <pre class="source">{{ raw_text }}</pre>
+  </div>
+
+  {# MIDDLE — the draft itself, editable, and the two decisions. #}
+  <div class="pane">
+    <h2>the draft</h2>
+    <p class="muted">
+      Written by the agent for round {{ task.round_no }} at
+      <span class="mono">{{ task.created_at_virtual }}</span> (virtual),
+      cost <span class="mono">{{ cost_usd }}</span> USD including any attempt the
+      price-invention guard rejected.
+    </p>
+
+    <form method="post" action="{{ approve_action }}">
+      <p>
+        <label for="subject">subject</label><br>
+        {# Read-only, and honestly so: spec §9.1's approval_task has edited_body
+           and no edited_subject, so an editable control here would discard what
+           the reviewer typed. #}
+        <input type="text" id="subject" name="subject" size="70"
+               value="{{ task.draft_subject }}" readonly>
+        <span class="muted">not editable — there is no edited_subject column</span>
+      </p>
+      <p>
+        <label for="body">body</label><br>
+        <textarea id="body" name="body" rows="20" cols="90"
+                  {{ "readonly" if not pending else "" }}>{{ editable_body }}</textarea>
+      </p>
+      <p>
+        <label for="decided_by">your name</label>
+        <input type="text" id="decided_by" name="decided_by" value="{{ task.decided_by or '' }}"
+               {{ "readonly" if not pending else "" }}>
+      </p>
+      {% if pending %}
+        <p>
+          <button type="submit">approve and send</button>
+          <span class="muted">
+            edits are stored separately from the draft and recorded as an event —
+            they are how the drafting prompt gets better
+          </span>
+        </p>
+      {% endif %}
+    </form>
+
+    {% if pending %}
+      <form method="post" action="{{ reject_action }}">
+        <p>
+          <label for="reason">reject, because</label><br>
+          <input type="text" id="reason" name="reason" size="70">
+        </p>
+        <p>
+          <label for="reject_decided_by">your name</label>
+          <input type="text" id="reject_decided_by" name="decided_by">
+        </p>
+        <p>
+          <button type="submit">reject</button>
+          <span class="muted">
+            rejecting sends nothing and escalates this quotation for review
+            (reason DRAFT_REJECTED)
+          </span>
+        </p>
+      </form>
+    {% endif %}
+
+    {% if task.edited_body %}
+      <h3>what the agent wrote, before the edit</h3>
+      <pre class="source">{{ task.draft_body }}</pre>
+    {% endif %}
+  </div>
+
+  {# RIGHT — the decision, and the evidence of what left. #}
+  <div class="pane">
+    <h2>decision</h2>
+    <table class="fields">
+      <tbody>
+        <tr><td>status</td><td class="mono">{{ task.status }}</td></tr>
+        <tr><td>round</td><td class="num">{{ task.round_no }}</td></tr>
+        <tr><td>decided by</td><td>{{ task.decided_by or "—" }}</td></tr>
+        <tr><td>decided at (virtual)</td><td class="mono">{{ task.decided_at_virtual or "—" }}</td></tr>
+        <tr><td>edited</td><td>{{ "yes" if task.edited_body else "no" }}</td></tr>
+        <tr><td>quote status</td><td class="mono">{{ quote.status.value }}</td></tr>
+      </tbody>
+    </table>
+
+    <h3>outbound record</h3>
+    {% if dispatch %}
+      {# Read out of the trace, not off the row above: the row says a human
+         approved, this says a message was dispatched. They are different facts,
+         and an APPROVED row with nothing here means the send did not happen. #}
+      <table class="fields">
+        <tbody>
+          <tr><td>sent at (virtual)</td><td class="mono">{{ dispatch.at_virtual }}</td></tr>
+          <tr><td>sent by</td><td>{{ dispatch.sent_by }}</td></tr>
+          <tr><td>transport</td><td class="mono">{{ dispatch.transport }}</td></tr>
+          <tr><td>edited body sent</td><td>{{ "yes" if dispatch.edited else "no" }}</td></tr>
+          <tr><td>body characters</td><td class="num">{{ dispatch.body_chars }}</td></tr>
+          <tr><td>body sha256</td><td class="mono">{{ dispatch.body_sha256 }}</td></tr>
+          <tr><td>receipt</td><td class="mono">{{ dispatch.receipt }}</td></tr>
+        </tbody>
+      </table>
+    {% elif pending %}
+      <p class="empty">Nothing has been sent for this draft.</p>
+    {% else %}
+      <p class="no-span">
+        This task is {{ task.status }} and no outbound record exists for it.
+      </p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

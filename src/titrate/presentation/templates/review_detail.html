@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% block title %}{{ task.reason_code }} · {{ quote_ref }}{% endblock %}
+
+{% block subtitle %}
+  <span class="muted">
+    {{ quote_ref }} · {{ supplier.name if supplier else "unknown supplier" }} ·
+    {{ task.reason_code }} · {{ task.status }} · age {{ age }} (virtual)
+  </span>
+{% endblock %}
+
+{% block content %}
+<div class="panes">
+
+  {# ------------------------------------------------------------------ LEFT #}
+  <section class="pane" id="pane-source">
+    <h2>source document</h2>
+    <p class="muted">
+      {{ spans | length }} highlighted span{{ "" if spans | length == 1 else "s" }}.
+      {% if not has_captured_spans %}
+        <strong>No span was captured at extraction</strong> — quote_line has no
+        column for source_spans, so every highlight below was
+        <em>located</em> after the fact by exact search of this text. A located
+        span proves the string is in the document, not that the extractor read
+        the value from there.
+      {% endif %}
+    </p>
+
+    <pre class="source">{% for segment in segments -%}
+      {%- if segment.span -%}
+        <mark class="span span-{{ segment.span.origin }}"
+              title="{{ segment.span.label }} [{{ segment.span.start }}:{{ segment.span.end }}]"
+              >{{ segment.text }}</mark>
+      {%- else -%}
+        {{- segment.text -}}
+      {%- endif -%}
+    {%- endfor %}</pre>
+
+    <h3>spans</h3>
+    {% if spans %}
+    <ul class="spans">
+      {% for span in spans %}
+        <li>{{ span.label }} — characters {{ span.start }}–{{ span.end }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="no-span">No span could be highlighted for any field on this quote.</p>
+    {% endif %}
+
+    {# A field with no span says so by name. An unhighlighted document that
+       looked the same whether the extractor found nothing or the pane was
+       broken would be worse than useless. #}
+    <h3>fields with no span</h3>
+    {% if unlocated %}
+    <ul class="unlocated">
+      {% for field in unlocated %}
+        <li class="no-span">
+          {{ field.label }} — <strong>no span captured</strong>: {{ field.reason }}
+        </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="muted">Every field carrying a value is highlighted above.</p>
+    {% endif %}
+  </section>
+
+  {# ---------------------------------------------------------------- MIDDLE #}
+  <section class="pane" id="pane-lines">
+    <h2>line items</h2>
+    <p class="muted">
+      Cells below <code>confidence.auto_accept_min</code> = {{ auto_accept_min }}
+      are marked <span class="cell low-confidence">like this</span>; an unscored
+      field is marked too, because NULL is not confident.
+    </p>
+
+    <form method="post" action="{{ correct_action }}" id="corrections">
+    {% for line in lines %}
+      <h3>line {{ line.line_no }} — {{ line.product_text }}</h3>
+      <p class="muted mono">
+        line id {{ line.line_id }} · match tier {{ line.tier }} ·
+        line confidence {{ line.confidence }}
+      </p>
+      <table class="fields">
+        <thead>
+          <tr>
+            <th>field</th>
+            <th>value (editable)</th>
+            <th>confidence</th>
+            <th>provenance tier</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for cell in line.cells %}
+          <tr class="{{ cell.css_class }}">
+            <td>{{ cell.field }}{% if cell.flagged %} <span class="tag">flagged</span>{% endif %}</td>
+            <td class="{{ cell.css_class }}">
+              <input type="text" name="{{ cell.input_name }}" value="{{ cell.value }}">
+            </td>
+            <td class="num">{{ cell.confidence }}</td>
+            <td>{{ cell.tier }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% endfor %}
+      <p>
+        <button type="submit">save corrections</button>
+        <span class="muted">
+          posts to {{ correct_action }} — implemented by plan.md Prompt 33.
+        </span>
+      </p>
+    </form>
+  </section>
+
+  {# ----------------------------------------------------------------- RIGHT #}
+  <section class="pane" id="pane-risk">
+    <h2>risk findings</h2>
+    {# Verbatim, per spec §8: rule code, observed value, expected bound. Nothing
+       here summarises or reformats a finding — an operations person has to be
+       able to appeal exactly what fired and on what value. #}
+    {% if findings %}
+    <table class="findings">
+      <thead>
+        <tr>
+          <th>rule code</th><th>severity</th><th>observed value</th>
+          <th>expected bound</th><th>applies to</th><th>at (virtual)</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for finding in findings %}
+        <tr class="severity-{{ finding.severity }}">
+          <td class="mono">{{ finding.rule_code }}</td>
+          <td>{{ finding.severity }}</td>
+          <td class="mono">{{ finding.observed_value }}</td>
+          <td class="mono">{{ finding.expected_bound }}</td>
+          <td>{{ finding.line_no }}</td>
+          <td class="mono">{{ finding.created_at_virtual }}</td>
+        </tr>
+        <tr class="message"><td colspan="6">{{ finding.message }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p class="muted">No risk finding has been written for this quote.</p>
+    {% endif %}
+
+    <h2>agent trace</h2>
+    {% if rounds %}
+      {% for round in rounds %}
+        <h3>{{ round.label }}</h3>
+        <table class="trace">
+          <thead>
+            <tr>
+              <th>event</th><th>action</th><th>reason</th>
+              <th>at (virtual)</th><th>at (real)</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for entry in round.entries %}
+            <tr>
+              <td class="mono">{{ entry.event_type }}</td>
+              <td>{{ entry.action }}</td>
+              <td>{{ entry.reason }}</td>
+              <td class="mono">{{ entry.at_virtual }}</td>
+              <td class="mono">{{ entry.at_real }}</td>
+            </tr>
+            {% for call in entry.calls %}
+            <tr class="call">
+              <td class="mono">model call</td>
+              <td>{{ call.purpose }}</td>
+              <td class="mono">{{ call.model_id }}</td>
+              <td>{{ call.tokens }}</td>
+              <td class="mono">${{ call.cost_usd }}</td>
+            </tr>
+            {% endfor %}
+            <tr class="payload">
+              <td colspan="5">
+                <details>
+                  <summary>payload</summary>
+                  <pre>{{ entry.payload }}</pre>
+                </details>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No event has been written for this quote.</p>
+    {% endif %}
+
+    <h2>model calls</h2>
+    <p class="muted">{{ model_calls_note }}</p>
+    {% if model_calls %}
+    <table class="calls">
+      <thead>
+        <tr>
+          <th>purpose</th><th>model</th><th>round</th><th>tokens</th>
+          <th>cost usd</th><th>source</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for call in model_calls %}
+        <tr>
+          <td>{{ call.purpose }}</td>
+          <td class="mono">{{ call.model_id }}</td>
+          <td class="num">{{ call.round_no }}</td>
+          <td>{{ call.tokens }}</td>
+          <td class="num mono">{{ call.cost_usd }}</td>
+          <td class="muted">{{ call.source }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="4">total</th>
+          <td class="num mono">{{ model_calls_total }}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+    {% else %}
+      <p class="muted">No model call is recorded against this quote.</p>
+    {% endif %}
+
+    <h2>review task payload</h2>
+    <details>
+      <summary>as stored</summary>
+      <pre>{{ payload_json }}</pre>
+    </details>
+  </section>
+
+  {# The override / force-escalate / dismiss forms (spec §9.3). They live in
+     their own partial because the endpoints behind them are a different
+     module's; the partial reads only `task` and `findings`, both already in
+     this view's context. #}
+  {% include "_review_actions.html" %}
+
+</div>
+{% endblock %}

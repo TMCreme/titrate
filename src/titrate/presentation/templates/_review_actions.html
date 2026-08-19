@@ -1,0 +1,80 @@
+{# The three reviewer actions spec §9.2 lists beside "correct a field" —
+   override, force-escalate, dismiss (plan.md Prompt 33).
+
+   A partial rather than markup inside review_detail.html because that template
+   belongs to Prompt 32 and this task may not edit it (AGENT_CONTRACT §6); it is
+   pulled in with a one-line {% include %}, which is the wave's handoff.
+
+   Every form here is a plain POST with no JavaScript, and every one of them
+   carries a reason box. The override's is the only *mandatory* one — the
+   endpoint refuses the request without it — and it says so on the control
+   rather than only in the error that comes back. #}
+<section class="pane" id="pane-actions">
+  <h2>reviewer actions</h2>
+
+  <h3>override an advisory finding</h3>
+  {% set advisory = findings | selectattr("severity", "equalto", "advisory") | list %}
+  {% if advisory %}
+  <form method="post" action="/review/{{ task.id }}/override">
+    <p>
+      <label>
+        finding
+        <select name="rule_code">
+          {% for finding in advisory %}
+            <option value="{{ finding.rule_code }}">
+              {{ finding.rule_code }} — {{ finding.observed_value }} ({{ finding.line_no }})
+            </option>
+          {% endfor %}
+        </select>
+      </label>
+    </p>
+    <p>
+      <label>
+        reason <strong>(required)</strong>
+        <input type="text" name="reason" size="60"
+               placeholder="why this finding does not apply to this quotation">
+      </label>
+    </p>
+    <p>
+      <label>reviewer <input type="text" name="reviewer"></label>
+      <button type="submit">override</button>
+      <span class="muted">
+        An override is never silent: the reason is written to the trace and to
+        this task. Blocking findings are not overridable — reject or abandon the
+        quotation instead.
+      </span>
+    </p>
+  </form>
+  {% else %}
+    <p class="muted">
+      No advisory finding is in force on this quotation, so there is nothing to
+      override. Blocking findings are never overridable here.
+    </p>
+  {% endif %}
+
+  <h3>force-escalate</h3>
+  <form method="post" action="/review/{{ task.id }}/escalate">
+    <p>
+      <label>reason <input type="text" name="reason" size="60"></label>
+      <label>reviewer <input type="text" name="reviewer"></label>
+      <button type="submit">force-escalate</button>
+    </p>
+    <p class="muted">
+      Stops the loop: the run is parked with no next wake and this task stays
+      open. It does not resolve anything.
+    </p>
+  </form>
+
+  <h3>dismiss</h3>
+  <form method="post" action="/review/{{ task.id }}/dismiss">
+    <p>
+      <label>reason <input type="text" name="reason" size="60"></label>
+      <label>reviewer <input type="text" name="reviewer"></label>
+      <button type="submit">dismiss</button>
+    </p>
+    <p class="muted">
+      Closes the task without changing the quotation or its run — "I looked, and
+      there was nothing to correct".
+    </p>
+  </form>
+</section>

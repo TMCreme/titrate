@@ -12,6 +12,7 @@ from fastapi import FastAPI
 
 from titrate import __version__
 from titrate.infra.config import ConfigurationError, Settings, get_settings
+from titrate.presentation.routes import alerts_view, approvals, corrections, metrics_view, review
 
 __all__ = ["app", "cli", "create_app"]
 
@@ -37,6 +38,16 @@ def create_app(*, settings: Settings | None = None) -> FastAPI:
     @application.get("/health")
     async def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    # Spec §9's human half. Five routers, no ``StaticFiles`` mount: ``review``
+    # serves the one stylesheet itself as a route, so mounting ``/static`` here
+    # would shadow it and buy nothing — there is exactly one static file and
+    # there is meant to stay exactly one.
+    application.include_router(review.router)
+    application.include_router(corrections.router)
+    application.include_router(approvals.router)
+    application.include_router(metrics_view.router)
+    application.include_router(alerts_view.router)
 
     return application
 

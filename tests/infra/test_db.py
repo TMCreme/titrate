@@ -13,6 +13,7 @@ root conftest makes them available everywhere without the import.
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterator
 from datetime import timedelta
 from typing import Any
@@ -27,8 +28,12 @@ from sqlalchemy.orm import DeclarativeBase, Session
 from sqlalchemy.pool import QueuePool
 
 from tests.fixtures_db import (
+    _DERIVED_NAME,
+    TEST_DATABASE_URL_ENV,
     VIRTUAL_EPOCH,
+    XDIST_WORKER_ENV,
     alembic_config,
+    database_is_derived,
     db_engine,  # noqa: F401 - imported so the fixture resolves without a conftest edit
     db_session,  # noqa: F401
     resolve_test_database_url,
@@ -178,6 +183,85 @@ def test_test_database_url_is_never_the_application_database() -> None:
     url = make_url(resolve_test_database_url())
     assert url.database is not None
     assert url.database.endswith("_test")
+
+
+def test_the_derived_database_name_is_private_to_this_process(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Two pytest processes must not resolve the same database.
+
+    This is the Wave 7 fix for the hazard Wave 6 measured: suites sharing one
+    database each begin by dropping its ``public`` schema, so the second run
+    either blocks behind the first for as long as it lasts or destroys the
+    schema out from under it. Asserted by *name*, because that is where the
+    isolation comes from — nothing downstream has to cooperate.
+    """
+    monkeypatch.delenv(TEST_DATABASE_URL_ENV, raising=False)
+    monkeypatch.delenv(XDIST_WORKER_ENV, raising=False)
+    mine = make_url(resolve_test_database_url()).database
+    assert mine is not None
+    assert str(os.getpid()) in mine
+
+    monkeypatch.setattr(os, "getpid", lambda: 999999)
+    theirs = make_url(resolve_test_database_url()).database
+    assert theirs != mine
+    # And the guard above still holds for the derived name, not merely for the
+    # configured one: the token is infixed, never appended.
+    assert theirs is not None and theirs.endswith("_test")
+
+
+def test_an_xdist_worker_gets_its_own_database_too(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(TEST_DATABASE_URL_ENV, raising=False)
+    monkeypatch.setenv(XDIST_WORKER_ENV, "gw3")
+    name = make_url(resolve_test_database_url()).database
+    assert name is not None
+    assert "gw3" in name and name.endswith("_test")
+
+
+def test_an_explicit_test_database_url_is_used_verbatim_and_never_dropped(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Naming a database is how someone says "leave this one alone".
+
+    Both halves matter. A per-process suffix bolted onto a name a human chose
+    would defeat the reason they chose it — usually inspecting it after a
+    failure — and teardown may only destroy a database this module created.
+    """
+    chosen = "postgresql+psycopg://titrate:titrate@127.0.0.1:5433/titrate_mine_test"
+    monkeypatch.setenv(TEST_DATABASE_URL_ENV, chosen)
+    assert resolve_test_database_url() == chosen
+    assert database_is_derived() is False
+
+    monkeypatch.delenv(TEST_DATABASE_URL_ENV, raising=False)
+    assert database_is_derived() is True
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "titrate_p32_test",  # a Wave 7 agent's private database
+        "titrate_p37alerts_test",  # another one
+        "titrate_test",  # the shared database this fix replaces
+        "titrate",  # the application database
+        "titrate_pytest_test",  # marker present, no pid
+    ],
+)
+def test_the_sweep_never_claims_a_database_a_person_named(name: str) -> None:
+    """The stale-database sweep issues ``DROP DATABASE``, so its pattern is a safety rule.
+
+    Every name here existed on the developer machine this fix was written on. A
+    looser token — ``p`` followed by digits, say — would have matched
+    ``titrate_p32_test`` and swept away an agent's working database.
+    """
+    assert _DERIVED_NAME.match(name) is None
+
+
+def test_the_sweep_recognises_the_names_this_module_creates() -> None:
+    # The other half: a pattern that matched nothing would leak a database per
+    # killed run for ever, and the leak would be invisible.
+    for name in ("titrate_pytest_4711_test", "titrate_pytest_gw3_4711_test"):
+        match = _DERIVED_NAME.match(name)
+        assert match is not None and match.group("pid") == "4711"
 
 
 # --------------------------------------------------------------------------

@@ -1,36 +1,53 @@
-"""The append-only trace row, in the minimal form the transition guard needs.
+"""The append-only trace row — the full spec §10.1 schema.
 
 Spec §3.4 says a quote's status is never mutated without a ``quote_event`` row.
-That sentence is only true if the table exists, so it lands here — with the six
-columns Prompt 10 needs and nothing else — rather than waiting for the telemetry
-wave that owns the rest of it.
+That sentence is only true if the table exists, so the six columns the
+transition guard needs landed in Wave 2, ahead of the telemetry wave that owns
+the rest of it.
 
-**Wave 7 (Prompt 35) extends this to the full spec §10.1 schema, and every
-extension is additive.** The six columns below are exactly the ones §10.1 marks
-``not null``; the seven it adds (``agent_run_id``, ``round_no``, ``cost_usd``,
-``latency_ms``, ``model_id``, ``purpose``, and the ``agent_run`` table they point
-at) are all nullable there. So Wave 7 is ``ADD COLUMN`` only: no column below
-changes type, loses a constraint, or gets backfilled, and the rows this wave
-writes stay readable. The one thing Wave 7 must edit rather than append is
-:class:`QuoteEventType` and the check constraint rendered from it — adding
-members rewrites ``ck_quote_event_event_type_allowed``, which is the whole reason
-these vocabularies are ``text`` + ``CHECK`` rather than a native ``ENUM``
-(see :mod:`titrate.domain.enums`).
+**Wave 7 (Prompt 35) completed it, and the extension was additive exactly as
+Wave 2 promised.** The six original columns — ``id``, ``quote_id``,
+``event_type``, ``payload``, ``created_at_real``, ``created_at_virtual`` — are
+the ones §10.1 marks ``not null`` and not one of them changed type, lost a
+constraint or was backfilled. The six added below (``agent_run_id``,
+``round_no``, ``cost_usd``, ``latency_ms``, ``model_id``, ``purpose``) are all
+nullable there, so the migration is ``ADD COLUMN`` only and every row written
+before it stays readable: a Wave 2 ``STATE_CHANGE`` row simply has no round
+number, which is the truth about it.
+
+``purpose`` carries no ``CHECK`` even though ``event_type`` does, and the
+asymmetry is deliberate. ``event_type`` is a closed vocabulary this project
+defines (:class:`QuoteEventType`); ``purpose`` is
+:data:`titrate.infra.llm.base.Purpose` **plus** whatever an embedding adapter
+passes — ``EmbeddingClient.embed`` takes ``purpose: str``, unconstrained — and a
+constraint that rejected a traced embedding call would leave that call untraced
+rather than mistyped. Spec §10.1 says ``text``.
 
 Nothing here writes an event by itself. Emission goes through
-:meth:`titrate.domain.repositories.QuoteRepository.transition` today and through
-seam I8's typed emitter (``telemetry/events.py``) from Wave 7, so no call site
-ever assembles a free-form event dict.
+:meth:`titrate.domain.repositories.QuoteRepository.transition` and through seam
+I8's typed emitter (:mod:`titrate.telemetry.events`), so no call site ever
+assembles a free-form event dict.
 """
 
 from __future__ import annotations
 
 from datetime import datetime
+from decimal import Decimal
 from enum import StrEnum
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Text, Uuid, text
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    Numeric,
+    Text,
+    Uuid,
+    text,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -87,12 +104,39 @@ class QuoteEvent(Base):
     quote_id: Mapped[UUID] = mapped_column(
         Uuid, ForeignKey("quote.id", ondelete="CASCADE"), nullable=False
     )
+    # Nullable, and not only because spec §10.1 says so: the trace starts before
+    # the run does. Ingestion, extraction and the risk pass all happen while the
+    # quotation has no ``agent_run`` row, so their events carry a quote and no
+    # run — which is the fact, rather than a gap. CASCADE matches approval_task
+    # and review_task: a run is deleted only when its quotation is, and the
+    # quotation takes the whole trace with it anyway.
+    agent_run_id: Mapped[UUID | None] = mapped_column(
+        Uuid, ForeignKey("agent_run.id", ondelete="CASCADE"), nullable=True
+    )
+    # The round this event belongs to. NULL means "not part of a round" — the
+    # same distinction ``agent_run_id`` draws, kept as its own column because
+    # "every round has exactly one DECISION and one ACTION" (plan.md Prompt 35)
+    # is a query, and a query cannot dig it out of a JSONB payload cheaply.
+    round_no: Mapped[int | None] = mapped_column(Integer, nullable=True)
     event_type: Mapped[str] = mapped_column(Text, nullable=False)
     # Shape is per event_type and deliberately unvalidated at this layer. The
     # typed emitter is what stops call sites inventing keys (seam I8).
     payload: Mapped[dict[str, Any]] = mapped_column(
         JSONB, nullable=False, server_default=_EMPTY_JSONB, default=dict
     )
+    # The four model-call columns. Populated together or not at all: they are
+    # what makes spec §10.2's "cost per quote, split by purpose" a GROUP BY
+    # rather than a JSONB scan, and a MODEL_CALL row missing any of them is the
+    # one thing the Prompt 35 audit test refuses to let through.
+    #
+    # numeric(10,6), matching the ledger and spec §10.1 exactly: six decimal
+    # places because a cached Haiku call rounds to $0.000005, and NUMERIC rather
+    # than a float because money is never binary floating point
+    # (AGENT_CONTRACT §8).
+    cost_usd: Mapped[Decimal | None] = mapped_column(Numeric(10, 6), nullable=True)
+    latency_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    model_id: Mapped[str | None] = mapped_column(Text, nullable=True)
+    purpose: Mapped[str | None] = mapped_column(Text, nullable=True)
     # Wall clock. A server default rather than an injected clock, exactly as the
     # created_at columns in models.py: infra/clock.py is the only module in src/
     # permitted to read real time (AGENT_CONTRACT §2 I1), and PostgreSQL is not
@@ -113,6 +157,16 @@ class QuoteEvent(Base):
         ),
         # Every read of this table is "the trace of one quote, in order".
         Index("ix_quote_event_quote_id_created_at_real", "quote_id", "created_at_real"),
+        # Spec §10.2's cost metrics read the other way round: every MODEL_CALL
+        # over a window, grouped by purpose. Partial, because model calls are a
+        # minority of the trace and an index over the STATE_CHANGE rows too
+        # would be mostly dead weight on a table that only ever grows.
+        Index(
+            "ix_quote_event_purpose_created_at_virtual",
+            "purpose",
+            "created_at_virtual",
+            postgresql_where=text("purpose IS NOT NULL"),
+        ),
     )
 
     def __repr__(self) -> str:

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}alerts ({{ unacknowledged }} unacknowledged){% endblock %}
+
+{% block subtitle %}
+  <span class="muted">
+    {{ rows | length }} alert{{ "" if rows | length == 1 else "s" }} shown ·
+    {{ unacknowledged }} unacknowledged ·
+    virtual now {{ now_virtual }}
+  </span>
+{% endblock %}
+
+{% block content %}
+{# Spec §10.3, and the reason this page exists at all. Stated on the page rather
+   than only in the README: whoever opens this at 2am is the person who most
+   needs to know what the CONFIDENTLY_WRONG rows mean. #}
+<p class="muted">
+  Two alerts. <strong>Escalation rate drift</strong> fires when the trailing
+  20-quote window leaves its established band by more than 2&sigma;. Rising means
+  degradation; <em>falling</em> may mean the agent has become
+  inappropriately confident, which is the more dangerous case and the one nobody
+  is looking at.
+  <strong>Confidently wrong</strong> fires per occurrence when a reviewer corrects
+  a field the agent scored at or above <code>auto_accept_min</code> — a wrong value
+  nobody was prompted to check.
+</p>
+
+<p class="filters">
+  state:
+  <a href="/alerts?state=open{% if alert_type %}&amp;alert_type={{ alert_type }}{% endif %}"
+     class="{{ 'active' if state != 'all' else '' }}">unacknowledged</a>
+  <a href="/alerts?state=all{% if alert_type %}&amp;alert_type={{ alert_type }}{% endif %}"
+     class="{{ 'active' if state == 'all' else '' }}">all</a>
+</p>
+
+<p class="filters">
+  type:
+  <a href="/alerts?state={{ state }}" class="{{ 'active' if not alert_type else '' }}">all</a>
+  {% for name in types %}
+    <a href="/alerts?state={{ state }}&amp;alert_type={{ name }}"
+       class="{{ 'active' if alert_type == name else '' }}">{{ name }}</a>
+  {% endfor %}
+</p>
+
+{% if not rows %}
+  <p class="empty">
+    No {{ "" if state == "all" else "unacknowledged " }}alerts{% if alert_type %}
+    of type {{ alert_type }}{% endif %}.
+  </p>
+{% else %}
+<table class="queue">
+  <thead>
+    <tr>
+      <th>fired (virtual)</th>
+      <th>type</th>
+      <th>severity</th>
+      <th>what happened</th>
+      <th>acknowledged</th>
+      <th>action</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    <tr class="{{ row.severity_class }}">
+      <td class="mono">{{ row.created_at_virtual }}</td>
+      <td>{{ row.alert_type }}</td>
+      <td>{{ row.severity }}</td>
+      <td>
+        {{ row.summary }}
+        {# The whole payload, verbatim. Spec §10.3 asks it to carry everything
+           needed to investigate without another query, so the page shows all of
+           it rather than deciding on the reader's behalf which keys matter. #}
+        <details>
+          <summary class="muted">payload</summary>
+          <pre>{{ row.payload_json }}</pre>
+        </details>
+      </td>
+      <td class="mono">{{ row.acknowledged_at if row.acknowledged else "—" }}</td>
+      <td>
+        {% if row.acknowledged %}
+          <span class="muted">—</span>
+        {% else %}
+          {# The filter rides in the query string, not in hidden inputs: a Form
+             parameter would make FastAPI require python-multipart, which this
+             project does not depend on. #}
+          <form method="post"
+                action="/alerts/{{ row.alert_id }}/acknowledge?state={{ state }}{% if alert_type %}&amp;alert_type={{ alert_type }}{% endif %}">
+            <button type="submit">acknowledge</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}
